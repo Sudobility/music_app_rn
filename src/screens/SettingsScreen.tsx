@@ -51,6 +51,7 @@ import { useSiteAdmin } from '@/auth/useSiteAdmin';
 import { CreditsScreen } from './CreditsScreen';
 import { ScreenScaffold } from './ScreenScaffold';
 import { AccountSection } from './settings/AccountSection';
+import { ClaudeSection } from './settings/ClaudeSection';
 import { ApiKeysSection } from './settings/ApiKeysSection';
 import { CreditHistorySection } from './settings/CreditHistorySection';
 import { ManageCouponsSection } from './settings/ManageCouponsSection';
@@ -67,6 +68,7 @@ export const SETTINGS_SECTIONS = [
   'manageCoupons',
   'reviewFlags',
   'appearance',
+  'claude',
   'privacy',
   'terms',
 ] as const;
@@ -81,6 +83,7 @@ const SECTION_LABEL: Record<SettingsSection, string> = {
   manageCoupons: 'dashboard.manageCoupons',
   reviewFlags: 'dashboard.reviewFlags',
   appearance: 'settings.page.appearanceLabel',
+  claude: 'settings.claudeLabel',
   privacy: 'settings.privacyPolicy',
   terms: 'settings.termsOfService',
 };
@@ -92,6 +95,7 @@ const SECTION_LABEL: Record<SettingsSection, string> = {
 const FOR_EVERYONE: readonly SettingsSection[] = [
   'account',
   'appearance',
+  'claude',
   'privacy',
   'terms',
 ];
@@ -210,6 +214,7 @@ export function SettingsScreen({ navigation, route }: SettingsScreenProps) {
             {section === 'manageCoupons' ? <ManageCouponsSection /> : null}
             {section === 'reviewFlags' ? <ReviewFlagsSection /> : null}
             {section === 'appearance' ? <AppearanceSection /> : null}
+            {section === 'claude' ? <ClaudeSection /> : null}
             {section === 'privacy' ? <LegalSection doc="privacy" /> : null}
             {section === 'terms' ? <LegalSection doc="terms" /> : null}
           </EmbeddedScreen>

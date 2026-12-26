@@ -123,6 +123,15 @@ changing it. This file holds only the cross-cutting, non-obvious facts.
 - `__architecture.test.ts` enforces that non-UI logic lives in libraries (with an
   allow-list of platform-glue exceptions, reasoned per entry).
 
+## Claude (MCP) section
+
+Settings lists **AI assistants** (`screens/settings/ClaudeSection.tsx`) for everyone, signed
+in or not: `McpConnectPage` from `@sudobility/mcp_pages_rn`, which reads
+`GET <MUSIC_API_URL>/mcp/info` and shares the link to the Claude plugin music_api serves. The
+component owns its scroll view, so the section supplies the theme colours, the pane padding
+and the bottom inset itself. Approving an assistant's connection is the web app's page
+(music_app `/oauth/authorize`), not this app's. The package's own copy is English.
+
 ## Patches
 
 Dependency fixes via `patch-package` on postinstall (see `patchedDependencies`

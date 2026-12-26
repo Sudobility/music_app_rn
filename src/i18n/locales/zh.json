@@ -1437,6 +1437,7 @@
     "themeLight": "浅色",
     "themeDark": "深色",
     "scoreLabel": "乐谱",
+    "claudeLabel": "AI 助手",
     "pitchWritten": "显示记谱音高",
     "pitchDisplayHelp": "移调乐器可以按演奏者所见的记谱音高显示，也可以按实际发声的音高显示。",
     "page": {

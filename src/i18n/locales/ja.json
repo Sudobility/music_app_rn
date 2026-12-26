@@ -1435,6 +1435,7 @@
     "themeLight": "ライト",
     "themeDark": "ダーク",
     "scoreLabel": "スコア",
+    "claudeLabel": "AI アシスタント",
     "pitchWritten": "記譜音を表示",
     "pitchDisplayHelp": "移調楽器は、奏者向けに記譜された音高で表示するか、鳴る音で表示できます。",
     "page": {

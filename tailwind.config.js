@@ -27,6 +27,7 @@ module.exports = {
     './index.js',
     './src/**/*.{js,jsx,ts,tsx}',
     './node_modules/@sudobility/components-rn/{src,dist}/**/*.{js,jsx,ts,tsx}',
+    './node_modules/@sudobility/mcp_pages_rn/{src,dist}/**/*.{js,jsx,ts,tsx}',
     './node_modules/@sudobility/music_ui_rn/{src,dist}/**/*.{js,jsx,ts,tsx}',
     './node_modules/@sudobility/resources_pages_rn/{src,dist}/**/*.{js,jsx,ts,tsx}',
     // Settings' credit history draws consumables_pages_rn's rows; without this

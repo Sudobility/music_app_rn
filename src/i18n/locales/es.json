@@ -1435,6 +1435,7 @@
     "themeLight": "Claro",
     "themeDark": "Oscuro",
     "scoreLabel": "Partitura",
+    "claudeLabel": "Asistentes de IA",
     "pitchWritten": "Mostrar altura escrita",
     "pitchDisplayHelp": "Los instrumentos transpositores pueden mostrar la altura tal como está escrita para el intérprete, o tal como suena.",
     "page": {

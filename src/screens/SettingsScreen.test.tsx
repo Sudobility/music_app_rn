@@ -57,6 +57,10 @@ jest.mock('./settings/CreditHistorySection', () => ({
 jest.mock('./settings/RedeemCouponForm', () => ({
   RedeemCouponForm: mockSection('coupon form'),
 }));
+// Reads `GET /mcp/info` from the API; nothing here needs it.
+jest.mock('./settings/ClaudeSection', () => ({
+  ClaudeSection: mockSection('claude section'),
+}));
 jest.mock('./settings/ApiKeysSection', () => ({
   ApiKeysSection: mockSection('api keys section'),
 }));
@@ -85,6 +89,7 @@ const ALL = [
   'Manage coupons',
   'Review flags',
   'Appearance',
+  'AI assistants',
   'Privacy Policy',
   'Terms of Service',
 ];
@@ -121,6 +126,7 @@ describe('settingsSectionsFor', () => {
     expect(settingsSectionsFor(false, false)).toEqual([
       'account',
       'appearance',
+      'claude',
       'privacy',
       'terms',
     ]);
@@ -129,6 +135,7 @@ describe('settingsSectionsFor', () => {
     expect(settingsSectionsFor(false, true)).toEqual([
       'account',
       'appearance',
+      'claude',
       'privacy',
       'terms',
     ]);
@@ -141,6 +148,7 @@ describe('settingsSectionsFor', () => {
       'history',
       'apiKeys',
       'appearance',
+      'claude',
       'privacy',
       'terms',
     ]);
@@ -155,6 +163,7 @@ describe('settingsSectionsFor', () => {
       'manageCoupons',
       'reviewFlags',
       'appearance',
+      'claude',
       'privacy',
       'terms',
     ]);
@@ -167,6 +176,8 @@ describe('SettingsScreen', () => {
     expect(listed(view)).toEqual([
       'Account',
       'Appearance',
+      'AI assistants',
+      'AI assistants',
       'Privacy Policy',
       'Terms of Service',
     ]);
@@ -181,6 +192,8 @@ describe('SettingsScreen', () => {
       'Credit history',
       'API keys',
       'Appearance',
+      'AI assistants',
+      'AI assistants',
       'Privacy Policy',
       'Terms of Service',
     ]);

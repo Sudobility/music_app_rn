@@ -1435,6 +1435,7 @@
     "themeLight": "밝게",
     "themeDark": "어둡게",
     "scoreLabel": "악보",
+    "claudeLabel": "AI 어시스턴트",
     "pitchWritten": "기보음 표시",
     "pitchDisplayHelp": "조옮김 악기는 연주자를 위해 기보된 음높이, 또는 소리 나는 대로 표시할 수 있습니다.",
     "page": {

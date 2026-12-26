@@ -1434,6 +1434,7 @@
     "themeLight": "Chiaro",
     "themeDark": "Scuro",
     "scoreLabel": "Partitura",
+    "claudeLabel": "Assistenti IA",
     "pitchWritten": "Mostra altezza scritta",
     "pitchDisplayHelp": "Gli strumenti traspositori possono mostrare l'altezza come scritta per l'esecutore o come suona.",
     "page": {

@@ -1435,6 +1435,7 @@
     "themeLight": "Hell",
     "themeDark": "Dunkel",
     "scoreLabel": "Partitur",
+    "claudeLabel": "KI-Assistenten",
     "pitchWritten": "Notierte Tonhöhe anzeigen",
     "pitchDisplayHelp": "Transponierende Instrumente können die Tonhöhe so anzeigen, wie sie für den Spieler notiert ist, oder wie sie klingt.",
     "page": {

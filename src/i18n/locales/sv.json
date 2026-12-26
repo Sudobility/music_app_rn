@@ -1434,6 +1434,7 @@
     "themeLight": "Ljust",
     "themeDark": "Mörkt",
     "scoreLabel": "Partitur",
+    "claudeLabel": "AI-assistenter",
     "pitchWritten": "Visa noterad tonhöjd",
     "pitchDisplayHelp": "Transponerande instrument kan visa tonhöjden som den noteras för spelaren, eller som den klingar.",
     "page": {

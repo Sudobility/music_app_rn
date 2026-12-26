@@ -1437,6 +1437,7 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "scoreLabel": "Score",
+    "claudeLabel": "AI assistants",
     "pitchWritten": "Show written pitch",
     "pitchDisplayHelp": "Transposing instruments can show the pitch as written for the player, or as it sounds.",
     "page": {
