@@ -932,6 +932,12 @@
       "screen": "Кино и атмосфера"
     },
     "styleName": {
+      "jazzFusion": "Джаз-фьюжн",
+      "latinBolero": "Латиноамериканское болеро",
+      "chaChaCha": "Ча-ча-ча",
+      "cubanRumba": "Кубинская румба",
+      "newAge": "Нью-эйдж",
+      "gospel": "Госпел",
       "drumAndBass": "Драм-н-бейс",
       "speedGarage": "Спид-гэридж",
       "breakbeatHouse": "Брейкбит-хаус",

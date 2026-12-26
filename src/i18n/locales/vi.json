@@ -932,6 +932,12 @@
       "screen": "Phim & Không khí"
     },
     "styleName": {
+      "jazzFusion": "Jazz fusion",
+      "latinBolero": "Bolero Mỹ Latinh",
+      "chaChaCha": "Cha-cha-cha",
+      "cubanRumba": "Rumba Cuba",
+      "newAge": "New Age",
+      "gospel": "Gospel",
       "drumAndBass": "Drum and bass",
       "speedGarage": "Speed garage",
       "breakbeatHouse": "Breakbeat house",

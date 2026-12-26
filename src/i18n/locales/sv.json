@@ -932,6 +932,12 @@
       "screen": "Film & Atmosfär"
     },
     "styleName": {
+      "jazzFusion": "Jazzfusion",
+      "latinBolero": "Latinamerikansk bolero",
+      "chaChaCha": "Cha-cha-cha",
+      "cubanRumba": "Kubansk rumba",
+      "newAge": "New age",
+      "gospel": "Gospel",
       "drumAndBass": "Drum and bass",
       "speedGarage": "Speed garage",
       "breakbeatHouse": "Breakbeat house",
