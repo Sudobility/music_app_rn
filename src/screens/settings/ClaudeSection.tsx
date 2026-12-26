@@ -11,17 +11,13 @@
  * the web app's page (`/oauth/authorize`), not this app's.
  *
  * The component owns its scroll view, so this does `ScreenScaffold`'s job for
- * it: the scheme's colours from the design theme, the pane's padding, the
- * side cutouts a full-width pane has to clear, and the bottom inset — under
- * the tabs that is the tab bar, which the last row would otherwise sit
- * behind.
+ * it: the pane's padding, the side cutouts a full-width pane has to clear, and
+ * the bottom inset — under the tabs that is the tab bar, which the last row
+ * would otherwise sit behind. Its colours come from the app theme through
+ * NativeWind.
  */
-import { useMemo } from 'react';
-import { swissTheme } from '@sudobility/design/themes';
 import { McpConnectPage } from '@sudobility/mcp_pages_rn';
-import { hslTripleToHex } from '@sudobility/music_ui_rn';
 import { CONSTANTS } from '@/config/constants';
-import { useTheme } from '@/config/ThemeContext';
 import { useSafeAreaInsets } from '@/platform/SafeArea';
 import { useSafeEdges } from '@/platform/safe-edges';
 import {
@@ -35,25 +31,10 @@ import { ServerUnavailable, ScreenScaffold } from '../ScreenScaffold';
 const SCREEN_PADDING = 16;
 
 export function ClaudeSection() {
-  const { resolved } = useTheme();
   const insets = useSafeAreaInsets();
   const edges = useSafeEdges();
   const sidesHandled = useSidesHandled();
   const padding = useContentPadding(SCREEN_PADDING);
-
-  const colors = useMemo(() => {
-    const tokens = resolved === 'dark' ? swissTheme.dark : swissTheme.light;
-    return {
-      background: hslTripleToHex(tokens.background),
-      text: hslTripleToHex(tokens.foreground),
-      muted: hslTripleToHex(tokens.mutedForeground),
-      border: hslTripleToHex(tokens.border),
-      surface: hslTripleToHex(tokens.card),
-      primary: hslTripleToHex(tokens.primary),
-      onPrimary: hslTripleToHex(tokens.primaryForeground),
-      danger: hslTripleToHex(tokens.destructive),
-    };
-  }, [resolved]);
 
   // A local-only build has no server to ask, and says so the way every other
   // section does rather than showing a failed request.
@@ -69,7 +50,6 @@ export function ClaudeSection() {
     <McpConnectPage
       apiUrl={CONSTANTS.API_URL}
       productName={CONSTANTS.APP_NAME}
-      colors={colors}
       style={{ flex: 1 }}
       contentContainerStyle={{
         paddingTop: padding,
