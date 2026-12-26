@@ -932,6 +932,13 @@
       "screen": "Film e atmosfera"
     },
     "styleName": {
+      "drumAndBass": "Drum and bass",
+      "speedGarage": "Speed garage",
+      "breakbeatHouse": "Breakbeat house",
+      "bebop": "Bebop",
+      "jazzWaltz": "Valzer jazz",
+      "jazzFunk": "Jazz funk",
+      "eightBarBlues": "Blues a otto battute",
       "ambient": "Ambient",
       "baroque": "Barocco",
       "battle": "Battaglia",

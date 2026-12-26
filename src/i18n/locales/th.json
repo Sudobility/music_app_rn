@@ -932,6 +932,13 @@
       "screen": "Film & Atmosphere"
     },
     "styleName": {
+      "drumAndBass": "ดรัมแอนด์เบส",
+      "speedGarage": "สปีดการาจ",
+      "breakbeatHouse": "เบรกบีตเฮาส์",
+      "bebop": "บีบ็อป",
+      "jazzWaltz": "แจ๊สวอลทซ์",
+      "jazzFunk": "แจ๊สฟังก์",
+      "eightBarBlues": "บลูส์แปดห้อง",
       "ambient": "Ambient",
       "baroque": "Baroque",
       "battle": "Battle",

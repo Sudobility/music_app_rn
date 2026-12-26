@@ -932,6 +932,13 @@
       "screen": "Film & Atmosphere"
     },
     "styleName": {
+      "drumAndBass": "드럼 앤 베이스",
+      "speedGarage": "스피드 개러지",
+      "breakbeatHouse": "브레이크비트 하우스",
+      "bebop": "비밥",
+      "jazzWaltz": "재즈 왈츠",
+      "jazzFunk": "재즈 펑크",
+      "eightBarBlues": "8마디 블루스",
       "ambient": "Ambient",
       "baroque": "Baroque",
       "battle": "Battle",

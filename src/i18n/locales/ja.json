@@ -932,6 +932,13 @@
       "screen": "映画＆アトモスフィア"
     },
     "styleName": {
+      "drumAndBass": "ドラムンベース",
+      "speedGarage": "スピードガラージ",
+      "breakbeatHouse": "ブレイクビートハウス",
+      "bebop": "ビバップ",
+      "jazzWaltz": "ジャズワルツ",
+      "jazzFunk": "ジャズファンク",
+      "eightBarBlues": "8小節ブルース",
       "ambient": "アンビエント",
       "baroque": "バロック",
       "battle": "バトル",

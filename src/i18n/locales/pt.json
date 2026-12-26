@@ -932,6 +932,13 @@
       "screen": "Cinema e Atmosfera"
     },
     "styleName": {
+      "drumAndBass": "Drum and bass",
+      "speedGarage": "Speed garage",
+      "breakbeatHouse": "House breakbeat",
+      "bebop": "Bebop",
+      "jazzWaltz": "Valsa jazz",
+      "jazzFunk": "Jazz funk",
+      "eightBarBlues": "Blues de oito compassos",
       "ambient": "Ambient",
       "baroque": "Baroque",
       "battle": "Battle",

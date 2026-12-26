@@ -932,6 +932,13 @@
       "screen": "影视与氛围"
     },
     "styleName": {
+      "drumAndBass": "鼓打贝斯",
+      "speedGarage": "速度车库",
+      "breakbeatHouse": "碎拍浩室",
+      "bebop": "比博普",
+      "jazzWaltz": "爵士华尔兹",
+      "jazzFunk": "爵士放克",
+      "eightBarBlues": "八小节布鲁斯",
       "ambient": "氛围",
       "baroque": "巴洛克",
       "battle": "战斗",
