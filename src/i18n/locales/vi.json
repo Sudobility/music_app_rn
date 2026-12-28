@@ -115,6 +115,17 @@
     "title": "Cộng đồng"
   },
   "credits": {
+    "unit": "tín dụng",
+    "buy": "Mua",
+    "buying": "Đang mua…",
+    "noPackages": "Hiện không có gói tín dụng nào.",
+    "errorTitle": "Đã xảy ra lỗi",
+    "packageDescription": "Một tín dụng viết một ô nhịp cho một nhạc cụ.",
+    "openCheckout": "Mở cửa hàng tín dụng",
+    "checkoutAccount": "Dùng cùng tài khoản Moosiac trong trình duyệt.",
+    "refreshBalance": "Làm mới số dư",
+    "checkoutUnavailable": "Không thể mở cửa hàng tín dụng.",
+    "storeUnavailable": "Phiên bản này không hỗ trợ mua tín dụng.",
     "balance": "Số dư",
     "outOfCreditsBody": "Việc tạo nhạc cần tín dụng, và số dư của bạn đã hết. Nạp thêm để tiếp tục — không có gì bạn đang làm bị mất cả.",
     "outOfCreditsTitle": "Hết tín dụng",
@@ -124,6 +135,13 @@
     "title": "Tín dụng"
   },
   "dashboard": {
+    "workspaces": "Không gian làm việc",
+    "members": "Thành viên",
+    "invitations": "Lời mời",
+    "activeWorkspace": "Không gian làm việc hiện tại: {{name}}",
+    "workspaceUnavailable": "Hãy chọn không gian làm việc trước.",
+    "workspaceCheckoutPending": "Hoàn tất việc mua tín dụng trước khi chuyển không gian làm việc.",
+    "workspaceSaveFailed": "Một dự án đang mở có thay đổi chưa lưu. Hãy lưu trước khi chuyển không gian làm việc.",
     "create": "Tạo",
     "empty": "Chưa có dự án nào.",
     "generating": "Đang tạo…",
@@ -1098,7 +1116,18 @@
     "sustainIgnore": "Bỏ qua pedal ngân",
     "trackSummary": "Tóm tắt bè MIDI",
     "tripletDetection": "Phát hiện chùm ba",
-    "clefOfTrack": "Khóa nhạc: {{name}}"
+    "clefOfTrack": "Khóa nhạc: {{name}}",
+    "preview": "Xem trước",
+    "previewCount_one": "{{count}} nốt sau khi nhập.",
+    "previewCount_other": "{{count}} nốt sau khi nhập.",
+    "previewNone": "(không có nốt)",
+    "previewImport": "Xem trước việc nhập"
+  },
+  "importXml": {
+    "summary": "{{tracks}} bè, {{notes}} nốt",
+    "warnings": "Cảnh báo nhập",
+    "allSupported": "Không tìm thấy phần tử nào không được hỗ trợ.",
+    "skipped": "Các phần tử không được hỗ trợ đã bị bỏ qua và được báo cáo bên dưới (việc nhập vẫn tiếp tục an toàn):"
   },
   "inspector": {
     "articulation": "Cách diễn tấu",
@@ -1326,6 +1355,8 @@
   },
   "resources": {
     "title": "Tài nguyên",
+    "empty": "Chưa có tài nguyên nào.",
+    "errorTitle": "Không thể tải tài nguyên",
     "intro": "Nhạc miễn phí bạn có thể đưa thẳng vào {{appName}}, được nhóm theo trình nhập mà mỗi loại tập tin cung cấp. Tải một tập tin xuống, rồi dùng Nhập ở trang dự án.",
     "group": {
       "scores": {
@@ -1589,6 +1620,15 @@
     "hint": "Khóa những gì bạn muốn giữ, rồi tạo lại: các lựa chọn bị khóa vẫn giữ, phần còn lại được tung mới.",
     "lock": "Giữ {{name}}",
     "groove": "Groove",
+    "grooveFamily": "Nhóm tiết tấu",
+    "selectGroove": "Chọn tiết tấu",
+    "preview": "Nghe thử tiết tấu",
+    "stopPreview": "Dừng nghe thử",
+    "previewUnavailable": "Không thể nghe thử tiết tấu.",
+    "varyDrums": "Tạo biến thể cho track trống hiện tại",
+    "varyTitle": "Tạo biến thể cho track trống hiện tại?",
+    "varyMessage": "Track trống sẽ được thay bằng một biến thể của tiết tấu đã lưu. Thao tác này sử dụng tín dụng tạo nhạc.",
+    "varyInstruction": "Thay đổi các tiếng trống phụ, sắc thái mạnh nhẹ và các đoạn chuyển, đồng thời giữ nhịp cơ bản của tiết tấu đã lưu. Bám sát bản phối hiện có và giữ nguyên ranh giới giữa các đoạn.",
     "cycle": "Hợp âm",
     "arcEntry": "Mở đầu",
     "arcIntensity": "Dựng",

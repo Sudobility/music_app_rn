@@ -115,6 +115,17 @@
     "title": "커뮤니티"
   },
   "credits": {
+    "unit": "크레딧",
+    "buy": "구매",
+    "buying": "구매 중…",
+    "noPackages": "현재 구매할 수 있는 크레딧 패키지가 없습니다.",
+    "errorTitle": "문제가 발생했습니다",
+    "packageDescription": "크레딧 1개로 악기 하나의 한 마디를 작성합니다.",
+    "openCheckout": "크레딧 스토어 열기",
+    "checkoutAccount": "브라우저에서 동일한 Moosiac 계정을 사용하세요.",
+    "refreshBalance": "잔액 새로고침",
+    "checkoutUnavailable": "크레딧 스토어를 열 수 없습니다.",
+    "storeUnavailable": "이 버전에서는 크레딧을 구매할 수 없습니다.",
     "balance": "잔액",
     "outOfCreditsBody": "생성에는 크레딧이 필요하지만 잔액이 비어 있습니다. 충전하여 계속하세요 — 작업하던 내용은 하나도 사라지지 않았습니다.",
     "outOfCreditsTitle": "크레딧 부족",
@@ -124,6 +135,13 @@
     "title": "크레딧"
   },
   "dashboard": {
+    "workspaces": "워크스페이스",
+    "members": "멤버",
+    "invitations": "초대",
+    "activeWorkspace": "현재 작업 공간: {{name}}",
+    "workspaceUnavailable": "먼저 작업 공간을 선택하세요.",
+    "workspaceCheckoutPending": "크레딧 구매를 완료한 후 작업 공간을 전환하세요.",
+    "workspaceSaveFailed": "열려 있는 프로젝트에 저장하지 않은 변경사항이 있습니다. 저장한 후 작업 공간을 전환하세요.",
     "create": "만들기",
     "empty": "아직 프로젝트가 없습니다.",
     "generating": "생성 중…",
@@ -1098,7 +1116,18 @@
     "sustainIgnore": "서스테인 페달 무시",
     "trackSummary": "MIDI 트랙 요약",
     "tripletDetection": "셋잇단음표 감지",
-    "clefOfTrack": "음자리표: {{name}}"
+    "clefOfTrack": "음자리표: {{name}}",
+    "preview": "미리보기",
+    "previewCount_one": "가져오기 후 음표 {{count}}개.",
+    "previewCount_other": "가져오기 후 음표 {{count}}개.",
+    "previewNone": "(음표 없음)",
+    "previewImport": "가져오기 미리보기"
+  },
+  "importXml": {
+    "summary": "트랙 {{tracks}}개, 음표 {{notes}}개",
+    "warnings": "가져오기 경고",
+    "allSupported": "지원되지 않는 요소가 발견되지 않았습니다.",
+    "skipped": "지원되지 않는 요소는 건너뛰었으며 아래에 보고됩니다 (가져오기는 여전히 안전하게 진행됩니다):"
   },
   "inspector": {
     "articulation": "아티큘레이션",
@@ -1326,6 +1355,8 @@
   },
   "resources": {
     "title": "리소스",
+    "empty": "아직 사용 가능한 자료가 없습니다.",
+    "errorTitle": "자료를 불러올 수 없습니다",
     "intro": "{{appName}}에 바로 가져올 수 있는 무료 음악을, 각 파일 종류가 거치는 가져오기별로 묶었습니다. 파일을 다운로드한 뒤 프로젝트 페이지에서 가져오기를 사용하세요.",
     "group": {
       "scores": {
@@ -1589,6 +1620,15 @@
     "hint": "유지하고 싶은 것을 잠근 뒤 다시 생성하세요: 잠긴 선택은 유지되고 나머지는 새로 뽑힙니다.",
     "lock": "{{name}} 유지",
     "groove": "그루브",
+    "grooveFamily": "그루브 계열",
+    "selectGroove": "그루브 선택",
+    "preview": "그루브 미리 듣기",
+    "stopPreview": "미리 듣기 중지",
+    "previewUnavailable": "그루브를 미리 들을 수 없습니다.",
+    "varyDrums": "현재 드럼 트랙에 변주 적용",
+    "varyTitle": "현재 드럼 트랙에 변주를 적용할까요?",
+    "varyMessage": "드럼 트랙이 저장된 그루브의 변주로 교체됩니다. 생성 크레딧이 사용됩니다.",
+    "varyInstruction": "저장된 그루브의 기본 박을 유지하면서 보조 타격, 다이내믹, 필인을 바꿔 주세요. 기존 편곡을 따르고 각 구간의 경계를 유지하세요.",
     "cycle": "코드",
     "arcEntry": "도입",
     "arcIntensity": "고조",

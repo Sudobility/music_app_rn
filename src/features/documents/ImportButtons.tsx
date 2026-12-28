@@ -18,7 +18,7 @@ import { Button, Select } from '@sudobility/components-rn';
 import type { NativeUploadFile } from '@sudobility/music_client';
 import type { ImportFormat } from '@/documents/import';
 import { ImportFeedback, useImport } from './useImport';
-import { AudioImportSheet } from './AudioImportSheet';
+import { AudioImportDialog } from './AudioImportDialog';
 
 /**
  * What the Import menu offers, in one control.
@@ -138,7 +138,7 @@ export function ImportButtons({ onTranscribeAudio }: ImportButtonsProps = {}) {
         />
       )}
 
-      <AudioImportSheet
+      <AudioImportDialog
         open={audioOpen}
         busy={uploading}
         available={onTranscribeAudio !== undefined}

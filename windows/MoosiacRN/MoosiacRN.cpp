@@ -164,8 +164,6 @@ HACCEL BuildAccelerators() noexcept {
       {FVIRTKEY | FCONTROL, 'S', ID_FILE_SAVE},
       {FVIRTKEY | FCONTROL | FSHIFT, 'S', ID_FILE_SAVE_AS},
       {FVIRTKEY | FCONTROL, 'P', ID_FILE_PRINT},
-      {FVIRTKEY | FCONTROL, 'Z', ID_EDIT_UNDO},
-      {FVIRTKEY | FCONTROL, 'Y', ID_EDIT_REDO},
   };
   return CreateAcceleratorTableW(accelerators, static_cast<int>(std::size(accelerators)));
 }
@@ -186,6 +184,27 @@ LRESULT CALLBACK MainWindowSubclass(
   return DefSubclassProc(hwnd, message, wParam, lParam);
 }
 
+std::string EditorKey(WPARAM vk, bool shift) {
+  switch (vk) {
+    case VK_SPACE: return " ";
+    case VK_ESCAPE: return "Escape";
+    case VK_DELETE: return "Delete";
+    case VK_LEFT: return "ArrowLeft";
+    case VK_RIGHT: return "ArrowRight";
+    case VK_UP: return "ArrowUp";
+    case VK_DOWN: return "ArrowDown";
+    case VK_HOME: return "Home";
+    case VK_END: return "End";
+    case VK_OEM_COMMA: return shift ? "<" : ",";
+    case VK_OEM_PERIOD: return shift ? ">" : ".";
+    default:
+      if (vk >= 'A' && vk <= 'Z') return std::string(1, static_cast<char>(shift ? vk : vk + ('a' - 'A')));
+      if (!shift && vk >= '0' && vk <= '9') return std::string(1, static_cast<char>(vk));
+      if (vk >= VK_NUMPAD0 && vk <= VK_NUMPAD9) return std::string(1, static_cast<char>('0' + vk - VK_NUMPAD0));
+      return {};
+  }
+}
+
 // ReactNativeWin32App runs WinAppSDK's own message loop (`RunEventLoop`),
 // which has no place to call TranslateAccelerator. A WH_GETMESSAGE hook on
 // this thread sees each message as it is retrieved, translates key presses
@@ -196,9 +215,18 @@ LRESULT CALLBACK AcceleratorHook(int code, WPARAM wParam, LPARAM lParam) {
   if (code == HC_ACTION && wParam == PM_REMOVE && g_mainHwnd && g_accelerators) {
     auto *msg = reinterpret_cast<MSG *>(lParam);
     if ((msg->message == WM_KEYDOWN || msg->message == WM_SYSKEYDOWN) &&
-        (msg->hwnd == g_mainHwnd || IsChild(g_mainHwnd, msg->hwnd)) &&
-        TranslateAcceleratorW(g_mainHwnd, g_accelerators, msg)) {
-      msg->message = WM_NULL;
+        (msg->hwnd == g_mainHwnd || IsChild(g_mainHwnd, msg->hwnd))) {
+      if (TranslateAcceleratorW(g_mainHwnd, g_accelerators, msg)) {
+        msg->message = WM_NULL;
+      } else if (IsWindowEnabled(g_mainHwnd)) {
+        const bool shift = (GetKeyState(VK_SHIFT) & 0x8000) != 0;
+        const auto key = EditorKey(msg->wParam, shift);
+        if (!key.empty()) {
+          winrt::MoosiacRN::implementation::MenuBridgeModule::EmitEditorKey(
+              key, shift, (GetKeyState(VK_MENU) & 0x8000) != 0,
+              (GetKeyState(VK_CONTROL) & 0x8000) != 0);
+        }
+      }
     }
   }
   return CallNextHookEx(nullptr, code, wParam, lParam);

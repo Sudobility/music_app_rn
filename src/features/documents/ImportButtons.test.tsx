@@ -16,7 +16,8 @@ import { act, fireEvent, waitFor } from '@testing-library/react-native';
 import { DocumentList } from '@/documents/document-list';
 import { DocumentsProvider } from '@/documents/DocumentsContext';
 import { renderWithApp } from '@/test/render';
-import { installTestAppServices } from '@/config/initialize';
+import { getAppServices, installTestAppServices } from '@/config/initialize';
+import { createEmptyScore } from '@sudobility/music_types';
 
 /*
   Prefixed `mock`, which jest requires: a factory may not close over an
@@ -25,6 +26,8 @@ import { installTestAppServices } from '@/config/initialize';
 */
 const mockPickFile = jest.fn<() => Promise<string | null>>();
 const mockImportDocument =
+  jest.fn<() => Promise<{ warnings: readonly string[] }>>();
+const mockImportDecodedDocument =
   jest.fn<() => Promise<{ warnings: readonly string[] }>>();
 
 jest.mock('@/documents/file-picker', () => ({
@@ -42,6 +45,7 @@ jest.mock('@/documents/import', () => ({
     project: ['moo', 'moosiac', 'json'],
   },
   importDocument: () => mockImportDocument(),
+  importDecodedDocument: () => mockImportDecodedDocument(),
 }));
 /*
   The bytes a MIDI import reads before it can be analysed. Mocked because the
@@ -95,6 +99,7 @@ function choose(view: ReturnType<typeof setup>['view'], label: string) {
 beforeEach(() => {
   mockPickFile.mockReset();
   mockImportDocument.mockReset();
+  mockImportDecodedDocument.mockReset();
 });
 
 describe('ImportButtons', () => {
@@ -135,44 +140,65 @@ describe('ImportButtons', () => {
     expect(view.queryByText('Could not import')).toBeNull();
   });
 
-  it('shows the decoder warnings rather than swallowing them', async () => {
-    // Through MusicXML, which goes straight in: MIDI stops at the wizard now,
-    // and the warning plumbing is the same for every format.
+  it('shows MusicXML warnings before creating the document', async () => {
     mockPickFile.mockResolvedValue('/tmp/a.xml');
-    mockImportDocument.mockResolvedValue({ warnings: ['a track was empty'] });
+    const score = createEmptyScore({ title: 'Test XML', measures: 4 });
+    const openMusicXml = jest.fn(async () => ({
+      score,
+      warnings: ['a track was empty'],
+    }));
+    mockImportDecodedDocument.mockResolvedValue({ warnings: [] });
     const { view } = setup();
+    installTestAppServices({ io: { ...getAppServices().io, openMusicXml } });
     openImportMenu(view);
     await act(async () => {
       fireEvent.press(view.getByText('Import MusicXML'));
     });
-    await waitFor(() =>
-      expect(view.getByText('a track was empty')).toBeTruthy(),
-    );
+    expect(view.getByText('a track was empty')).toBeTruthy();
+    expect(mockImportDecodedDocument).not.toHaveBeenCalled();
+    await act(async () => {
+      fireEvent.press(view.getByRole('button', { name: 'Import MusicXML' }));
+    });
+    expect(mockImportDecodedDocument).toHaveBeenCalledTimes(1);
+    expect(openMusicXml).toHaveBeenCalledTimes(1);
   });
 
-  it('says nothing at all when there was nothing to report', async () => {
-    // A dialog that always appears is one people dismiss without reading.
+  it('opens the MusicXML summary without a warning when all elements were supported', async () => {
     mockPickFile.mockResolvedValue('/tmp/a.xml');
-    mockImportDocument.mockResolvedValue({ warnings: [] });
     const { view } = setup();
+    installTestAppServices({
+      io: {
+        ...getAppServices().io,
+        openMusicXml: async () => ({
+          score: createEmptyScore({ title: 'Test score', measures: 4 }),
+          warnings: [],
+        }),
+      },
+    });
     openImportMenu(view);
     await act(async () => {
       fireEvent.press(view.getByText('Import MusicXML'));
     });
-    expect(view.queryByText('Imported, with notes')).toBeNull();
+    expect(view.getByText('No unsupported elements were found.')).toBeTruthy();
+    expect(mockImportDecodedDocument).not.toHaveBeenCalled();
   });
 
   it('reports a failure as a failure', async () => {
     mockPickFile.mockResolvedValue('/tmp/a.xml');
-    mockImportDocument.mockRejectedValue(new Error('not a MusicXML file'));
     const { view } = setup();
+    installTestAppServices({
+      io: {
+        ...getAppServices().io,
+        openMusicXml: async () => {
+          throw new Error('not a MusicXML file');
+        },
+      },
+    });
     openImportMenu(view);
     await act(async () => {
       fireEvent.press(view.getByText('Import MusicXML'));
     });
-    await waitFor(() =>
-      expect(view.getByText('not a MusicXML file')).toBeTruthy(),
-    );
+    expect(view.getByText('not a MusicXML file')).toBeTruthy();
   });
 
   it('reports a refused audio upload instead of dropping it', async () => {
@@ -193,7 +219,7 @@ describe('ImportButtons', () => {
     openImportMenu(view);
     // The sheet opens the OS picker itself the moment it opens — there is no
     // "Choose a recording" step to press any more, and no Transcribe to
-    // confirm with: choosing the file sends it. See `AudioImportSheet`.
+    // confirm with: choosing the file sends it. See `AudioImportDialog`.
     await act(async () => {
       fireEvent.press(view.getByText('Import Audio'));
     });

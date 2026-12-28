@@ -115,6 +115,17 @@
     "title": "コミュニティ"
   },
   "credits": {
+    "unit": "クレジット",
+    "buy": "購入",
+    "buying": "購入中…",
+    "noPackages": "現在購入できるクレジットパックはありません。",
+    "errorTitle": "問題が発生しました",
+    "packageDescription": "1 クレジットで 1 つの楽器の 1 小節を生成します。",
+    "openCheckout": "クレジットストアを開く",
+    "checkoutAccount": "ブラウザーでも同じ Moosiac アカウントを使用してください。",
+    "refreshBalance": "残高を更新",
+    "checkoutUnavailable": "クレジットストアを開けませんでした。",
+    "storeUnavailable": "このバージョンではクレジットを購入できません。",
     "balance": "残高",
     "outOfCreditsBody": "生成にはクレジットが必要ですが、残高が空です。チャージして続けましょう。作業中のものは何も失われていません。",
     "outOfCreditsTitle": "クレジットがありません",
@@ -124,6 +135,13 @@
     "title": "クレジット"
   },
   "dashboard": {
+    "workspaces": "ワークスペース",
+    "members": "メンバー",
+    "invitations": "招待",
+    "activeWorkspace": "現在のワークスペース：{{name}}",
+    "workspaceUnavailable": "先にワークスペースを選択してください。",
+    "workspaceCheckoutPending": "クレジットの購入を完了してから、ワークスペースを切り替えてください。",
+    "workspaceSaveFailed": "開いているプロジェクトに未保存の変更があります。保存してからワークスペースを切り替えてください。",
     "create": "作成",
     "empty": "まだプロジェクトがありません。",
     "generating": "生成中…",
@@ -1098,7 +1116,18 @@
     "sustainIgnore": "サスティンペダルを無視",
     "trackSummary": "MIDI トラックの概要",
     "tripletDetection": "三連符の検出",
-    "clefOfTrack": "音部記号：{{name}}"
+    "clefOfTrack": "音部記号：{{name}}",
+    "preview": "プレビュー",
+    "previewCount_one": "インポート後 {{count}} 音符。",
+    "previewCount_other": "インポート後 {{count}} 音符。",
+    "previewNone": "（音符なし）",
+    "previewImport": "インポートをプレビュー"
+  },
+  "importXml": {
+    "summary": "{{tracks}} トラック、{{notes}} 音符",
+    "warnings": "インポートの警告",
+    "allSupported": "未対応の要素は見つかりませんでした。",
+    "skipped": "未対応の要素はスキップされ、以下に報告されます（インポートは安全に続行されます）："
   },
   "inspector": {
     "articulation": "アーティキュレーション",
@@ -1326,6 +1355,8 @@
   },
   "resources": {
     "title": "リソース",
+    "empty": "利用できるリソースはまだありません。",
+    "errorTitle": "リソースを読み込めませんでした",
     "intro": "{{appName}} にそのまま取り込める無料の音楽を、各種ファイルが通るインポーターごとにまとめました。ファイルをダウンロードし、プロジェクトページのインポートを使ってください。",
     "group": {
       "scores": {
@@ -1589,6 +1620,15 @@
     "hint": "残したいものをロックしてから再生成してください。ロックした選択はそのまま残り、残りは新たに振られます。",
     "lock": "{{name}} を保つ",
     "groove": "グルーヴ",
+    "grooveFamily": "グルーヴの系統",
+    "selectGroove": "グルーヴを選択",
+    "preview": "グルーヴを試聴",
+    "stopPreview": "試聴を停止",
+    "previewUnavailable": "グルーヴを試聴できません。",
+    "varyDrums": "現在のドラムトラックに変化を加える",
+    "varyTitle": "現在のドラムトラックに変化を加えますか？",
+    "varyMessage": "ドラムトラックを、保存されたグルーヴのバリエーションで置き換えます。生成クレジットを消費します。",
+    "varyInstruction": "保存されたグルーヴの基本の拍を保ちながら、補助的な打音、強弱、フィルインに変化を加えてください。既存の編曲とセクションの区切りを維持してください。",
     "cycle": "コード",
     "arcEntry": "導入",
     "arcIntensity": "盛り上がり",

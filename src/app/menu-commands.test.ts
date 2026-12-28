@@ -16,16 +16,18 @@ import { resolve } from 'node:path';
 const read = (path: string) =>
   readFileSync(resolve(__dirname, '../..', path), 'utf8');
 
-async function loadWith(bridge: Record<string, unknown> | undefined) {
+async function loadWith(
+  bridge: Record<string, unknown> | undefined,
+  os = 'ios',
+  addListener = vi.fn(() => ({ remove() {} })),
+) {
   vi.resetModules();
   vi.doMock('react-native', () => ({
     NativeModules: { MoosiacMenuBridge: bridge },
     NativeEventEmitter: class {
-      addListener() {
-        return { remove() {} };
-      }
+      addListener = addListener;
     },
-    Platform: { OS: 'ios' },
+    Platform: { OS: os },
   }));
   vi.doMock('@/platform/projectsWindow', () => ({ focusMainWindow() {} }));
   return import('./menu-commands');
@@ -73,4 +75,49 @@ describe('the macOS and iPad menus', () => {
       /@"replacesTitleBar"\s*:\s*@NO/,
     );
   });
+});
+
+describe('desktop editor key bridge', () => {
+  it.each(['ios', 'android'])(
+    'does not subscribe to score keys on %s',
+    async os => {
+      const enabled = vi.fn();
+      const listener = vi.fn(() => ({ remove() {} }));
+      const { subscribeDesktopEditorKeys, hasDesktopEditorShortcuts } =
+        await loadWith(
+          {
+            setEditorShortcutsEnabled: enabled,
+          },
+          os,
+          listener,
+        );
+      subscribeDesktopEditorKeys(vi.fn())();
+      expect(hasDesktopEditorShortcuts()).toBe(false);
+      expect(listener).not.toHaveBeenCalled();
+      expect(enabled).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(['macos', 'windows'])(
+    'sets up and then releases the binding on %s',
+    async os => {
+      const enabled = vi.fn(),
+        remove = vi.fn();
+      const listener = vi.fn(() => ({ remove }));
+      const { subscribeDesktopEditorKeys } = await loadWith(
+        { setEditorShortcutsEnabled: enabled },
+        os,
+        listener,
+      );
+      const detach = subscribeDesktopEditorKeys(vi.fn());
+      expect(listener).toHaveBeenCalledWith(
+        'editorKeyDown',
+        expect.any(Function),
+      );
+      expect(enabled).toHaveBeenLastCalledWith(true);
+      detach();
+      expect(enabled).toHaveBeenLastCalledWith(false);
+      expect(remove).toHaveBeenCalled();
+    },
+  );
 });

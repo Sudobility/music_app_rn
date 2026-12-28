@@ -5,7 +5,7 @@
 import { jest } from '@jest/globals';
 import { act } from '@testing-library/react-native';
 import { renderWithApp } from '@/test/render';
-import { AudioImportSheet } from './AudioImportSheet';
+import { AudioImportDialog, nativeUploadFor } from './AudioImportDialog';
 
 const mockPickFile = jest.fn<() => Promise<string | null>>();
 
@@ -17,13 +17,22 @@ jest.mock('@/documents/file-picker', () => ({
   }),
 }));
 
-describe('AudioImportSheet', () => {
+describe('AudioImportDialog', () => {
+  it('uses the recording basename and preserves a Windows filesystem path', () => {
+    const uri = 'C:\\Users\\Music\\My Take.wav';
+    expect(nativeUploadFor(uri)).toEqual({
+      uri,
+      name: 'My Take.wav',
+      type: 'audio/wav',
+    });
+  });
+
   beforeEach(() => mockPickFile.mockReset());
 
   it('opens the OS picker as soon as it is asked to open', async () => {
     mockPickFile.mockResolvedValue(null);
     renderWithApp(
-      <AudioImportSheet open onClose={jest.fn()} onUpload={jest.fn()} />,
+      <AudioImportDialog open onClose={jest.fn()} onUpload={jest.fn()} />,
     );
     await act(async () => undefined);
     expect(mockPickFile).toHaveBeenCalledTimes(1);
@@ -32,7 +41,7 @@ describe('AudioImportSheet', () => {
   it('stays off screen until a file is chosen', async () => {
     mockPickFile.mockResolvedValue(null);
     const view = renderWithApp(
-      <AudioImportSheet open onClose={jest.fn()} onUpload={jest.fn()} />,
+      <AudioImportDialog open onClose={jest.fn()} onUpload={jest.fn()} />,
     );
     await act(async () => undefined);
     expect(view.queryByText('Import audio')).toBeNull();
@@ -42,7 +51,7 @@ describe('AudioImportSheet', () => {
     mockPickFile.mockResolvedValue(null);
     const onClose = jest.fn();
     renderWithApp(
-      <AudioImportSheet open onClose={onClose} onUpload={jest.fn()} />,
+      <AudioImportDialog open onClose={onClose} onUpload={jest.fn()} />,
     );
     await act(async () => undefined);
     expect(onClose).toHaveBeenCalled();
@@ -54,7 +63,7 @@ describe('AudioImportSheet', () => {
     mockPickFile.mockResolvedValue('/tmp/take-3.mp3');
     const onUpload = jest.fn();
     const view = renderWithApp(
-      <AudioImportSheet open onClose={jest.fn()} onUpload={onUpload} />,
+      <AudioImportDialog open onClose={jest.fn()} onUpload={onUpload} />,
     );
     await act(async () => undefined);
 
@@ -68,7 +77,7 @@ describe('AudioImportSheet', () => {
   it('says the recording is on its way while it is, and offers no way out of it', async () => {
     mockPickFile.mockResolvedValue('/tmp/take-3.mp3');
     const view = renderWithApp(
-      <AudioImportSheet open busy onClose={jest.fn()} onUpload={jest.fn()} />,
+      <AudioImportDialog open busy onClose={jest.fn()} onUpload={jest.fn()} />,
     );
     await act(async () => undefined);
 
@@ -81,7 +90,7 @@ describe('AudioImportSheet', () => {
     // with a message instead read as the one that was broken.
     const onUpload = jest.fn();
     renderWithApp(
-      <AudioImportSheet
+      <AudioImportDialog
         open
         available={false}
         onClose={jest.fn()}
@@ -97,7 +106,7 @@ describe('AudioImportSheet', () => {
     mockPickFile.mockResolvedValue('/tmp/take-3.mp3');
     const onUpload = jest.fn();
     const view = renderWithApp(
-      <AudioImportSheet
+      <AudioImportDialog
         open
         available={false}
         onClose={jest.fn()}
@@ -117,7 +126,7 @@ describe('AudioImportSheet', () => {
     // reader who only has to sign in must not be told the feature is absent.
     mockPickFile.mockResolvedValue('/tmp/take-3.mp3');
     const view = renderWithApp(
-      <AudioImportSheet
+      <AudioImportDialog
         open
         available={false}
         unavailableReason="signedOut"
@@ -137,7 +146,7 @@ describe('AudioImportSheet', () => {
     mockPickFile.mockResolvedValue(null);
     const onClose = jest.fn();
     const view = renderWithApp(
-      <AudioImportSheet
+      <AudioImportDialog
         open
         available={false}
         onClose={onClose}
@@ -154,7 +163,7 @@ describe('AudioImportSheet', () => {
   it('does not reopen the picker on an unrelated re-render', async () => {
     mockPickFile.mockResolvedValue('/tmp/take-3.mp3');
     const view = renderWithApp(
-      <AudioImportSheet
+      <AudioImportDialog
         open
         busy={false}
         onClose={jest.fn()}
@@ -165,7 +174,7 @@ describe('AudioImportSheet', () => {
     expect(mockPickFile).toHaveBeenCalledTimes(1);
 
     view.rerender(
-      <AudioImportSheet open busy onClose={jest.fn()} onUpload={jest.fn()} />,
+      <AudioImportDialog open busy onClose={jest.fn()} onUpload={jest.fn()} />,
     );
     expect(mockPickFile).toHaveBeenCalledTimes(1);
   });

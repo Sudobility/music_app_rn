@@ -18,21 +18,23 @@
  */
 import { useMemo } from 'react';
 import type { MusicHookContext } from '@sudobility/music_client';
-import { getMusicClient, getNetworkClient } from '@/config/server';
+import { getMusicClient, scopedNetwork, useWorkspaceId } from '@/config/server';
 import { CONSTANTS } from '@/config/constants';
 import { useAuth } from '@/auth/AuthContext';
 
 export function useServerContext(): MusicHookContext | null {
   const { user, getToken } = useAuth();
   const userId = user?.uid ?? null;
+  const workspaceId = useWorkspaceId(userId);
 
   return useMemo(() => {
     if (!getMusicClient()) return null;
     return {
-      networkClient: getNetworkClient(),
+      networkClient: scopedNetwork(workspaceId),
+      workspaceId,
       baseUrl: CONSTANTS.API_URL,
       getToken,
       userId,
     };
-  }, [getToken, userId]);
+  }, [getToken, userId, workspaceId]);
 }

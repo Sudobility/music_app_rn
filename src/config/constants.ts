@@ -12,6 +12,10 @@
  * the family has it.
  */
 export const CONSTANTS = {
+  REVENUECAT_API_KEY_IOS: process.env.VITE_REVENUECAT_API_KEY_IOS ?? '',
+  REVENUECAT_API_KEY_ANDROID: process.env.VITE_REVENUECAT_API_KEY_ANDROID ?? '',
+  REVENUECAT_API_KEY_MACOS: process.env.VITE_REVENUECAT_API_KEY_MACOS ?? '',
+  SHOW_ENTITIES: process.env.VITE_SHOW_ENTITIES === 'true',
   API_URL: process.env.MUSIC_API_URL ?? 'http://localhost:8032',
   /**
    * Where the web app is served — what a shared link to a published score

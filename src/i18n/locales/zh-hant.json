@@ -115,6 +115,17 @@
     "title": "社群"
   },
   "credits": {
+    "unit": "點數",
+    "buy": "購買",
+    "buying": "購買中…",
+    "noPackages": "目前沒有可購買的點數套裝。",
+    "errorTitle": "出現問題",
+    "packageDescription": "一點數可為一件樂器生成一個小節。",
+    "openCheckout": "開啟點數商店",
+    "checkoutAccount": "請在瀏覽器中登入同一個 Moosiac 帳號。",
+    "refreshBalance": "重新整理餘額",
+    "checkoutUnavailable": "無法開啟點數商店。",
+    "storeUnavailable": "此版本無法購買點數。",
     "balance": "餘額",
     "outOfCreditsBody": "生成需要消耗積分，您的餘額已用完。充值後即可繼續，您的工作不會丟失。",
     "outOfCreditsTitle": "積分不足",
@@ -124,6 +135,13 @@
     "title": "點數"
   },
   "dashboard": {
+    "workspaces": "工作區",
+    "members": "成員",
+    "invitations": "邀請",
+    "activeWorkspace": "目前工作區：{{name}}",
+    "workspaceUnavailable": "請先選擇工作區。",
+    "workspaceCheckoutPending": "請先完成點數購買，再切換工作區。",
+    "workspaceSaveFailed": "有一個開啟的專案仍有未儲存的變更。請儲存後再切換工作區。",
     "create": "建立",
     "empty": "還沒有專案。",
     "generating": "生成中…",
@@ -1098,7 +1116,18 @@
     "sustainIgnore": "忽略延音踏板",
     "trackSummary": "MIDI 音軌概覽",
     "tripletDetection": "三連音檢測",
-    "clefOfTrack": "譜號：{{name}}"
+    "clefOfTrack": "譜號：{{name}}",
+    "preview": "預覽",
+    "previewCount_one": "匯入後共 {{count}} 個音符。",
+    "previewCount_other": "匯入後共 {{count}} 個音符。",
+    "previewNone": "（沒有音符）",
+    "previewImport": "預覽匯入結果"
+  },
+  "importXml": {
+    "summary": "{{tracks}} 條音軌，{{notes}} 個音符",
+    "warnings": "匯入警告",
+    "allSupported": "未發現不支援的元素。",
+    "skipped": "不支援的元素已被跳過，並在下方列出（匯入仍會安全進行）："
   },
   "inspector": {
     "articulation": "演奏法",
@@ -1326,6 +1355,8 @@
   },
   "resources": {
     "title": "資源",
+    "empty": "目前沒有可用資源。",
+    "errorTitle": "無法載入資源",
     "intro": "可直接匯入 {{appName}} 的免費音樂，按各類檔案對應的匯入方式分組。下載檔案後，在專案頁面使用「匯入」。",
     "group": {
       "scores": {
@@ -1589,6 +1620,15 @@
     "hint": "鎖定想保留的選項後重新生成：鎖定的選項保持不變，其餘的重新隨機選擇。",
     "lock": "保留{{name}}",
     "groove": "律動",
+    "grooveFamily": "律動類別",
+    "selectGroove": "選擇律動",
+    "preview": "試聽律動",
+    "stopPreview": "停止試聽",
+    "previewUnavailable": "無法試聽此律動。",
+    "varyDrums": "為目前鼓軌產生變奏",
+    "varyTitle": "要為目前的鼓軌產生變奏嗎？",
+    "varyMessage": "這會用已儲存律動的變奏取代目前鼓軌，並消耗生成點數。",
+    "varyInstruction": "保留已儲存律動的基本拍點，並變化輔助鼓點、力度和過門。遵循現有編排並保留各段落的邊界。",
     "cycle": "和絃",
     "arcEntry": "開頭",
     "arcIntensity": "推進",

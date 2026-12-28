@@ -115,6 +115,17 @@
     "title": "Communauté"
   },
   "credits": {
+    "unit": "crédits",
+    "buy": "Acheter",
+    "buying": "Achat…",
+    "noPackages": "Aucun pack de crédits n’est disponible pour le moment.",
+    "errorTitle": "Une erreur s'est produite",
+    "packageDescription": "Un crédit écrit une mesure pour un instrument.",
+    "openCheckout": "Ouvrir la boutique de crédits",
+    "checkoutAccount": "Utilisez le même compte Moosiac dans votre navigateur.",
+    "refreshBalance": "Actualiser le solde",
+    "checkoutUnavailable": "Impossible d’ouvrir la boutique de crédits.",
+    "storeUnavailable": "L’achat de crédits est indisponible dans cette version.",
     "balance": "Solde",
     "outOfCreditsBody": "La génération nécessite des crédits, et votre solde est vide. Rechargez pour continuer — rien de ce sur quoi vous travailliez n'a été perdu.",
     "outOfCreditsTitle": "Plus de crédits",
@@ -124,6 +135,13 @@
     "title": "Crédits"
   },
   "dashboard": {
+    "workspaces": "Espaces de travail",
+    "members": "Membres",
+    "invitations": "Invitations",
+    "activeWorkspace": "Espace de travail actif : {{name}}",
+    "workspaceUnavailable": "Choisissez d’abord un espace de travail.",
+    "workspaceCheckoutPending": "Terminez l’achat de crédits avant de changer d’espace de travail.",
+    "workspaceSaveFailed": "Un projet ouvert comporte des modifications non enregistrées. Enregistrez-le avant de changer d’espace de travail.",
     "create": "Créer",
     "empty": "Aucun projet pour l'instant.",
     "generating": "Génération…",
@@ -963,6 +981,7 @@
       "house": "House",
       "jazz": "Jazz",
       "lofi": "Lo-fi",
+      "bollywood": "Bollywood",
       "march": "Marche",
       "pop": "Pop",
       "punk": "Punk",
@@ -1097,7 +1116,18 @@
     "sustainIgnore": "Ignorer la pédale de sustain",
     "trackSummary": "Résumé des pistes MIDI",
     "tripletDetection": "Détection des triolets",
-    "clefOfTrack": "Clé : {{name}}"
+    "clefOfTrack": "Clé : {{name}}",
+    "preview": "Aperçu",
+    "previewCount_one": "{{count}} note après l'importation.",
+    "previewCount_other": "{{count}} notes après l'importation.",
+    "previewNone": "(aucune note)",
+    "previewImport": "Prévisualiser l'importation"
+  },
+  "importXml": {
+    "summary": "{{tracks}} piste(s), {{notes}} notes",
+    "warnings": "Avertissements d'importation",
+    "allSupported": "Aucun élément non pris en charge n'a été trouvé.",
+    "skipped": "Des éléments non pris en charge ont été ignorés et sont signalés ci-dessous (l'importation se poursuit quand même en toute sécurité) :"
   },
   "inspector": {
     "articulation": "Articulation",
@@ -1325,6 +1355,8 @@
   },
   "resources": {
     "title": "Ressources",
+    "empty": "Aucune ressource n’est encore disponible.",
+    "errorTitle": "Impossible de charger les ressources",
     "intro": "De la musique gratuite que vous pouvez importer directement dans {{appName}}, regroupée par l'importateur que chaque type de fichier alimente. Téléchargez un fichier, puis utilisez Importer sur la page des projets.",
     "group": {
       "scores": {
@@ -1588,6 +1620,15 @@
     "hint": "Verrouillez ce que vous voulez garder, puis régénérez : les choix verrouillés restent, le reste est retiré au sort.",
     "lock": "Garder {{name}}",
     "groove": "Groove",
+    "grooveFamily": "Famille de grooves",
+    "selectGroove": "Choisir un groove",
+    "preview": "Écouter le groove",
+    "stopPreview": "Arrêter l’aperçu",
+    "previewUnavailable": "L’aperçu du groove est indisponible.",
+    "varyDrums": "Varier la piste de batterie actuelle",
+    "varyTitle": "Varier la piste de batterie actuelle ?",
+    "varyMessage": "La piste de batterie sera remplacée par une variation de son groove enregistré. Cette opération utilise des crédits de génération.",
+    "varyInstruction": "Variez les frappes d’accompagnement, les nuances et les breaks tout en conservant la pulsation du groove enregistré. Respectez l’arrangement existant et les limites de ses sections.",
     "cycle": "Accords",
     "arcEntry": "Ouverture",
     "arcIntensity": "Montée",

@@ -15,7 +15,11 @@ import { ConsumablesApiClient } from '@sudobility/consumables_client';
 import { EntityClient } from '@sudobility/entity_client';
 import type { NetworkClient } from '@sudobility/types';
 import { CONSTANTS } from '@/config/constants';
-import { getNetworkClient } from '@/config/server';
+import {
+  useWorkspaceId,
+  getNetworkClient,
+  scopedNetwork,
+} from '@/config/server';
 
 /**
  * The address as the server knows it: with no slash after the path.
@@ -78,16 +82,18 @@ export function authenticated(
 
 export function useConsumablesClient(
   getToken: () => Promise<string | null>,
+  userId?: string | null,
 ): ConsumablesApiClient | null {
+  const workspaceId = useWorkspaceId(userId);
   return useMemo(
     () =>
       CONSTANTS.API_URL
         ? new ConsumablesApiClient({
             baseUrl: CONSTANTS.API_URL,
-            networkClient: authenticated(getNetworkClient(), getToken),
+            networkClient: authenticated(scopedNetwork(workspaceId), getToken),
           })
         : null,
-    [getToken],
+    [getToken, workspaceId],
   );
 }
 

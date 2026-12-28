@@ -52,11 +52,12 @@ import { CreditsScreen } from './CreditsScreen';
 import { ScreenScaffold } from './ScreenScaffold';
 import { AccountSection } from './settings/AccountSection';
 import { ClaudeSection } from './settings/ClaudeSection';
-import { ApiKeysSection } from './settings/ApiKeysSection';
+import { EntityApiKeysPage } from './settings/ApiKeysSection';
 import { CreditHistorySection } from './settings/CreditHistorySection';
 import { ManageCouponsSection } from './settings/ManageCouponsSection';
 import { ReviewFlagsSection } from './settings/ReviewFlagsSection';
 import { LegalSection } from './settings/LegalSection';
+import { EntitiesPage } from './settings/EntitiesPage';
 import { trackScreenView } from '@/analytics';
 
 /** The sections, in the order they are listed. */
@@ -64,6 +65,9 @@ export const SETTINGS_SECTIONS = [
   'account',
   'credits',
   'history',
+  'workspaces',
+  'members',
+  'invitations',
   'apiKeys',
   'manageCoupons',
   'reviewFlags',
@@ -79,6 +83,9 @@ const SECTION_LABEL: Record<SettingsSection, string> = {
   account: 'settings.account',
   credits: 'nav.credits',
   history: 'dashboard.creditHistory',
+  workspaces: 'dashboard.workspaces',
+  members: 'dashboard.members',
+  invitations: 'dashboard.invitations',
   apiKeys: 'dashboard.apiKeys',
   manageCoupons: 'dashboard.manageCoupons',
   reviewFlags: 'dashboard.reviewFlags',
@@ -106,10 +113,17 @@ const ADMIN_ONLY: readonly SettingsSection[] = ['manageCoupons', 'reviewFlags'];
 export function settingsSectionsFor(
   signedIn: boolean,
   siteAdmin: boolean,
+  showEntities = CONSTANTS.SHOW_ENTITIES,
 ): SettingsSection[] {
   return SETTINGS_SECTIONS.filter(section => {
     if (FOR_EVERYONE.includes(section)) return true;
     if (!signedIn) return false;
+    if (
+      section === 'workspaces' ||
+      section === 'members' ||
+      section === 'invitations'
+    )
+      return showEntities;
     return siteAdmin || !ADMIN_ONLY.includes(section);
   });
 }
@@ -157,7 +171,10 @@ export function SettingsScreen({ navigation, route }: SettingsScreenProps) {
   const requested = route.params?.section;
   const requestedAt = route.params?.at;
   useEffect(() => {
-    if (requested !== undefined) setChosen(requested);
+    if (requested !== undefined) {
+      setChosen(requested);
+      setDetailFocused(true);
+    }
   }, [requested, requestedAt]);
 
   const entries = [
@@ -210,7 +227,12 @@ export function SettingsScreen({ navigation, route }: SettingsScreenProps) {
             {section === 'account' ? <AccountSection /> : null}
             {section === 'credits' ? <CreditsScreen /> : null}
             {section === 'history' ? <CreditHistorySection /> : null}
-            {section === 'apiKeys' ? <ApiKeysSection /> : null}
+            {section === 'workspaces' ||
+            section === 'members' ||
+            section === 'invitations' ? (
+              <EntitiesPage section={section} />
+            ) : null}
+            {section === 'apiKeys' ? <EntityApiKeysPage /> : null}
             {section === 'manageCoupons' ? <ManageCouponsSection /> : null}
             {section === 'reviewFlags' ? <ReviewFlagsSection /> : null}
             {section === 'appearance' ? <AppearanceSection /> : null}

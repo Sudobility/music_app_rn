@@ -74,10 +74,11 @@ const WORDED_DIFFERENTLY: Record<string, string> = {
   'importMidi.description': 'document vs project',
   'inspector.scoreTitleHint': 'document name vs project name',
   'library.saveFailed': 'a save here, an autosave there',
-  // The web sells credits and the native app cannot — `consumables_pages` has
-  // no React Native build, so the native copy explains the rate instead.
+  // Native store prices come from the platform store and can vary by market.
   'credits.rate': 'the web quotes a price, the native app a rate',
   'credits.balance': 'balance is unambiguous on a screen of its own',
+  'credits.noPackages':
+    'the web message includes setup advice for a newly deployed web store',
   // A tooltip on a pointer has room to explain; a long-press hint on a phone
   // does not, and a hint that wraps to three lines is a hint nobody reads.
   'editor.arpeggiateHint': 'pointer tooltip vs touch hint',

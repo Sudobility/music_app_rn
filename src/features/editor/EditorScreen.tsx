@@ -28,10 +28,14 @@ import { UnsavedQuitGuard } from '@/features/documents/UnsavedQuitGuard';
 import { exportDocument } from '@/documents/export';
 import type { ExportFormat } from '@/documents/export';
 import { ExportSheet } from '@/features/documents/ExportSheet';
-import { useMenuAvailability, useMenuCommand } from '@/app/menu-commands';
+import {
+  hasDesktopEditorShortcuts,
+  useMenuAvailability,
+  useMenuCommand,
+} from '@/app/menu-commands';
 import { useEditorHeader } from './useEditorHeader';
 import { ProjectsPopup } from './ProjectsPopup';
-import { ShortcutsSheet } from '@/features/shortcuts/ShortcutsSheet';
+import { ShortcutHelpDialog } from '@sudobility/music_ui_rn';
 import { goToTab, hasTabBar } from '@/app/tab-bar';
 import type { MenuCommand } from '@/app/menu-commands';
 import { canPrint, printScore } from '@/features/print/print-service';
@@ -41,8 +45,8 @@ import { devicePrefs, useDevicePrefs } from '@/config/useDevicePrefs';
 import { defaultPaperSizeFor } from '@sudobility/music_types';
 import { getDeviceLocaleTags } from '@sudobility/building_blocks_rn';
 import type { PrintPlanOptions } from '@sudobility/music_drawing';
-import { ReplaceMusicSheet } from '@sudobility/music_ui_rn';
-import { GenerateTrackSheet } from '@sudobility/music_ui_rn';
+import { ReplaceMusicDialog } from '@sudobility/music_ui_rn';
+import { GenerateTrackDialog } from '@sudobility/music_ui_rn';
 import { prepareReplacement } from '@sudobility/music_editing';
 import type { ReplaceScope } from '@sudobility/music_types';
 import { GenerationOverlay } from '@sudobility/music_ui_rn';
@@ -66,9 +70,12 @@ import {
   exportFilename as documentFilename,
   isOutOfCredits,
   regenerateWithLocks,
+  prepareGrooveVariation,
+  findTrack,
   replacementRegion,
   reportError,
 } from '@sudobility/music_lib';
+import type { LockableChoice } from '@sudobility/music_lib';
 import { getAppServices } from '@/config/initialize';
 import { getMusicClient } from '@/config/server';
 import { useServerContext } from '@/config/useServerContext';
@@ -257,14 +264,17 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
   const [replaceScope, setReplaceScope] = useState<ReplaceScope | null>(null);
   const [generateTrackOpen, setGenerateTrackOpen] = useState(false);
   const selection = useStore(document.store, s => s.selection);
-  const hasSelection =
-    selection.eventIds.length > 0 || selection.measureIds.length > 0;
   const activeTrackId = useStore(document.store, selectActiveTrackId);
   // What the open Replace will bill: the bars its region touches, per track.
   const replaceRegion =
     score && replaceScope
       ? replacementRegion(score, selection, activeTrackId, replaceScope)
       : null;
+  const replacementTrackIds = replaceRegion?.range.trackIds;
+  const replaceTrackName =
+    score && replacementTrackIds?.length === 1
+      ? (findTrack(score, replacementTrackIds[0])?.name ?? undefined)
+      : undefined;
   const replaceCredits =
     score && replaceRegion
       ? estimateReplacementCredits(score, replaceRegion)
@@ -374,6 +384,21 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
   */
   const starting = usePendingAction<'again' | 'track' | 'replace' | 'bars'>();
   const startGeneration = starting.run;
+  const varyDrums = useCallback(async () => {
+    const current = document.store.getState().score;
+    if (!projectId) return;
+    const request = prepareGrooveVariation(
+      current,
+      t('generationChoices.varyInstruction'),
+      lastGeneration?.request.style,
+    );
+    if (!request) return;
+    await startGeneration(
+      () => generation.start('replace-track', request),
+      'replace',
+    );
+  }, [document, generation, lastGeneration, projectId, startGeneration, t]);
+
   const generateInsertedBars = useCallback(async () => {
     if (!projectId) return;
     const prepared = prepareReplacement(document.store, 'measures', {
@@ -437,7 +462,7 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
     empty wallet. A job refused anyway (the balance ran out in another tab)
     still reaches the paywall through the 402.
   */
-  const { balance } = useCreditBalance(getToken, user !== null);
+  const { balance } = useCreditBalance(getToken, user?.uid ?? null);
   const outOfCredits = isOutOfCredits(balance, siteAdmin);
 
   const runExport = useCallback(
@@ -654,7 +679,7 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
       onSave,
       onExport,
       exporting: exporting.pending,
-      onShortcuts,
+      onShortcuts: hasDesktopEditorShortcuts() ? onShortcuts : undefined,
       ...(projectId ? { onSnapshots } : {}),
       ...(canPrint() ? { onPrint, printing } : {}),
     },
@@ -668,10 +693,23 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
       initialScroll={initialScroll}
       onLeaveScroll={onLeaveScroll}
       menuActive={focused}
+      shortcutsEnabled={
+        !(
+          exportOpen ||
+          snapshotsOpen ||
+          replaceScope ||
+          generateTrackOpen ||
+          paywallOpen ||
+          pendingScope ||
+          printOpen ||
+          masterOpen ||
+          shortcutsOpen
+        )
+      }
       onSave={onSave}
       onExport={onExport}
       exporting={exporting.pending}
-      onShortcuts={onShortcuts}
+      onShortcuts={hasDesktopEditorShortcuts() ? onShortcuts : undefined}
       onVoiceTranscriptionJob={(projectId, cancel, progress) =>
         setVoiceJob(projectId ? { cancel, progress: progress ?? null } : null)
       }
@@ -691,19 +729,30 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
               record: lastGeneration,
               // Nothing starts while a job owns the project, and a spent
               // balance gates it like every other generation here.
-              generating: generation.generating || outOfCredits,
+              generating:
+                generation.generating || starting.pending || outOfCredits,
               // The same request, with only the locked choices kept and the
               // rest rolled again by the server.
-              onGenerateAgain: async lockedKeys => {
+              onGenerateAgain: async (
+                lockedKeys: LockableChoice[],
+                groove?: string,
+              ) => {
+                const request = regenerateWithLocks(
+                  lastGeneration,
+                  lockedKeys,
+                  groove,
+                );
                 await startGeneration(
-                  () =>
-                    generation.start(
-                      'generate-score',
-                      regenerateWithLocks(lastGeneration, lockedKeys),
-                    ),
+                  () => generation.start('generate-score', request),
                   'again',
                 );
               },
+              ...(score.tracks.some(
+                track =>
+                  track.clef === 'percussion' && track.measures.length > 0,
+              )
+                ? { onVaryGroove: varyDrums }
+                : {}),
             },
           }
         : {})}
@@ -752,9 +801,10 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
             }
             defaultPaperSize={defaultPaperSizeFor(getDeviceLocaleTags())}
           />
-          <GenerateTrackSheet
+          <GenerateTrackDialog
             open={generateTrackOpen}
             score={score}
+            devicePrefs={devicePrefs}
             onClose={() => setGenerateTrackOpen(false)}
             submitting={starting.pendingKey === 'track'}
             onSubmit={request => {
@@ -787,10 +837,12 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
             onClose={() => setPaywallOpen(false)}
             onOpenCredits={() => navigation.navigate('Credits')}
           />
-          <ReplaceMusicSheet
+          <ReplaceMusicDialog
             open={replaceScope !== null}
             scope={replaceScope ?? 'notes'}
-            canSubmit={hasSelection}
+            region={replaceRegion}
+            trackLabel={replaceTrackName}
+            devicePrefs={devicePrefs}
             estimatedCredits={replaceCredits}
             onClose={() => setReplaceScope(null)}
             submitting={starting.pendingKey === 'replace'}
@@ -800,8 +852,7 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
               /*
                 `prepareReplacement` turns the settings into the request the
                 server needs, and answers null when there is nothing to
-                replace — which is the same test the button's `canSubmit`
-                uses, checked again here because the selection can change
+                replace — which is the same test the dialog uses, checked again here because the selection can change
                 while the sheet is open.
               */
               const prepared = prepareReplacement(
@@ -822,10 +873,16 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
               }, 'replace');
             }}
           />
-          <ShortcutsSheet
-            open={shortcutsOpen}
-            onClose={() => setShortcutsOpen(false)}
-          />
+          {hasDesktopEditorShortcuts() ? (
+            <ShortcutHelpDialog
+              open={shortcutsOpen}
+              onClose={() => setShortcutsOpen(false)}
+              onOpenDocs={() => {
+                setShortcutsOpen(false);
+                goToTab(navigation, 'Docs', { topicId: 'shortcuts' });
+              }}
+            />
+          ) : null}
           <SnapshotsSheet
             open={snapshotsOpen}
             document={document}

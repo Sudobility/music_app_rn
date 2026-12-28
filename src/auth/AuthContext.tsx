@@ -41,6 +41,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LayoutAnimation, Platform, UIManager } from 'react-native';
 import { FIREBASE_CONFIG, SIGN_IN_CONFIG } from '@/config/env';
 import { trackUserId } from '@/analytics';
+import { clearWorkspaceForOtherUser } from '@/config/server';
+import { syncCreditStoreUser } from '@/features/credits/credit-store-service';
 import { loadAppleAuthModule } from './apple-auth-module';
 
 export type { AuthUser, AuthContextValue } from '@sudobility/auth_lib/auth-js';
@@ -92,6 +94,8 @@ const AUTH_CONFIG: FirebaseAuthConfig = {
   // sign-out: Firebase Analytics handles that itself.
   onUserChanged: user => {
     if (user) trackUserId(user.uid);
+    clearWorkspaceForOtherUser(user?.uid ?? null);
+    syncCreditStoreUser(user?.uid);
   },
   onIdentityChange: (prev, next) => {
     if (prev !== null && prev !== next) {

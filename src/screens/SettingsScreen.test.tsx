@@ -34,6 +34,7 @@ jest.mock('@/config/ThemeContext', () => ({
 jest.mock('@/config/server', () => ({
   getMusicClient: () => ({}),
   getNetworkClient: () => ({}),
+  useWorkspaceId: () => null,
 }));
 jest.mock('@/features/credits/useCreditBalance', () => ({
   useCreditBalance: () => ({
@@ -62,7 +63,7 @@ jest.mock('./settings/ClaudeSection', () => ({
   ClaudeSection: mockSection('claude section'),
 }));
 jest.mock('./settings/ApiKeysSection', () => ({
-  ApiKeysSection: mockSection('api keys section'),
+  EntityApiKeysPage: mockSection('api keys section'),
 }));
 jest.mock('./settings/ManageCouponsSection', () => ({
   ManageCouponsSection: mockSection('manage coupons section'),
@@ -122,6 +123,17 @@ function listed(view: ReturnType<typeof setup>): string[] {
 }
 
 describe('settingsSectionsFor', () => {
+  it('shows the workspace tools only to signed-in users when enabled', () => {
+    const sections = ['workspaces', 'members', 'invitations'] as const;
+    expect(settingsSectionsFor(true, false, true)).toEqual(
+      expect.arrayContaining([...sections]),
+    );
+    for (const section of sections) {
+      expect(settingsSectionsFor(false, false, true)).not.toContain(section);
+      expect(settingsSectionsFor(true, false, false)).not.toContain(section);
+    }
+  });
+
   it('offers the way in, the device, and the legal pages to somebody signed out', () => {
     expect(settingsSectionsFor(false, false)).toEqual([
       'account',
@@ -177,7 +189,6 @@ describe('SettingsScreen', () => {
       'Account',
       'Appearance',
       'AI assistants',
-      'AI assistants',
       'Privacy Policy',
       'Terms of Service',
     ]);
@@ -192,7 +203,6 @@ describe('SettingsScreen', () => {
       'Credit history',
       'API keys',
       'Appearance',
-      'AI assistants',
       'AI assistants',
       'Privacy Policy',
       'Terms of Service',

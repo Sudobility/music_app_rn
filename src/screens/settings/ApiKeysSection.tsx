@@ -18,6 +18,7 @@ import { FieldRow } from '@sudobility/music_ui_rn';
 import { usePendingAction } from '@sudobility/music_ui_rn';
 import {
   useCreateApiKey,
+  useCurrentEntityOptional,
   useEntities,
   useEntityApiKeys,
   useRevokeApiKey,
@@ -31,9 +32,10 @@ import { useEntityClient } from '@/features/account/useAccountClients';
 import { SelectableText } from '@sudobility/music_ui_rn';
 import { ScreenScaffold, ServerUnavailable } from '../ScreenScaffold';
 
-export function ApiKeysSection() {
+export function EntityApiKeysPage() {
   const { getToken } = useAuth();
   const client = useEntityClient(getToken);
+  const current = useCurrentEntityOptional();
   if (!client) {
     return (
       <ScreenScaffold>
@@ -41,17 +43,29 @@ export function ApiKeysSection() {
       </ScreenScaffold>
     );
   }
-  return <Keys client={client} />;
+  return (
+    <Keys
+      key={current?.currentEntitySlug ?? 'personal'}
+      client={client}
+      activeSlug={current?.currentEntitySlug}
+    />
+  );
 }
 
-function Keys({ client }: { client: EntityClient }) {
+function Keys({
+  client,
+  activeSlug,
+}: {
+  client: EntityClient;
+  activeSlug?: string | null;
+}) {
   const { t } = useTranslation();
   const entities = useEntities(client);
   const workspace =
     entities.data?.find(entity => entity.entityType === 'personal') ??
     entities.data?.[0] ??
     null;
-  const slug = workspace?.entitySlug ?? null;
+  const slug = activeSlug ?? workspace?.entitySlug ?? null;
   const keys = useEntityApiKeys(client, slug);
   const create = useCreateApiKey(client);
   const revoke = useRevokeApiKey(client);
@@ -204,3 +218,6 @@ function Keys({ client }: { client: EntityClient }) {
     </ScreenScaffold>
   );
 }
+
+/** Account settings entry point. */
+export const ApiKeysSection = EntityApiKeysPage;

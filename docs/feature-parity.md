@@ -4,12 +4,64 @@ Reviewed from the two codebases rather than from memory — the web toolbar's
 wired actions, its inspector fields, its routes and its dialogs, each checked
 against the native tree.
 
-**At parity, with two named exceptions.** A score can be opened, imported,
-edited, heard, printed, exported and saved; every screen the web app has exists
-here; and the server half — projects, generation, snapshots and publishing —
-works. What is left is listed under *Not implemented*, and neither entry is a
-platform gap: one is a web-only convenience, and the other is a limit of the
-model that both apps share.
+Web and native share editor features unless the interaction depends on one
+platform. Matching UI uses the same component names. Music and request rules
+belong in `music_lib` or the relevant domain package. Network behavior belongs
+in `music_client`. Platform code supplies the controls, audio engines, file
+pickers, and other operating-system adapters.
+
+## Current parity review
+
+- `GenerationChoices` exposes the same groove catalog, audition, selection,
+  locking, and drum-only variation on web and native. The preview schedule
+  and replacement request come from `music_lib`. Native waits for its player
+  before scheduling the first beat. The two apps also share the meter
+  options for 6/8 rock and pop.
+- `MidiImportWizard` shows the parsed note preview for the chosen options.
+  `MusicXmlImportDialog` shows the score summary and warnings before creating
+  a project. Native file selection stays in the app shell.
+- `GenerateTrackDialog` and `ReplaceMusicDialog` expose the generation
+  model preference. Replace shows the shared region, single-track label,
+  and credit estimate before submission. The snapshot and audio import
+  dialogs use the same names on web and native.
+- Windows uses its own React Native resolver and synth adapter. A Metro
+  bundle verifies module resolution and packaging. Native audio and device
+  behavior require a device or emulator run.
+- macOS and Windows use the same editor shortcut actions as the web app
+  through `music_editing`. iOS and Android use the editor's touch controls.
+  Desktop shortcut help uses `ShortcutHelpDialog` and links to the Docs topic.
+- Windows profile pictures use the same square crop, output size, JPEG quality
+  steps, and upload limit as the other platforms. Windows prepares the JPEG
+  through Windows Imaging Component.
+- Microphone recording and audio-to-score import are wired on native. Web and
+  native use one transcription workflow in `music_client`. Windows gives the
+  multipart uploader a local path and uses the picked file's basename.
+- Native Settings includes workspaces, members, invitations, and workspace
+  API keys behind `VITE_SHOW_ENTITIES`, the same flag as web. Both apps use
+  `CurrentEntityProvider` from `entity_client`. On native it remembers the
+  choice through AsyncStorage, and the app saves and closes open cloud
+  documents before a workspace switch. Project caches use the account and
+  workspace together.
+- All native targets expose credit purchasing, balance, redemption, and
+  history. iOS and Android use the RevenueCat React Native SDK with App Store
+  and Play Billing. macOS uses the shared adapter with a native RevenueCat
+  bridge. Windows opens the web credit store in the system browser and
+  refreshes the balance when the app returns to the foreground.
+- Set `VITE_REVENUECAT_API_KEY_IOS`, `VITE_REVENUECAT_API_KEY_ANDROID`, and
+  `VITE_REVENUECAT_API_KEY_MACOS` to the corresponding public SDK keys for
+  store-enabled builds. The RevenueCat offerings must map the platforms'
+  store products to credits configured on the API. Test checkout with the
+  platform sandbox and verify the credited balance and ledger.
+- Checkout records the buyer, credit product, and destination before the
+  store sheet opens. Receipt confirmation and RevenueCat delivery use the
+  same store transaction ID and destination. A delayed webhook with more
+  than one possible destination waits for verified checkout confirmation.
+  Deploy the updated billing packages and API before enabling the updated
+  app checkout. The API initializes the checkout table on boot.
+- Browser tab and window audio capture uses the browser's sharing picker.
+- Validate desktop keyboard focus, Windows avatar upload, and audio recording
+  and upload on the target OS before release. A Metro bundle covers JavaScript
+  packaging and platform-module selection.
 
 ## Implemented
 

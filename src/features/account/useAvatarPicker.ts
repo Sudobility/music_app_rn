@@ -28,14 +28,10 @@
 import { useCallback } from 'react';
 import { Platform } from 'react-native';
 import type { NativeUploadFile } from '@sudobility/music_client';
-import { AVATAR_MAX_BYTES } from '@sudobility/music_types';
+import { canPrepareAvatar, prepareAvatar } from './avatar-image';
 import { createFilePicker } from '@/documents/file-picker';
 
-/** The side of the square a picture is reduced to, in pixels. */
-const AVATAR_SIZE = 256;
 const EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'] as const;
-/** Base64 spends four characters on three bytes. */
-const bytesOf = (base64: string): number => Math.floor((base64.length * 3) / 4);
 
 export type AvatarPicker = {
   /** False where this build cannot prepare a picture. */
@@ -82,67 +78,13 @@ export async function pickPicturePath(): Promise<string | null> {
 }
 
 export function useAvatarPicker(): AvatarPicker {
-  const supported = Platform.OS !== 'windows';
+  const supported = canPrepareAvatar();
 
   const pick = useCallback(async (): Promise<NativeUploadFile | null> => {
     const path = await pickPicturePath();
     if (!path) return null;
 
-    /* eslint-disable @typescript-eslint/no-require-imports */
-    const { Skia, ImageFormat } =
-      require('@shopify/react-native-skia') as typeof import('@shopify/react-native-skia');
-    // Asked for here, like Skia: its module throws while loading where its
-    // native half is missing, as on Windows, which would take this screen
-    // down with it.
-    const fsModule =
-      require('react-native-fs') as typeof import('react-native-fs') & {
-        default?: typeof import('react-native-fs');
-      };
-    const RNFS = fsModule.default ?? fsModule;
-    /* eslint-enable @typescript-eslint/no-require-imports */
-
-    const encoded = await RNFS.readFile(
-      path.replace(/^file:\/\//, ''),
-      'base64',
-    );
-    const image = Skia.Image.MakeImageFromEncoded(
-      Skia.Data.fromBase64(encoded),
-    );
-    if (!image) throw new Error('Not an image');
-
-    const surface = Skia.Surface.MakeOffscreen(AVATAR_SIZE, AVATAR_SIZE);
-    if (!surface) throw new Error('No drawing surface');
-    const side = Math.min(image.width(), image.height());
-    surface
-      .getCanvas()
-      .drawImageRect(
-        image,
-        Skia.XYWHRect(
-          (image.width() - side) / 2,
-          (image.height() - side) / 2,
-          side,
-          side,
-        ),
-        Skia.XYWHRect(0, 0, AVATAR_SIZE, AVATAR_SIZE),
-        Skia.Paint(),
-      );
-    surface.flush();
-    const snapshot = surface.makeImageSnapshot();
-
-    // Stepping the quality down until it fits: at this size the first step
-    // almost always does.
-    for (const quality of [90, 75, 60, 45]) {
-      const jpeg = snapshot.encodeToBase64(ImageFormat.JPEG, quality);
-      if (bytesOf(jpeg) > AVATAR_MAX_BYTES) continue;
-      const target = `${RNFS.CachesDirectoryPath}/avatar-${Date.now()}.jpg`;
-      await RNFS.writeFile(target, jpeg, 'base64');
-      return {
-        uri: `file://${target}`,
-        name: 'avatar.jpg',
-        type: 'image/jpeg',
-      };
-    }
-    throw new Error('Too large');
+    return prepareAvatar(path);
   }, []);
 
   return { supported, pick };

@@ -59,7 +59,7 @@ export type ServerProjectCreation = {
 export function useServerProjectCreation(): ServerProjectCreation {
   const { user, getToken } = useAuth();
   const siteAdmin = useSiteAdmin();
-  const { balance, refresh } = useCreditBalance(getToken, user !== null);
+  const { balance, refresh } = useCreditBalance(getToken, user?.uid ?? null);
   const signedIn = user !== null;
   const account = useMemo(
     () => ({ signedIn, balance, siteAdmin }),

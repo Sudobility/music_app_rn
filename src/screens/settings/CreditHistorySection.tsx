@@ -61,8 +61,8 @@ function usePages<T>(
 
 export function CreditHistorySection() {
   const { t } = useTranslation();
-  const { getToken } = useAuth();
-  const client = useConsumablesClient(getToken);
+  const { getToken, user } = useAuth();
+  const client = useConsumablesClient(getToken, user?.uid);
 
   const loadPurchases = useCallback(
     (limit: number, offset: number) =>

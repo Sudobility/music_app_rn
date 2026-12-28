@@ -13,6 +13,7 @@ import { fireEvent } from '@testing-library/react-native';
 import type { MidiImportOptions, MidiSummary } from '@sudobility/music_lib';
 import { renderWithApp } from '@/test/render';
 import { MidiImportSheet } from './MidiImportSheet';
+import { createEmptyScore } from '@sudobility/music_types';
 
 const SUMMARY: MidiSummary = {
   ppq: 480,
@@ -84,4 +85,41 @@ describe('MidiImportSheet', () => {
     fireEvent.press(view.getByRole('button', { name: 'Import MIDI' }));
     expect(onImport).not.toHaveBeenCalled();
   });
+});
+
+it('previews with the current MIDI settings without creating the document', () => {
+  const onImport = jest.fn();
+  const onPreview = jest.fn<
+    (options: MidiImportOptions) => {
+      score: ReturnType<typeof createEmptyScore>;
+      warnings: string[];
+    }
+  >(() => ({
+    score: createEmptyScore({ title: 'Test score', measures: 4 }),
+    warnings: ['Timing approximation'],
+  }));
+  const view = renderWithApp(
+    <MidiImportSheet
+      open
+      summary={SUMMARY}
+      onCancel={() => undefined}
+      onImport={onImport}
+      onPreview={onPreview}
+    />,
+  );
+  fireEvent.changeText(
+    view.getByLabelText('Minimum note duration (ticks)'),
+    '120',
+  );
+  fireEvent.press(view.getByRole('button', { name: 'Preview import' }));
+  expect(onPreview).toHaveBeenCalledWith(
+    expect.objectContaining({ minDurationTicks: 120 }),
+  );
+  expect(view.getByText('Timing approximation')).toBeTruthy();
+  expect(onImport).not.toHaveBeenCalled();
+  fireEvent.changeText(
+    view.getByLabelText('Minimum note duration (ticks)'),
+    '240',
+  );
+  expect(view.queryByText('Timing approximation')).toBeNull();
 });

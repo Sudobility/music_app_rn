@@ -11,13 +11,16 @@ import { fireEvent } from '@testing-library/react-native';
 import { LIVE_NODE_ID } from '@sudobility/music_types';
 import type { TreeNode } from '@sudobility/music_types';
 import { renderWithApp } from '@/test/render';
-import { CreateSnapshotSheet, OpenSnapshotSheet } from './SnapshotSheets';
+import {
+  CreateSnapshotDialog,
+  OpenSnapshotDialog,
+} from '@sudobility/music_ui_rn';
 
-describe('CreateSnapshotSheet', () => {
+describe('CreateSnapshotDialog', () => {
   function setup(snapshotCount = 2) {
     const onCreate = jest.fn();
     const view = renderWithApp(
-      <CreateSnapshotSheet
+      <CreateSnapshotDialog
         open
         snapshotCount={snapshotCount}
         projectName="Quartet"
@@ -76,7 +79,7 @@ describe('CreateSnapshotSheet', () => {
   });
 });
 
-describe('OpenSnapshotSheet', () => {
+describe('OpenSnapshotDialog', () => {
   const nodes: TreeNode[] = [
     {
       id: 's1',
@@ -102,7 +105,7 @@ describe('OpenSnapshotSheet', () => {
     const onOpen = jest.fn();
     const onSnapshotFirst = jest.fn();
     const view = renderWithApp(
-      <OpenSnapshotSheet
+      <OpenSnapshotDialog
         open
         nodes={nodes}
         onOpen={onOpen}

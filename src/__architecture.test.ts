@@ -34,10 +34,15 @@ const sources = files.filter(
  * app's own document, none of which is a rule about music.
  */
 const ALLOWED_NON_UI = new Set([
-  // Microphone capture is a platform bridge; the transcription helper wires
-  // the authenticated client to the existing asynchronous project workflow.
+  // Microphone capture and avatar preparation use platform adapters.
   'src/features/score-editor/voice-recorder.ts',
-  'src/features/score-editor/transcribe-recording.ts',
+  // Shop initialization and the platform billing bridges adapt shared checkout.
+  'src/features/credits/credit-store-service.ts',
+  'src/features/credits/revenuecat-store.ts',
+  'src/features/credits/revenuecat-store.macos.ts',
+  'src/features/credits/revenuecat-store.windows.ts',
+  'src/features/account/avatar-image.ts',
+  'src/features/account/avatar-image.windows.ts',
   // WAV-to-MP3 conversion and temporary file handling at the native boundary.
   'src/features/score-editor/voice-mp3.ts',
   // The Resources screen's icons: a table of `require`s, which is how Metro

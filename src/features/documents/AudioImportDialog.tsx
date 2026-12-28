@@ -44,13 +44,13 @@ import { createFilePicker } from '@/documents/file-picker';
 import { AUDIO_IMPORT_EXTENSIONS } from '@sudobility/music_types';
 
 export function nativeUploadFor(uri: string): NativeUploadFile {
-  const name = uri.split('/').pop() ?? 'recording';
+  const name = uri.split(/[\\/]/).pop() ?? 'recording';
   // `audioMimeFor` defaults rather than refusing: the server sniffs the
   // container anyway, and React Native will not infer a type for an upload.
   return { uri, name, type: audioMimeFor(name) };
 }
 
-export type AudioImportSheetProps = {
+export type AudioImportDialogProps = {
   open: boolean;
   /** True while the recording is being uploaded. */
   busy?: boolean;
@@ -68,14 +68,14 @@ export type AudioImportSheetProps = {
   onUpload: (file: NativeUploadFile) => void;
 };
 
-export function AudioImportSheet({
+export function AudioImportDialog({
   open,
   busy = false,
   available = true,
   unavailableReason = 'server',
   onClose,
   onUpload,
-}: AudioImportSheetProps) {
+}: AudioImportDialogProps) {
   const { t } = useTranslation();
   /** A recording was chosen where none can be sent: the reason is owed. */
   const [refused, setRefused] = useState(false);

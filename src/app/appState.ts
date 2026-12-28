@@ -32,6 +32,7 @@ import { createKeyValueStore } from '@/documents/rn-key-value';
 import { recordRecent } from '@/documents/useRecentTracking';
 import { appToasts } from '@/features/toasts/Toasts';
 import { readIdToken } from '@/auth/AuthContext';
+import { initializeCreditStore } from '@/features/credits/credit-store-service';
 import { QueryClient } from '@tanstack/react-query';
 
 /*
@@ -63,6 +64,7 @@ export function getSharedAppState(): SharedAppState {
   if (cached) return cached;
 
   initializeApp({ dev: __DEV__ });
+  initializeCreditStore(readIdToken);
   // Never changes mid-session, unlike the window title (`WindowTitleSync`),
   // so once here is enough — see `windowTitle.ts`'s own comment.
   applyAppName(CONSTANTS.APP_NAME);

@@ -44,6 +44,7 @@ target 'music_app_rn-macOS' do
   platform :macos, '14.0'
 
   use_native_modules!
+  pod 'MoosiacPurchases', :path => '../native/purchases'
 
   # Flags change depending on the env values.
   flags = get_default_flags()

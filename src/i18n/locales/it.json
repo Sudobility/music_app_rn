@@ -115,6 +115,17 @@
     "title": "Community"
   },
   "credits": {
+    "unit": "crediti",
+    "buy": "Acquista",
+    "buying": "Acquisto…",
+    "noPackages": "Al momento non sono disponibili pacchetti di crediti.",
+    "errorTitle": "Qualcosa è andato storto",
+    "packageDescription": "Un credito scrive una battuta per uno strumento.",
+    "openCheckout": "Apri il negozio dei crediti",
+    "checkoutAccount": "Usa lo stesso account Moosiac nel browser.",
+    "refreshBalance": "Aggiorna saldo",
+    "checkoutUnavailable": "Impossibile aprire il negozio dei crediti.",
+    "storeUnavailable": "L’acquisto di crediti non è disponibile in questa versione.",
     "balance": "Saldo",
     "outOfCreditsBody": "La generazione richiede crediti e il tuo saldo è vuoto. Ricaricalo per continuare — non hai perso nulla del tuo lavoro.",
     "outOfCreditsTitle": "Crediti esauriti",
@@ -124,6 +135,13 @@
     "title": "Crediti"
   },
   "dashboard": {
+    "workspaces": "Spazi di lavoro",
+    "members": "Membri",
+    "invitations": "Inviti",
+    "activeWorkspace": "Area di lavoro attiva: {{name}}",
+    "workspaceUnavailable": "Scegli prima un’area di lavoro.",
+    "workspaceCheckoutPending": "Completa l’acquisto dei crediti prima di cambiare area di lavoro.",
+    "workspaceSaveFailed": "Un progetto aperto contiene modifiche non salvate. Salvalo prima di cambiare area di lavoro.",
     "create": "Crea",
     "empty": "Ancora nessun progetto.",
     "generating": "Generazione…",
@@ -963,6 +981,7 @@
       "house": "House",
       "jazz": "Jazz",
       "lofi": "Lo-fi",
+      "bollywood": "Bollywood",
       "march": "Marcia",
       "pop": "Pop",
       "punk": "Punk",
@@ -1097,7 +1116,18 @@
     "sustainIgnore": "Ignora il pedale di risonanza",
     "trackSummary": "Riepilogo tracce MIDI",
     "tripletDetection": "Rilevamento terzine",
-    "clefOfTrack": "Chiave: {{name}}"
+    "clefOfTrack": "Chiave: {{name}}",
+    "preview": "Anteprima",
+    "previewCount_one": "{{count}} nota dopo l'importazione.",
+    "previewCount_other": "{{count}} note dopo l'importazione.",
+    "previewNone": "(nessuna nota)",
+    "previewImport": "Anteprima importazione"
+  },
+  "importXml": {
+    "summary": "{{tracks}} traccia/e, {{notes}} note",
+    "warnings": "Avvertenze di importazione",
+    "allSupported": "Non sono stati trovati elementi non supportati.",
+    "skipped": "Alcuni elementi non supportati sono stati saltati e sono riportati qui sotto (l'importazione procede comunque in sicurezza):"
   },
   "inspector": {
     "articulation": "Articolazione",
@@ -1325,6 +1355,8 @@
   },
   "resources": {
     "title": "Risorse",
+    "empty": "Non ci sono ancora risorse disponibili.",
+    "errorTitle": "Impossibile caricare le risorse",
     "intro": "Musica gratuita che puoi portare direttamente in {{appName}}, raggruppata per l'importatore a cui ciascun tipo di file è destinato. Scarica un file, poi usa Importa nella pagina dei progetti.",
     "group": {
       "scores": {
@@ -1588,6 +1620,15 @@
     "hint": "Blocca ciò che vuoi mantenere, poi genera di nuovo: le scelte bloccate restano, il resto viene rigenerato.",
     "lock": "Mantieni {{name}}",
     "groove": "Groove",
+    "grooveFamily": "Famiglia di groove",
+    "selectGroove": "Scegli un groove",
+    "preview": "Ascolta l’anteprima del groove",
+    "stopPreview": "Interrompi l’anteprima",
+    "previewUnavailable": "L’anteprima del groove non è disponibile.",
+    "varyDrums": "Varia la traccia di batteria attuale",
+    "varyTitle": "Variare la traccia di batteria attuale?",
+    "varyMessage": "La traccia di batteria verrà sostituita da una variazione del groove salvato. L’operazione usa crediti di generazione.",
+    "varyInstruction": "Varia i colpi di accompagnamento, la dinamica e i fill mantenendo la pulsazione di base del groove salvato. Rispetta l’arrangiamento esistente e i confini delle sezioni.",
     "cycle": "Accordi",
     "arcEntry": "Apertura",
     "arcIntensity": "Crescita",

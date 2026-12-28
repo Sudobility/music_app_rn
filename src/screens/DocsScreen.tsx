@@ -40,7 +40,8 @@ import {
 import { InstrumentReference } from '@/features/docs/InstrumentReference';
 import { FormatReference } from '@/features/docs/FormatReference';
 import { DocsFigure } from '@/features/docs/DocsFigure';
-import { ShortcutsSheet } from '@/features/shortcuts/ShortcutsSheet';
+import { ShortcutHelpDialog } from '@sudobility/music_ui_rn';
+import { hasDesktopEditorShortcuts } from '@/app/menu-commands';
 import { DOCS_GROUPS } from '@sudobility/music_types';
 import type { DocsGroup } from '@sudobility/music_types';
 import { DOCS_TOPICS, docsGroupLabelKey } from '@sudobility/music_lib';
@@ -133,15 +134,18 @@ export function DocsScreen() {
           <EmbeddedScreen>
             <DocsTopicView
               topic={topic}
-              onOpenShortcuts={() => setShortcutsOpen(true)}
+              onOpenShortcuts={
+                hasDesktopEditorShortcuts()
+                  ? () => setShortcutsOpen(true)
+                  : undefined
+              }
             />
           </EmbeddedScreen>
         }
       />
-      <ShortcutsSheet
-        open={shortcutsOpen}
-        onClose={() => setShortcutsOpen(false)}
-      />
+      {shortcutsOpen ? (
+        <ShortcutHelpDialog open onClose={() => setShortcutsOpen(false)} />
+      ) : null}
     </View>
   );
 }
@@ -156,7 +160,7 @@ function DocsTopicView({
   onOpenShortcuts,
 }: {
   topic: (typeof DOCS_TOPICS)[number] | undefined;
-  onOpenShortcuts: () => void;
+  onOpenShortcuts?: () => void;
 }) {
   const { t } = useTranslation();
   const detail = useDetailScroll({ gap: 12 });
@@ -202,7 +206,7 @@ function DocsTopicView({
             sentence naming a screen with no way to reach it, which is a dead
             end dressed as a cross-reference.
           */}
-          {topic.widget === 'shortcuts' ? (
+          {topic.widget === 'shortcuts' && onOpenShortcuts ? (
             <Button variant="outline" onPress={onOpenShortcuts}>
               {t('docs.seeShortcutsScreen')}
             </Button>

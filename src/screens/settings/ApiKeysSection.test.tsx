@@ -26,6 +26,7 @@ jest.mock('@/features/account/useAccountClients', () => ({
 jest.mock(
   '@sudobility/entity_client',
   () => ({
+    useCurrentEntityOptional: () => null,
     useEntities: () => mockEntities(),
     useEntityApiKeys: (_client: unknown, slug: string | null) => mockKeys(slug),
     useCreateApiKey: () => ({

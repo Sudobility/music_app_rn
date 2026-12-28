@@ -61,8 +61,14 @@ const blockList = new RegExp(
  * Keep the shared package-export conditions and NativeWind configuration used
  * by iOS, Android and macOS while also supporting the Windows resolver.
  */
-const config = mergeConfig(getDefaultConfig(root), {
+const defaultConfig = getDefaultConfig(root);
+const config = mergeConfig(defaultConfig, {
   resolver: {
+    // Accept both desktop targets even when bundling on another host. Their
+    // resolvers below still choose the corresponding React Native fork.
+    platforms: [
+      ...new Set([...defaultConfig.resolver.platforms, 'macos', 'windows']),
+    ],
     unstable_enablePackageExports: true,
     blockList,
     // Linked spatial packages have their own node_modules for development.

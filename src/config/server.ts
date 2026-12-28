@@ -5,12 +5,63 @@
  * and `hasServer` in music_lib is what everything else asks before offering a
  * server-backed feature.
  */
-import { MusicClient } from '@sudobility/music_client';
+import { useSyncExternalStore } from 'react';
+import { MusicClient, workspaceNetwork } from '@sudobility/music_client';
 import { RNNetworkClient } from '@sudobility/di_rn';
 import { CONSTANTS } from '@/config/constants';
 
 let client: MusicClient | null = null;
 let network: RNNetworkClient | null = null;
+let activeWorkspace: { userId: string; id: string } | null = null;
+const listeners = new Set<() => void>();
+
+function subscribeWorkspace(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function setActiveWorkspace(userId: string | null, id: string | null) {
+  if (
+    (activeWorkspace?.userId ?? null) === userId &&
+    (activeWorkspace?.id ?? null) === id
+  )
+    return;
+  activeWorkspace = userId && id ? { userId, id } : null;
+  listeners.forEach(listener => listener());
+}
+
+export function clearWorkspaceForOtherUser(userId: string | null) {
+  if (activeWorkspace && activeWorkspace.userId !== userId)
+    setActiveWorkspace(null, null);
+}
+
+export function ownsWorkspace(userId: string, workspaceId: string | null) {
+  return (
+    activeWorkspace?.userId === userId && activeWorkspace.id === workspaceId
+  );
+}
+
+export function readWorkspaceId(): string | null {
+  return activeWorkspace?.id ?? null;
+}
+
+export function useWorkspaceId(
+  userId: string | null | undefined,
+): string | null {
+  return useSyncExternalStore(subscribeWorkspace, () =>
+    activeWorkspace?.userId === userId ? (activeWorkspace?.id ?? null) : null,
+  );
+}
+
+/** Hooks pin network and cache identity to the same workspace for each request. */
+export function scopedNetwork(workspaceId: string | null) {
+  const transport = getNetworkClient();
+  return workspaceId
+    ? workspaceNetwork(transport, () => workspaceId)
+    : transport;
+}
 
 /** The shared network client — the one place this app makes an HTTP request. */
 export function getNetworkClient(): RNNetworkClient {
@@ -27,7 +78,10 @@ export function getNetworkClient(): RNNetworkClient {
  */
 export function getMusicClient(): MusicClient | null {
   if (!CONSTANTS.API_URL) return null;
-  client ??= new MusicClient(getNetworkClient(), CONSTANTS.API_URL);
+  client ??= new MusicClient(
+    workspaceNetwork(getNetworkClient(), () => activeWorkspace?.id ?? null),
+    CONSTANTS.API_URL,
+  );
   return client;
 }
 
@@ -58,4 +112,5 @@ export function publicServerContext(): {
 export function resetServer(): void {
   client = null;
   network = null;
+  setActiveWorkspace(null, null);
 }

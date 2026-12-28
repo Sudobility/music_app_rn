@@ -115,6 +115,17 @@
     "title": "Community"
   },
   "credits": {
+    "unit": "Credits",
+    "buy": "Kaufen",
+    "buying": "Wird gekauft…",
+    "noPackages": "Derzeit sind keine Credit-Pakete verfügbar.",
+    "errorTitle": "Etwas ist schiefgelaufen",
+    "packageDescription": "Ein Credit schreibt einen Takt für ein Instrument.",
+    "openCheckout": "Shop für Guthaben öffnen",
+    "checkoutAccount": "Verwende im Browser dasselbe Moosiac-Konto.",
+    "refreshBalance": "Guthaben aktualisieren",
+    "checkoutUnavailable": "Der Shop für Guthaben konnte nicht geöffnet werden.",
+    "storeUnavailable": "In dieser Version können keine Credits gekauft werden.",
     "balance": "Guthaben",
     "outOfCreditsBody": "Erzeugen braucht Credits, und dein Guthaben ist leer. Lade auf, um weiterzumachen — nichts, woran du gearbeitet hast, ist verloren gegangen.",
     "outOfCreditsTitle": "Keine Credits mehr",
@@ -124,6 +135,13 @@
     "title": "Credits"
   },
   "dashboard": {
+    "workspaces": "Arbeitsbereiche",
+    "members": "Mitglieder",
+    "invitations": "Einladungen",
+    "activeWorkspace": "Aktiver Arbeitsbereich: {{name}}",
+    "workspaceUnavailable": "Wähle zuerst einen Arbeitsbereich aus.",
+    "workspaceCheckoutPending": "Schließe den Kauf ab, bevor du den Arbeitsbereich wechselst.",
+    "workspaceSaveFailed": "Ein geöffnetes Projekt enthält ungespeicherte Änderungen. Speichere es vor dem Wechsel des Arbeitsbereichs.",
     "create": "Erstellen",
     "empty": "Noch keine Projekte.",
     "generating": "Wird erzeugt…",
@@ -1098,7 +1116,18 @@
     "sustainIgnore": "Haltepedal ignorieren",
     "trackSummary": "MIDI-Spurübersicht",
     "tripletDetection": "Triolenerkennung",
-    "clefOfTrack": "Schlüssel: {{name}}"
+    "clefOfTrack": "Schlüssel: {{name}}",
+    "preview": "Vorschau",
+    "previewCount_one": "{{count}} Note nach dem Import.",
+    "previewCount_other": "{{count}} Noten nach dem Import.",
+    "previewNone": "(keine Noten)",
+    "previewImport": "Import-Vorschau"
+  },
+  "importXml": {
+    "summary": "{{tracks}} Spur(en), {{notes}} Noten",
+    "warnings": "Import-Warnungen",
+    "allSupported": "Es wurden keine nicht unterstützten Elemente gefunden.",
+    "skipped": "Nicht unterstützte Elemente wurden übersprungen und werden unten gemeldet (der Import läuft trotzdem sicher weiter):"
   },
   "inspector": {
     "articulation": "Artikulation",
@@ -1326,6 +1355,8 @@
   },
   "resources": {
     "title": "Ressourcen",
+    "empty": "Es sind noch keine Ressourcen verfügbar.",
+    "errorTitle": "Ressourcen konnten nicht geladen werden",
     "intro": "Kostenlose Musik, die du direkt in {{appName}} holen kannst, gruppiert nach dem Importer, den jede Dateiart speist. Lade eine Datei herunter und nutze dann Import auf der Projekte-Seite.",
     "group": {
       "scores": {
@@ -1589,6 +1620,15 @@
     "hint": "Sperre, was du behalten willst, und erzeuge dann erneut: gesperrte Entscheidungen bleiben, der Rest wird neu gewürfelt.",
     "lock": "{{name}} behalten",
     "groove": "Groove",
+    "grooveFamily": "Groove-Familie",
+    "selectGroove": "Groove auswählen",
+    "preview": "Groove vorhören",
+    "stopPreview": "Vorschau stoppen",
+    "previewUnavailable": "Die Groove-Vorschau ist nicht verfügbar.",
+    "varyDrums": "Aktuelle Schlagzeugspur variieren",
+    "varyTitle": "Aktuelle Schlagzeugspur variieren?",
+    "varyMessage": "Die Schlagzeugspur wird durch eine Variation ihres gespeicherten Grooves ersetzt. Das kostet Credits.",
+    "varyInstruction": "Variiere begleitende Schläge, Dynamik und Fills und erhalte den Grundpuls des gespeicherten Grooves. Halte dich an das bestehende Arrangement und seine Abschnittsgrenzen.",
     "cycle": "Akkorde",
     "arcEntry": "Öffnen",
     "arcIntensity": "Aufbau",

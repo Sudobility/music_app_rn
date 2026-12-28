@@ -28,7 +28,11 @@ import { Button, Text } from '@sudobility/components-rn';
 import { Spinner } from '@sudobility/music_ui_rn';
 import type { ProjectSnapshots } from '@sudobility/music_client';
 import { flagReasonLabelKey } from '@sudobility/music_types';
-import { CreateSnapshotSheet, OpenSnapshotSheet } from './SnapshotSheets';
+import {
+  CreateSnapshotDialog,
+  OpenSnapshotDialog,
+} from '@sudobility/music_ui_rn';
+import { trackButtonClick } from '@/analytics';
 import { DraftInput } from '@sudobility/music_ui_rn';
 import {
   FieldSlot,
@@ -200,7 +204,7 @@ export function SnapshotsPanel({
         </Text>
       ) : null}
 
-      <CreateSnapshotSheet
+      <CreateSnapshotDialog
         open={createOpen}
         snapshotCount={list?.length ?? 0}
         projectName={projectName}
@@ -209,7 +213,10 @@ export function SnapshotsPanel({
           : {})}
         onClose={() => setCreateOpen(false)}
         busy={pending.pendingKey === 'create'}
-        onCreate={(name, publisherName, publicName) =>
+        onCreate={(name, publisherName, publicName) => {
+          trackButtonClick('create_snapshot', {
+            publish: Boolean(publisherName && publicName),
+          });
           // The sheet stays up, Create spinning, until the server answers;
           // either way it then closes, and a failure is reported here.
           run(
@@ -226,11 +233,11 @@ export function SnapshotsPanel({
               });
             },
             () => setCreateOpen(false),
-          )
-        }
+          );
+        }}
       />
 
-      <OpenSnapshotSheet
+      <OpenSnapshotDialog
         open={openOpen}
         nodes={snapshots.nodes}
         onClose={() => setOpenOpen(false)}

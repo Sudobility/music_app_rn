@@ -170,10 +170,6 @@ describe('controls come from the library', () => {
       'The scrim: everything the panel does not cover, pressed to dismiss.',
     ],
     [
-      'src/features/snapshots/SnapshotSheets.tsx',
-      'Rows of the snapshot tree: selectable, indented by depth, which no library list row expresses.',
-    ],
-    [
       'src/features/toasts/Toasts.tsx',
       "The action and dismiss of a toast, in the ink of the toast's own surface; every `Button` variant brings a surface and ink of its own.",
     ],

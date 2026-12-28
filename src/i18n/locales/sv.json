@@ -115,6 +115,17 @@
     "title": "Community"
   },
   "credits": {
+    "unit": "krediter",
+    "buy": "Köp",
+    "buying": "Köper…",
+    "noPackages": "Inga kreditpaket är tillgängliga just nu.",
+    "errorTitle": "Något gick fel",
+    "packageDescription": "En kredit skriver en takt för ett instrument.",
+    "openCheckout": "Öppna kreditbutiken",
+    "checkoutAccount": "Använd samma Moosiac-konto i webbläsaren.",
+    "refreshBalance": "Uppdatera saldot",
+    "checkoutUnavailable": "Det gick inte att öppna kreditbutiken.",
+    "storeUnavailable": "Det går inte att köpa krediter i den här versionen.",
     "balance": "Saldo",
     "outOfCreditsBody": "Generering kräver krediter, och ditt saldo är tomt. Fyll på för att fortsätta – inget av det du arbetade med har gått förlorat.",
     "outOfCreditsTitle": "Slut på krediter",
@@ -124,6 +135,13 @@
     "title": "Krediter"
   },
   "dashboard": {
+    "workspaces": "Arbetsytor",
+    "members": "Medlemmar",
+    "invitations": "Inbjudningar",
+    "activeWorkspace": "Aktiv arbetsyta: {{name}}",
+    "workspaceUnavailable": "Välj först en arbetsyta.",
+    "workspaceCheckoutPending": "Slutför kreditköpet innan du byter arbetsyta.",
+    "workspaceSaveFailed": "Ett öppet projekt har osparade ändringar. Spara det innan du byter arbetsyta.",
     "create": "Skapa",
     "empty": "Inga projekt ännu.",
     "generating": "Genererar…",
@@ -963,6 +981,7 @@
       "house": "House",
       "jazz": "Jazz",
       "lofi": "Lo-fi",
+      "bollywood": "Bollywood",
       "march": "Marsch",
       "pop": "Pop",
       "punk": "Punk",
@@ -1097,7 +1116,18 @@
     "sustainIgnore": "Ignorera sustainpedal",
     "trackSummary": "Sammanfattning av MIDI-spår",
     "tripletDetection": "Trioldetektering",
-    "clefOfTrack": "Klav: {{name}}"
+    "clefOfTrack": "Klav: {{name}}",
+    "preview": "Förhandsgranska",
+    "previewCount_one": "{{count}} not efter import.",
+    "previewCount_other": "{{count}} noter efter import.",
+    "previewNone": "(inga noter)",
+    "previewImport": "Förhandsgranska import"
+  },
+  "importXml": {
+    "summary": "{{tracks}} spår, {{notes}} noter",
+    "warnings": "Importvarningar",
+    "allSupported": "Inga element som inte stöds hittades.",
+    "skipped": "Element som inte stöds hoppades över och rapporteras nedan (importen fortsätter ändå säkert):"
   },
   "inspector": {
     "articulation": "Artikulation",
@@ -1325,6 +1355,8 @@
   },
   "resources": {
     "title": "Resurser",
+    "empty": "Det finns inga tillgängliga resurser ännu.",
+    "errorTitle": "Det gick inte att läsa in resurserna",
     "intro": "Fri musik du kan ta rakt in i {{appName}}, grupperad efter importören varje slags fil matar. Ladda ner en fil och använd sedan Importera på projektsidan.",
     "group": {
       "scores": {
@@ -1588,6 +1620,15 @@
     "hint": "Lås det du vill behålla och generera sedan igen: låsta val stannar, resten rullas på nytt.",
     "lock": "Behåll {{name}}",
     "groove": "Groove",
+    "grooveFamily": "Groovefamilj",
+    "selectGroove": "Välj ett groove",
+    "preview": "Förhandslyssna på groovet",
+    "stopPreview": "Stoppa förhandslyssningen",
+    "previewUnavailable": "Det går inte att förhandslyssna på groovet.",
+    "varyDrums": "Variera det aktuella trumspåret",
+    "varyTitle": "Vill du variera det aktuella trumspåret?",
+    "varyMessage": "Trumspåret ersätts med en variation av dess sparade groove. Det kostar genereringskrediter.",
+    "varyInstruction": "Variera kompletterande trumslag, dynamik och fills och behåll grundpulsen i det sparade groovet. Följ det befintliga arrangemanget och behåll avsnittens gränser.",
     "cycle": "Ackord",
     "arcEntry": "Inledning",
     "arcIntensity": "Uppbyggnad",

@@ -16,6 +16,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Text } from '@sudobility/components-rn';
 import { FieldRow } from '@sudobility/music_ui_rn';
+import { notifyBalanceChange } from '@sudobility/consumables_client';
 import { useAuth } from '@/auth/AuthContext';
 import { useConsumablesClient } from '@/features/account/useAccountClients';
 import { usePendingAction } from '@sudobility/music_ui_rn';
@@ -27,8 +28,8 @@ export function RedeemCouponForm({
   onRedeemed?: () => void;
 }) {
   const { t } = useTranslation();
-  const { getToken } = useAuth();
-  const client = useConsumablesClient(getToken);
+  const { getToken, user } = useAuth();
+  const client = useConsumablesClient(getToken, user?.uid);
   const [code, setCode] = useState('');
   const redeeming = usePendingAction();
   const [done, setDone] = useState<{ credits: number; balance: number } | null>(
@@ -46,6 +47,7 @@ export function RedeemCouponForm({
         const result = await client.redeemCreditCoupon(code.trim());
         setDone(result);
         setCode('');
+        notifyBalanceChange();
         onRedeemed?.();
       } catch {
         setFailed(true);

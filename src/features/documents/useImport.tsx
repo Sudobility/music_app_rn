@@ -14,9 +14,17 @@ import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { FormModal, Text } from '@sudobility/components-rn';
-import { ProjectFileError } from '@sudobility/music_lib';
+import {
+  defaultMidiImportOptions,
+  ProjectFileError,
+} from '@sudobility/music_lib';
 import type { MidiImportOptions, MidiSummary } from '@sudobility/music_lib';
-import { IMPORT_EXTENSIONS, importDocument } from '@/documents/import';
+import {
+  IMPORT_EXTENSIONS,
+  importDecodedDocument,
+  importDocument,
+} from '@/documents/import';
+import type { Score } from '@sudobility/music_types';
 import type { ImportFormat } from '@/documents/import';
 import { createFilePicker } from '@/documents/file-picker';
 import { createImportSource } from '@/documents/rn-storage';
@@ -26,8 +34,11 @@ import {
 } from '@/documents/DocumentsContext';
 import { getAppServices, libraryCopy } from '@/config/initialize';
 import { trackButtonClick, trackError, trackEvent } from '@/analytics';
-import { MidiImportSheet } from './MidiImportSheet';
-import { usePendingAction } from '@sudobility/music_ui_rn';
+import {
+  MidiImportWizard,
+  MusicXmlImportDialog,
+  usePendingAction,
+} from '@sudobility/music_ui_rn';
 
 /**
  * A failure, in the reader's language where the failure has a reason.
@@ -85,12 +96,18 @@ export function useImport(options: UseImportOptions = {}) {
    *
    * MIDI is the one format that cannot be imported without deciding things —
    * bar lines, clefs and key are all guesses — so the file is analysed first
-   * and the wizard opened over the result. Every other format states its own
-   * content outright and goes straight in.
+   * and the wizard opened over the result. MusicXML shows its decoded summary
+   * and warnings before creating the document.
    */
   const [pendingMidi, setPendingMidi] = useState<{
     uri: string;
+    bytes: ArrayBuffer;
     summary: MidiSummary;
+  } | null>(null);
+  const [pendingXml, setPendingXml] = useState<{
+    uri: string;
+    score: Score;
+    warnings: readonly string[];
   } | null>(null);
 
   const finish = useCallback(
@@ -98,19 +115,23 @@ export function useImport(options: UseImportOptions = {}) {
       format: ImportFormat,
       uri: string,
       midiOptions?: MidiImportOptions,
+      decoded?: { score: Score; warnings: readonly string[] },
     ): Promise<void> => {
       try {
-        const result = await importDocument(
-          list,
-          services,
-          createImportSource(),
-          getAppServices().io,
-          format,
-          uri,
-          libraryCopy.musicXmlWarnings(),
-          midiOptions,
-        );
-        if (result.warnings.length > 0) setWarnings(result.warnings);
+        const result = decoded
+          ? await importDecodedDocument(list, services, format, uri, decoded)
+          : await importDocument(
+              list,
+              services,
+              createImportSource(),
+              getAppServices().io,
+              format,
+              uri,
+              libraryCopy.musicXmlWarnings(),
+              midiOptions,
+            );
+        if (!decoded && result.warnings.length > 0)
+          setWarnings(result.warnings);
         trackEvent('import_complete', { format });
         onImported?.();
       } catch (error) {
@@ -139,8 +160,18 @@ export function useImport(options: UseImportOptions = {}) {
             const bytes = await createImportSource().readBytes(uri);
             setPendingMidi({
               uri,
+              bytes,
               summary: getAppServices().io.analyzeMidi(bytes),
             });
+            return;
+          }
+          if (format === 'musicxml') {
+            const text = await createImportSource().readText(uri);
+            const result = await getAppServices().io.openMusicXml(
+              text,
+              libraryCopy.musicXmlWarnings(),
+            );
+            setPendingXml({ uri, ...result });
             return;
           }
           await finish(format, uri);
@@ -196,6 +227,25 @@ export function useImport(options: UseImportOptions = {}) {
     [pendingMidi, finish, runPending],
   );
 
+  const previewMidi = useCallback(
+    (settings: MidiImportOptions) => {
+      if (!pendingMidi) return null;
+      return getAppServices().io.openMidi(pendingMidi.bytes, settings);
+    },
+    [pendingMidi],
+  );
+
+  const confirmXml = useCallback(() => {
+    if (!pendingXml) return;
+    void runPending(async () => {
+      try {
+        await finish('musicxml', pendingXml.uri, undefined, pendingXml);
+      } finally {
+        setPendingXml(null);
+      }
+    }, 'musicxml');
+  }, [pendingXml, finish, runPending]);
+
   return {
     run,
     importFile,
@@ -207,7 +257,11 @@ export function useImport(options: UseImportOptions = {}) {
     setFailure,
     pendingMidi,
     confirmMidi,
+    previewMidi,
     cancelMidi: () => setPendingMidi(null),
+    pendingXml,
+    confirmXml,
+    cancelXml: () => setPendingXml(null),
   };
 }
 
@@ -230,7 +284,11 @@ export function ImportFeedback({ state }: { state: ImportState }) {
     setFailure,
     pendingMidi,
     confirmMidi,
+    previewMidi,
     cancelMidi,
+    pendingXml,
+    confirmXml,
+    cancelXml,
   } = state;
   const onDismissWarnings = (): void => setWarnings(null);
   const onDismissFailure = (): void => setFailure(null);
@@ -240,13 +298,26 @@ export function ImportFeedback({ state }: { state: ImportState }) {
         MIDI asks before it imports: bar lines, clefs and key are all guesses,
         and a guess nobody was shown is a guess nobody can correct.
       */}
-      <MidiImportSheet
+      <MidiImportWizard
         open={pendingMidi !== null}
         summary={pendingMidi?.summary ?? null}
+        defaultOptions={defaultMidiImportOptions}
         onCancel={cancelMidi}
         onImport={confirmMidi}
+        onPreview={previewMidi}
         importing={state.importing === 'midi' && pendingMidi !== null}
       />
+      {pendingXml && (
+        <MusicXmlImportDialog
+          open
+          score={pendingXml.score}
+          warnings={pendingXml.warnings}
+          fileName={pendingXml.uri.split('/').at(-1)}
+          importing={state.importing === 'musicxml'}
+          onClose={cancelXml}
+          onImport={confirmXml}
+        />
+      )}
       <FormModal
         visible={warnings !== null}
         title={t('import.warningsTitle')}

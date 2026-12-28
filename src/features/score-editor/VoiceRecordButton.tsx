@@ -17,7 +17,7 @@ import { getMusicClient } from '@/config/server';
 import type { MusicDocument } from '@/documents/document';
 import { startVoiceRecording } from './voice-recorder';
 import type { VoiceRecording } from './voice-recorder';
-import { transcribeVoiceRecording } from './transcribe-recording';
+import { transcribeVoiceRecording } from '@sudobility/music_client';
 import { voiceRecordingAsMp3 } from './voice-mp3';
 
 type Capture = {

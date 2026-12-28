@@ -367,13 +367,15 @@ static NSDictionary<NSString *, NSString *> *MoosiacCommandsBySelector(void)
 @interface MoosiacMenuBridge : RCTEventEmitter <RCTBridgeModule>
 @end
 
-@implementation MoosiacMenuBridge
+@implementation MoosiacMenuBridge {
+  id _editorKeyMonitor;
+}
 
 RCT_EXPORT_MODULE(MoosiacMenuBridge);
 
 - (NSArray<NSString *> *)supportedEvents
 {
-  return @[ @"menuCommand" ];
+  return @[ @"menuCommand", @"editorKeyDown" ];
 }
 
 - (void)startObserving
@@ -387,11 +389,65 @@ RCT_EXPORT_MODULE(MoosiacMenuBridge);
 - (void)stopObserving
 {
   [[NSNotificationCenter defaultCenter] removeObserver:self];
+  dispatch_async(dispatch_get_main_queue(), ^{
+    if (self->_editorKeyMonitor) {
+      [NSEvent removeMonitor:self->_editorKeyMonitor];
+      self->_editorKeyMonitor = nil;
+    }
+  });
 }
 
 - (void)handleMenuCommand:(NSNotification *)note
 {
   [self sendEventWithName:@"menuCommand" body:note.userInfo];
+}
+
+RCT_EXPORT_METHOD(setEditorShortcutsEnabled:(BOOL)enabled)
+{
+  dispatch_async(dispatch_get_main_queue(), ^{
+    if (self->_editorKeyMonitor) {
+      [NSEvent removeMonitor:self->_editorKeyMonitor];
+      self->_editorKeyMonitor = nil;
+    }
+    if (!enabled) return;
+    __weak MoosiacMenuBridge *weakSelf = self;
+    self->_editorKeyMonitor = [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskKeyDown
+      handler:^NSEvent *(NSEvent *event) {
+        NSWindow *window = event.window;
+        if (!window || window != NSApp.mainWindow || window.attachedSheet ||
+            [window.identifier isEqualToString:@"MoosiacProjectsWindow"] ||
+            [window.firstResponder isKindOfClass:[NSTextView class]]) return event;
+
+        NSString *key = event.charactersIgnoringModifiers;
+        if (key.length != 1) return event;
+        switch ([key characterAtIndex:0]) {
+          case NSLeftArrowFunctionKey: key = @"ArrowLeft"; break;
+          case NSRightArrowFunctionKey: key = @"ArrowRight"; break;
+          case NSUpArrowFunctionKey: key = @"ArrowUp"; break;
+          case NSDownArrowFunctionKey: key = @"ArrowDown"; break;
+          case NSHomeFunctionKey: key = @"Home"; break;
+          case NSEndFunctionKey: key = @"End"; break;
+          case NSDeleteCharacter:
+          case NSBackspaceCharacter:
+          case NSDeleteFunctionKey: key = @"Delete"; break;
+          case 0x1b: key = @"Escape"; break;
+          default: break;
+        }
+        NSEventModifierFlags flags = event.modifierFlags;
+        const BOOL mod = (flags & (NSEventModifierFlagCommand | NSEventModifierFlagControl)) != 0;
+        // AppKit already dispatches these Edit menu equivalents.
+        if ((flags & NSEventModifierFlagCommand) &&
+            [@[@"a", @"c", @"v", @"x", @"z"] containsObject:key.lowercaseString]) return event;
+
+        [weakSelf sendEventWithName:@"editorKeyDown" body:@{
+          @"key": key,
+          @"shift": @((flags & NSEventModifierFlagShift) != 0),
+          @"alt": @((flags & NSEventModifierFlagOption) != 0),
+          @"mod": @(mod),
+        }];
+        return event;
+      }];
+  });
 }
 
 // Which items `validateMenuItem:` enables — see `gEnabledCommands`.

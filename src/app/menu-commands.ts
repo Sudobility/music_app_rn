@@ -30,7 +30,8 @@
  * working if a third platform ever grows a menu bar.
  */
 import { useEffect, useMemo, useRef } from 'react';
-import { NativeEventEmitter, NativeModules } from 'react-native';
+import { NativeEventEmitter, NativeModules, Platform } from 'react-native';
+import type { EditorKeyChord } from '@sudobility/music_types';
 import { focusMainWindow } from '@/platform/projectsWindow';
 
 export const MENU_COMMANDS = [
@@ -72,6 +73,40 @@ const bridge = NativeModules.MoosiacMenuBridge as
   Record<string, unknown> | undefined;
 
 const emitter = bridge ? new NativeEventEmitter(bridge as never) : null;
+
+export function hasDesktopEditorShortcuts(os: string = Platform.OS): boolean {
+  return os === 'macos' || os === 'windows';
+}
+
+/** The desktop shell is the only source of score key events. */
+export function subscribeDesktopEditorKeys(
+  handle: (chord: EditorKeyChord) => void,
+): () => void {
+  const setEnabled = bridge?.setEditorShortcutsEnabled;
+  if (
+    !emitter ||
+    typeof setEnabled !== 'function' ||
+    !hasDesktopEditorShortcuts()
+  ) {
+    return () => {};
+  }
+  const sub = emitter.addListener('editorKeyDown', (event: EditorKeyChord) => {
+    if (!event || typeof event.key !== 'string') return;
+    if (
+      Platform.OS === 'windows' &&
+      event.mod &&
+      !event.alt &&
+      event.key.toLowerCase() === 'y'
+    ) {
+      handle({ ...event, key: 'z', shift: true });
+    } else handle(event);
+  });
+  setEnabled(true);
+  return () => {
+    setEnabled(false);
+    sub.remove();
+  };
+}
 
 /*
   Whether the menu bar *replaces* the editor's title bar. True on macOS and

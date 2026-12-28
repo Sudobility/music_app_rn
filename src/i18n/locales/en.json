@@ -115,6 +115,17 @@
     "title": "Community"
   },
   "credits": {
+    "unit": "credits",
+    "buy": "Buy",
+    "buying": "Buying…",
+    "noPackages": "No credit packages are available right now.",
+    "errorTitle": "Something went wrong",
+    "packageDescription": "One credit writes one bar for one instrument.",
+    "openCheckout": "Open credit store",
+    "checkoutAccount": "Use the same Moosiac account in your browser.",
+    "refreshBalance": "Refresh balance",
+    "checkoutUnavailable": "Could not open the credit store.",
+    "storeUnavailable": "Credit purchases are unavailable in this build.",
     "balance": "Balance",
     "outOfCreditsBody": "Generating needs credits, and your balance is empty. Top up to carry on — nothing you were working on has been lost.",
     "outOfCreditsTitle": "Out of credits",
@@ -124,6 +135,13 @@
     "title": "Credits"
   },
   "dashboard": {
+    "workspaces": "Workspaces",
+    "members": "Members",
+    "invitations": "Invitations",
+    "activeWorkspace": "Active workspace: {{name}}",
+    "workspaceUnavailable": "Choose a workspace first.",
+    "workspaceCheckoutPending": "Finish the credit purchase before switching workspaces.",
+    "workspaceSaveFailed": "An open project still has unsaved changes. Save it before switching workspaces.",
     "create": "Create",
     "empty": "No projects yet.",
     "generating": "Generating…",
@@ -1098,7 +1116,18 @@
     "sustainIgnore": "Ignore sustain pedal",
     "trackSummary": "MIDI track summary",
     "tripletDetection": "Triplet detection",
-    "clefOfTrack": "Clef: {{name}}"
+    "clefOfTrack": "Clef: {{name}}",
+    "preview": "Preview",
+    "previewCount_one": "{{count}} note after import.",
+    "previewCount_other": "{{count}} notes after import.",
+    "previewNone": "(no notes)",
+    "previewImport": "Preview import"
+  },
+  "importXml": {
+    "summary": "{{tracks}} track(s), {{notes}} notes",
+    "warnings": "Import warnings",
+    "allSupported": "No unsupported elements were found.",
+    "skipped": "Unsupported elements were skipped and are reported below (import still proceeds safely):"
   },
   "inspector": {
     "articulation": "Articulation",
@@ -1591,6 +1620,15 @@
     "hint": "Lock what you want to keep, then generate again: locked choices stay, the rest are rolled fresh.",
     "lock": "Keep {{name}}",
     "groove": "Groove",
+    "grooveFamily": "Groove family",
+    "selectGroove": "Choose a groove",
+    "preview": "Preview groove",
+    "stopPreview": "Stop preview",
+    "previewUnavailable": "Groove preview is unavailable.",
+    "varyDrums": "Vary current drums",
+    "varyTitle": "Vary the current drum track?",
+    "varyMessage": "This replaces the drum track with a variation of its saved groove. It uses generation credits.",
+    "varyInstruction": "Vary supporting drum hits, dynamics, and fills while keeping the saved groove’s core pulse. Follow the existing arrangement and keep section boundaries.",
     "cycle": "Chords",
     "arcEntry": "Opening",
     "arcIntensity": "Build",

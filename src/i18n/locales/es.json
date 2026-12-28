@@ -115,6 +115,17 @@
     "title": "Comunidad"
   },
   "credits": {
+    "unit": "créditos",
+    "buy": "Comprar",
+    "buying": "Comprando…",
+    "noPackages": "No hay paquetes de créditos disponibles en este momento.",
+    "errorTitle": "Algo salió mal",
+    "packageDescription": "Un crédito escribe un compás para un instrumento.",
+    "openCheckout": "Abrir la tienda de créditos",
+    "checkoutAccount": "Usa la misma cuenta de Moosiac en el navegador.",
+    "refreshBalance": "Actualizar saldo",
+    "checkoutUnavailable": "No se pudo abrir la tienda de créditos.",
+    "storeUnavailable": "Esta versión no permite comprar créditos.",
     "balance": "Saldo",
     "outOfCreditsBody": "Generar necesita créditos y tu saldo está vacío. Recarga para continuar: no se ha perdido nada de lo que estabas haciendo.",
     "outOfCreditsTitle": "Sin créditos",
@@ -124,6 +135,13 @@
     "title": "Créditos"
   },
   "dashboard": {
+    "workspaces": "Espacios de trabajo",
+    "members": "Miembros",
+    "invitations": "Invitaciones",
+    "activeWorkspace": "Espacio de trabajo activo: {{name}}",
+    "workspaceUnavailable": "Elige primero un espacio de trabajo.",
+    "workspaceCheckoutPending": "Completa la compra de créditos antes de cambiar de espacio de trabajo.",
+    "workspaceSaveFailed": "Hay un proyecto abierto con cambios sin guardar. Guárdalo antes de cambiar de espacio de trabajo.",
     "create": "Crear",
     "empty": "Aún no hay proyectos.",
     "generating": "Generando…",
@@ -1098,7 +1116,18 @@
     "sustainIgnore": "Ignorar el pedal de resonancia",
     "trackSummary": "Resumen de pistas MIDI",
     "tripletDetection": "Detección de tresillos",
-    "clefOfTrack": "Clave: {{name}}"
+    "clefOfTrack": "Clave: {{name}}",
+    "preview": "Vista previa",
+    "previewCount_one": "{{count}} nota tras la importación.",
+    "previewCount_other": "{{count}} notas tras la importación.",
+    "previewNone": "(sin notas)",
+    "previewImport": "Previsualizar importación"
+  },
+  "importXml": {
+    "summary": "{{tracks}} pista(s), {{notes}} notas",
+    "warnings": "Avisos de importación",
+    "allSupported": "No se encontraron elementos no admitidos.",
+    "skipped": "Se omitieron elementos no admitidos y se informan abajo (la importación continúa de forma segura):"
   },
   "inspector": {
     "articulation": "Articulación",
@@ -1326,6 +1355,8 @@
   },
   "resources": {
     "title": "Recursos",
+    "empty": "Aún no hay recursos disponibles.",
+    "errorTitle": "No se pudieron cargar los recursos",
     "intro": "Música gratuita que puedes llevar directamente a {{appName}}, agrupada por el importador que alimenta cada tipo de archivo. Descarga un archivo y luego usa Importar en la página de proyectos.",
     "group": {
       "scores": {
@@ -1589,6 +1620,15 @@
     "hint": "Bloquea lo que quieras conservar y genera de nuevo: las opciones bloqueadas se mantienen, el resto se vuelve a tirar de cero.",
     "lock": "Conservar {{name}}",
     "groove": "Groove",
+    "grooveFamily": "Familia rítmica",
+    "selectGroove": "Elige un ritmo",
+    "preview": "Escuchar el ritmo",
+    "stopPreview": "Detener la vista previa",
+    "previewUnavailable": "La vista previa del ritmo no está disponible.",
+    "varyDrums": "Variar la pista de batería actual",
+    "varyTitle": "¿Variar la pista de batería actual?",
+    "varyMessage": "Esto sustituye la pista de batería por una variación de su ritmo guardado y consume créditos de generación.",
+    "varyInstruction": "Varía los golpes de acompañamiento, la dinámica y los redobles sin perder el pulso básico del ritmo guardado. Respeta el arreglo existente y sus límites de sección.",
     "cycle": "Acordes",
     "arcEntry": "Apertura",
     "arcIntensity": "Construcción",

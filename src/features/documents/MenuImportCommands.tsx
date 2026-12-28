@@ -32,7 +32,7 @@ import {
 import { openProjectInto } from '@/documents/document';
 import { ImportFeedback, useImport } from './useImport';
 import { useOpenLink } from '@/app/useOpenLink';
-import { AudioImportSheet } from './AudioImportSheet';
+import { AudioImportDialog } from './AudioImportDialog';
 
 const IMPORT_FOR: Partial<Record<MenuCommand, ImportFormat>> = {
   'import.midi': 'midi',
@@ -114,7 +114,7 @@ export function MenuImportCommands() {
 
   return (
     <>
-      <AudioImportSheet
+      <AudioImportDialog
         open={audioOpen}
         busy={uploading}
         available={context !== null && user !== null}

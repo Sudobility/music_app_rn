@@ -22,6 +22,7 @@ import {
   getStateFromPath as defaultGetStateFromPath,
 } from '@react-navigation/native';
 import i18next from 'i18next';
+import { hasTabBar } from './tab-bar';
 import { CONSTANTS } from '@/config/constants';
 import { SUPPORTED_LANGUAGES } from '@/i18n';
 import { devicePrefs } from '@/config/useDevicePrefs';
@@ -65,15 +66,14 @@ const config: LinkingOptions<RootStackParamList>['config'] = {
   },
 };
 
-/** Settings opened on its Credit-history section — the web's `credits/history`. */
-const CREDIT_HISTORY_STATE: ReturnType<typeof defaultGetStateFromPath> = {
-  routes: [
-    {
-      name: 'Main',
-      state: { routes: [{ name: 'Settings', params: { section: 'history' } }] },
-    },
-  ],
-};
+function settingsState(
+  section: 'history' | 'workspaces',
+): ReturnType<typeof defaultGetStateFromPath> {
+  const settings = { name: 'Settings', params: { section } };
+  return hasTabBar()
+    ? { routes: [{ name: 'Main', state: { routes: [settings] } }] }
+    : { routes: [settings] };
+}
 
 function getStateFromPath(
   path: string,
@@ -112,7 +112,9 @@ function getStateFromPath(
   }
 
   // `credits/history` is a Settings section here, not a route of its own.
-  if (cleaned === 'credits/history') return CREDIT_HISTORY_STATE;
+  if (cleaned === 'credits/history') return settingsState('history');
+  if (cleaned === 'entities' && CONSTANTS.SHOW_ENTITIES)
+    return settingsState('workspaces');
 
   return defaultGetStateFromPath('/' + cleaned + query, options);
 }

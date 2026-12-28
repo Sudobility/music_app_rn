@@ -22,8 +22,8 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function ManageCouponsSection() {
   const { t } = useTranslation();
-  const { getToken } = useAuth();
-  const client = useConsumablesClient(getToken);
+  const { getToken, user } = useAuth();
+  const client = useConsumablesClient(getToken, user?.uid);
   const [coupons, setCoupons] = useState<CreditCoupon[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [credits, setCredits] = useState('');

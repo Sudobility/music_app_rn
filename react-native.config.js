@@ -86,6 +86,7 @@ function nativeFirebaseOnMobileOnly(packageName) {
 
 const config = {
   dependencies: {
+    'react-native-purchases': { platforms: { macos: null, windows: null } },
     // @sudobility/music_synth_rn (the native FluidSynth module, pod name
     // `MoosiacSynth`) does not autolink on its own and must be pinned here.
     // Two independent reasons, both from it declaring `"type": "module"`:

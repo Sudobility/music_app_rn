@@ -30,6 +30,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button, FormModal, Text } from '@sudobility/components-rn';
 import { isCleanFit, trackerFitLosses } from '@sudobility/music_lib';
+import { TrackerFitDialog } from '@sudobility/music_ui_rn';
 import type { TrackerFitReport } from '@sudobility/music_lib';
 import type { ExportFormat } from '@/documents/export';
 import { prepareTrackerExport } from '@/documents/export';
@@ -102,42 +103,19 @@ export function ExportSheet({
         </View>
       </FormModal>
 
-      <FormModal
-        visible={pendingFit !== null}
-        title={t('trackerFit.title')}
-        onClose={() => setPendingFit(null)}
-        closeAriaLabel={t('common.closeDialog')}
-        actions={[
-          {
-            label: t('common.cancel'),
-            onPress: () => setPendingFit(null),
-            variant: 'ghost' as const,
-          },
-          {
-            label: t('trackerFit.exportAnyway'),
-            onPress: () => {
-              setPendingFit(null);
-              onExport('xm');
-              onClose();
-            },
-          },
-        ]}
-      >
-        <View className="gap-2">
-          {/*
-            The numbers are named rather than summarised: "some notes were
-            changed" is not something a reader can act on, where "12 notes
-            outside the format's range were moved" tells them what to do.
-          */}
-          {pendingFit
-            ? trackerFitLosses(pendingFit).map(({ kind, count }) => (
-                <Text key={kind} className="text-foreground text-base">
-                  {t(`trackerFit.${kind}`, { count, format: 'XM' })}
-                </Text>
-              ))
-            : null}
-        </View>
-      </FormModal>
+      {pendingFit ? (
+        <TrackerFitDialog
+          open
+          format="XM"
+          losses={trackerFitLosses(pendingFit)}
+          onCancel={() => setPendingFit(null)}
+          onConfirm={() => {
+            setPendingFit(null);
+            onExport('xm');
+            onClose();
+          }}
+        />
+      ) : null}
     </>
   );
 }

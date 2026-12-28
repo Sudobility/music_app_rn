@@ -115,6 +115,17 @@
     "title": "社区"
   },
   "credits": {
+    "unit": "点数",
+    "buy": "购买",
+    "buying": "购买中…",
+    "noPackages": "目前没有可购买的点数套餐。",
+    "errorTitle": "出现问题",
+    "packageDescription": "一点数可为一件乐器生成一个小节。",
+    "openCheckout": "打开点数商店",
+    "checkoutAccount": "用浏览器登录同一 Moosiac 账号。",
+    "refreshBalance": "刷新余额",
+    "checkoutUnavailable": "无法打开点数商店。",
+    "storeUnavailable": "此版本无法购买点数。",
     "balance": "余额",
     "outOfCreditsBody": "生成需要消耗积分，您的余额已用完。充值后即可继续，您的工作不会丢失。",
     "outOfCreditsTitle": "积分不足",
@@ -124,6 +135,13 @@
     "title": "点数"
   },
   "dashboard": {
+    "workspaces": "工作区",
+    "members": "成员",
+    "invitations": "邀请",
+    "activeWorkspace": "当前工作区：{{name}}",
+    "workspaceUnavailable": "请先选择工作区。",
+    "workspaceCheckoutPending": "请先完成点数购买，再切换工作区。",
+    "workspaceSaveFailed": "有一个打开的项目尚未保存更改。请保存后再切换工作区。",
     "create": "创建",
     "empty": "还没有项目。",
     "generating": "生成中…",
@@ -1098,7 +1116,18 @@
     "sustainIgnore": "忽略延音踏板",
     "trackSummary": "MIDI 音轨概览",
     "tripletDetection": "三连音检测",
-    "clefOfTrack": "谱号：{{name}}"
+    "clefOfTrack": "谱号：{{name}}",
+    "preview": "预览",
+    "previewCount_one": "导入后共 {{count}} 个音符。",
+    "previewCount_other": "导入后共 {{count}} 个音符。",
+    "previewNone": "（没有音符）",
+    "previewImport": "预览导入结果"
+  },
+  "importXml": {
+    "summary": "{{tracks}} 条音轨，{{notes}} 个音符",
+    "warnings": "导入警告",
+    "allSupported": "未发现不支持的元素。",
+    "skipped": "不支持的元素已被跳过，并在下方列出（导入仍会安全进行）："
   },
   "inspector": {
     "articulation": "演奏法",
@@ -1591,6 +1620,15 @@
     "hint": "锁定想保留的选项后重新生成：锁定的选项保持不变，其余的重新随机选择。",
     "lock": "保留{{name}}",
     "groove": "律动",
+    "grooveFamily": "律动类别",
+    "selectGroove": "选择律动",
+    "preview": "试听律动",
+    "stopPreview": "停止试听",
+    "previewUnavailable": "无法试听此律动。",
+    "varyDrums": "为当前鼓轨生成变奏",
+    "varyTitle": "要为当前鼓轨生成变奏吗？",
+    "varyMessage": "这会用已保存律动的变奏替换当前鼓轨，并消耗生成点数。",
+    "varyInstruction": "在保留已保存律动基本拍点的同时，改变辅助鼓点、力度和过门。遵循现有编排并保留各段落的边界。",
     "cycle": "和弦",
     "arcEntry": "开头",
     "arcIntensity": "推进",

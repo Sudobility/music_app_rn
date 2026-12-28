@@ -31,10 +31,12 @@ export async function voiceRecordingAsMp3(
       getAppServices().io.audioCodec.encodeMp3(audio),
     );
     base64 = Buffer.from(encoded).toString('base64');
-    const path = `${await fs.getDocumentDirectoryPath()}/voice-${Date.now()}.mp3`;
+    const directory = await fs.getDocumentDirectoryPath();
+    const path = `${directory}\\voice-${Date.now()}.mp3`;
     await fs.writeFile(path, base64, 'base64');
     return {
-      uri: `file:///${path.replaceAll('\\', '/')}`,
+      // React Native Windows passes multipart file paths to StorageFile.
+      uri: path,
       name: 'voice.mp3',
       type: 'audio/mpeg',
     };

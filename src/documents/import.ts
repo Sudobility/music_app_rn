@@ -233,6 +233,25 @@ export async function importDocument(
     warnings = result.warnings;
   }
 
+  return importDecodedDocument(
+    list,
+    services,
+    format,
+    uri,
+    { score, warnings },
+    statedTitle,
+  );
+}
+
+/** Adopt the same score that was shown in the import preview. */
+export async function importDecodedDocument(
+  list: DocumentList,
+  services: DocumentServices,
+  format: ImportFormat,
+  uri: string,
+  { score, warnings }: { score: Score; warnings: readonly string[] },
+  statedTitle: string | null = null,
+): Promise<ImportResult> {
   const fileName = uri.split('/').pop() ?? '';
   const document = list.open(
     await place(

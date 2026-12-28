@@ -8,7 +8,7 @@
  *
  * Audio is the one exception, same as everywhere else it is offered: it
  * uploads to the server rather than decoding on the device, so it keeps its
- * own sheet (`AudioImportSheet`, which *also* opens its own picker
+ * own sheet (`AudioImportDialog`, which *also* opens its own picker
  * immediately) instead of a bare `run('audio')`.
  */
 import { useCallback, useState } from 'react';
@@ -20,7 +20,7 @@ import type { NativeUploadFile } from '@sudobility/music_client';
 import type { ImportFormat } from '@/documents/import';
 import { OFFERED } from '@/features/documents/ImportButtons';
 import { ImportFeedback, useImport } from '@/features/documents/useImport';
-import { AudioImportSheet } from '@/features/documents/AudioImportSheet';
+import { AudioImportDialog } from '@/features/documents/AudioImportDialog';
 import { getMusicClient } from '@/config/server';
 import { useServerContext } from '@/config/useServerContext';
 import { useAuth } from '@/auth/AuthContext';
@@ -115,7 +115,7 @@ export function ImportPane({ onOpened, guard = unguarded }: ImportPaneProps) {
           );
         }}
       />
-      <AudioImportSheet
+      <AudioImportDialog
         open={audioOpen}
         busy={uploading}
         available={context !== null && user !== null}

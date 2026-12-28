@@ -2,6 +2,7 @@
 
 #include "pch.h"
 #include "NativeModules.h"
+#include <atomic>
 #include <winrt/Microsoft.ReactNative.h>
 
 namespace winrt::MoosiacRN::implementation {
@@ -46,8 +47,17 @@ struct MenuBridgeModule {
    */
   static void Emit(std::wstring const &command) noexcept;
 
+  REACT_EVENT(OnEditorKeyDown, L"editorKeyDown")
+  std::function<void(React::JSValue const &)> OnEditorKeyDown;
+
+  REACT_METHOD(setEditorShortcutsEnabled)
+  void setEditorShortcutsEnabled(bool enabled) noexcept;
+
+  static void EmitEditorKey(std::string const &key, bool shift, bool alt, bool mod) noexcept;
+
  private:
   static MenuBridgeModule *s_instance;
+  static std::atomic_bool s_editorShortcutsEnabled;
 };
 
 } // namespace winrt::MoosiacRN::implementation

@@ -88,7 +88,9 @@ import { hasNativeHeader } from '@/app/native-header';
 import { hasTabBar } from '@/app/tab-bar';
 import { devicePrefs, useDevicePrefs } from '@/config/useDevicePrefs';
 import { libraryCopy } from '@/config/initialize';
+import { useEditorShortcuts } from '@sudobility/music_ui_rn';
 import type { GenerationChoicesProps } from '@sudobility/music_ui_rn';
+import { subscribeDesktopEditorKeys } from '@/app/menu-commands';
 import type { ProjectOriginProps } from '@sudobility/music_ui_rn';
 import { StatusBar } from '@sudobility/music_ui_rn';
 import { useContainerSize } from '@sudobility/music_ui_rn';
@@ -231,6 +233,7 @@ export type AppLayoutProps = {
    * nobody can see. Defaults to true.
    */
   menuActive?: boolean;
+  shortcutsEnabled?: boolean;
 };
 
 // Held, so the safe-area views are handed the same arrays on every render.
@@ -280,6 +283,7 @@ export function AppLayout({
   initialScroll,
   onLeaveScroll,
   menuActive = true,
+  shortcutsEnabled = true,
 }: AppLayoutProps) {
   /*
     The **whole editor** inside the safe area, not the row the score sits in.
@@ -509,6 +513,18 @@ export function AppLayout({
   const clipboard = useStore(document.store, s => s.clipboard);
   const isPlaying = useStore(document.store, s => s.state) === 'playing';
   const clipboardPrompts = useClipboardPrompts(document.store);
+  useEditorShortcuts(
+    document.store,
+    transport,
+    clipboardPrompts,
+    menuActive &&
+      shortcutsEnabled &&
+      !scoreReadOnly &&
+      !actionsOpen &&
+      !lyricEntry &&
+      !spatialActive,
+    subscribeDesktopEditorKeys,
+  );
 
   /*
     The Edit menu's Cut, Copy, Paste, Delete and Select All, on the score (a
