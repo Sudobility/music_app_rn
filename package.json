@@ -62,7 +62,7 @@
     "@sudobility/mcp_pages": "^0.4.5",
     "@sudobility/music_client": "^0.4.117",
     "@sudobility/music_codecs": "^0.2.74",
-    "@sudobility/music_drawing": "^0.3.2",
+    "@sudobility/music_drawing": "^0.3.3",
     "@sudobility/music_editing": ">=0.0.74",
     "@sudobility/music_io": "^0.9.92",
     "@sudobility/music_lib": "^1.9.100",

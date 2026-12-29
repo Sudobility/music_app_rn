@@ -39,7 +39,7 @@
         "@sudobility/mcp_pages": "^0.4.5",
         "@sudobility/music_client": "^0.4.117",
         "@sudobility/music_codecs": "^0.2.74",
-        "@sudobility/music_drawing": "^0.3.2",
+        "@sudobility/music_drawing": "^0.3.3",
         "@sudobility/music_editing": ">=0.0.74",
         "@sudobility/music_io": "^0.9.92",
         "@sudobility/music_lib": "^1.9.100",
@@ -847,7 +847,7 @@
 
     "@sudobility/music_codecs": ["@sudobility/music_codecs@0.2.74", "https://npm.pkg.github.com/download/@sudobility/music_codecs/0.2.74/7734d40006ee3acd8cfaa18cef273bb798c6b44f", { "peerDependencies": { "@sudobility/music_types": "^0.13.74" } }, "sha512-3ASVrku2JYN33zoxZt8+gxPcWk2OjkNsIFS/Gb73q4n/6f7n7/41SM2D5wBtuw9oKXDsJknT6zwNgl9BkqnfBA=="],
 
-    "@sudobility/music_drawing": ["@sudobility/music_drawing@0.3.2", "https://npm.pkg.github.com/download/@sudobility/music_drawing/0.3.2/6367cae6a1e7db5548f9f585bd11d64f4f103129", { "peerDependencies": { "@sudobility/music_types": "^0.13.74", "@sudobility/printing_core": "^0.1.1", "vexflow": "^4.2.5" } }, "sha512-Kwdvlv/bRXLW40QJFgjETD/m8NIvjN7T9O4VBWQ7sAL06929+IpP6CDJ4Y/kCBhsXR79CdL0dgA6SE4zi2cNpQ=="],
+    "@sudobility/music_drawing": ["@sudobility/music_drawing@0.3.3", "https://npm.pkg.github.com/download/@sudobility/music_drawing/0.3.3/08f72bc3e5e084a615c3ea7bad7e06bc205e0635", { "peerDependencies": { "@sudobility/music_types": "^0.13.74", "@sudobility/printing_core": "^0.1.1", "vexflow": "^4.2.5" } }, "sha512-HY7jHUdqCaqS1KmnrB9cFHV0jhuBZkqpx5TDdXDEAwB0qugTHrntOYpInWWefII6yxniN/aF0S3WtRexBRsWdQ=="],
 
     "@sudobility/music_editing": ["@sudobility/music_editing@0.0.74", "https://npm.pkg.github.com/download/@sudobility/music_editing/0.0.74/87b68ebb92d39267611ae8e93d37433ced6beafc", { "peerDependencies": { "@sudobility/music_types": "^0.13.74", "@sudobility/types": "^1.11.3", "immer": "^11.1.18", "react": ">=18", "zustand": ">=5" } }, "sha512-yHEVzM/rVcmg3pzYi0juY1rikwLFNZ1ueXgRFr5A/uf/ZJfIXY0WAplcps0Ybh46DILWYIxPGgZoU4VkiJeydg=="],
 
