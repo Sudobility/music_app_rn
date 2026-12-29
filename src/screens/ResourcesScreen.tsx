@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { Text } from '@sudobility/components-rn';
 import { ResourcesScreenConnected } from '@sudobility/resources_pages_rn';
 import { ScreenScaffold } from './ScreenScaffold';
-import { TitledScreen } from '@/components/layout/SplitViewContainer';
+import { TitledScreen } from '@/components/layout/TitledScreen';
 import { ensureResourcesInitialized } from '@/config/resources';
 import { trackScreenView } from '@/analytics';
 

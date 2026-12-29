@@ -30,8 +30,8 @@
     <ReactNativeWindowsDir Condition="'$(ReactNativeWindowsDir)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildThisFileDirectory), 'node_modules\react-native-windows\package.json'))\node_modules\react-native-windows\</ReactNativeWindowsDir>
   </PropertyGroup>
   <PropertyGroup>
-    <BuildingBlocksRNWindowsDir Condition="Exists('$(MSBuildThisFileDirectory)..\..\..\building_blocks_rn\windows\WebAuthModule.cpp')">$(MSBuildThisFileDirectory)..\..\..\building_blocks_rn\windows\</BuildingBlocksRNWindowsDir>
-    <BuildingBlocksRNWindowsDir Condition="'$(BuildingBlocksRNWindowsDir)' == ''">$(MSBuildThisFileDirectory)..\..\node_modules\@sudobility\building_blocks_rn\windows\</BuildingBlocksRNWindowsDir>
+    <NativeModulesRNWindowsDir Condition="Exists('$(MSBuildThisFileDirectory)..\..\..\native_modules_rn\windows\WebAuthModule.cpp')">$(MSBuildThisFileDirectory)..\..\..\native_modules_rn\windows\</NativeModulesRNWindowsDir>
+    <NativeModulesRNWindowsDir Condition="'$(NativeModulesRNWindowsDir)' == ''">$(MSBuildThisFileDirectory)..\..\node_modules\@sudobility\native_modules_rn\windows\</NativeModulesRNWindowsDir>
     <ComponentsRNWindowsDir Condition="Exists('$(MSBuildThisFileDirectory)..\..\..\mail_box_components_rn\windows\MoosiacNativeSlider.cpp')">$(MSBuildThisFileDirectory)..\..\..\mail_box_components_rn\windows\</ComponentsRNWindowsDir>
     <ComponentsRNWindowsDir Condition="'$(ComponentsRNWindowsDir)' == ''">$(MSBuildThisFileDirectory)..\..\node_modules\@sudobility\components-rn\windows\</ComponentsRNWindowsDir>
     <WindowsCanvasRNDir Condition="Exists('$(MSBuildThisFileDirectory)..\..\..\windows_canvas_rn\windows\WindowsCanvas.targets')">$(MSBuildThisFileDirectory)..\..\..\windows_canvas_rn\windows\</WindowsCanvasRNDir>
@@ -98,7 +98,7 @@
       <DisableSpecificWarnings>4453;28204</DisableSpecificWarnings>
       <AdditionalIncludeDirectories>
         $(MSBuildThisFileDirectory);
-        $(BuildingBlocksRNWindowsDir);
+        $(NativeModulesRNWindowsDir);
         $(ComponentsRNWindowsDir);
         %(AdditionalIncludeDirectories)
       </AdditionalIncludeDirectories>
@@ -124,8 +124,8 @@
     <ClInclude Include="MoosiacRN.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="AutolinkedNativeModules.g.h" />
-    <ClInclude Include="$(BuildingBlocksRNWindowsDir)WebAuthModule.h" />
-    <ClInclude Include="$(BuildingBlocksRNWindowsDir)FileSystemUtils.h" />
+    <ClInclude Include="$(NativeModulesRNWindowsDir)WebAuthModule.h" />
+    <ClInclude Include="$(NativeModulesRNWindowsDir)FileSystemUtils.h" />
     <ClInclude Include="$(ComponentsRNWindowsDir)MoosiacNativeSlider.h" />
     <ClInclude Include="FilePickerModule.h" />
     <ClInclude Include="FileSystemModule.h" />
@@ -139,7 +139,7 @@
   <ItemGroup>
     <ClCompile Include="MoosiacRN.cpp" />
     <ClCompile Include="AutolinkedNativeModules.g.cpp" />
-    <ClCompile Include="$(BuildingBlocksRNWindowsDir)WebAuthModule.cpp">
+    <ClCompile Include="$(NativeModulesRNWindowsDir)WebAuthModule.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="$(ComponentsRNWindowsDir)MoosiacNativeSlider.cpp">

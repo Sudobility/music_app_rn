@@ -225,10 +225,6 @@ const ALLOWED_NON_UI = new Set([
   // contract lives in `music_lib`/`@sudobility/routing`; this only wires it to
   // React Navigation, and holds no rule about music.
   'src/app/navigator.ts',
-  // The closed vocabulary of the desktop Projects window's sidebar panes,
-  // shared between the sidebar and the split view so the two cannot
-  // disagree about the set. A type declaration, nothing to test.
-  'src/app/projects-window/paneKey.ts',
   // The desktop Projects window boundary: opening it, focusing the main
   // window, and closing it, all native module calls (`MoosiacProjectsWindow`
   // — `AppDelegate.mm` on macOS, `WindowManagerModule.cpp` on Windows).

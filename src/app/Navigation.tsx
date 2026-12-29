@@ -34,7 +34,7 @@ import { MainTabs } from './MainTabs';
 import { linking } from './linking';
 import { hasTabBar } from './tab-bar';
 import { NavigatorProvider, makeMusicNavigator } from './navigator';
-import type { PaneKey } from './projects-window/paneKey';
+import type { PaneKey } from './projects-window/ProjectsMenu';
 import type { SettingsSection } from '@/screens/SettingsScreen';
 import { useNavigationTheme } from './useNavigationTheme';
 import { useTranslation } from 'react-i18next';

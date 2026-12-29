@@ -1,25 +1,10 @@
 /**
- * The app-side helpers around the library's split view: the device-based panel
- * width, and the titled bar a non-split screen wears to match the panels.
- *
- * The split view itself (`SplitViewContainer`, `SplitMenuList`, the detail
- * width cap) is the shared library's now, and is tested there — see
- * `@sudobility/components-rn`'s `master-detail-layout` tests.
+ * The titled bar a screen that is not a master/detail wears to match the
+ * panes (Community, Resources).
  */
 import { Platform, Text } from 'react-native';
 import { renderWithApp } from '@/test/render';
-import {
-  PHONE_PRIMARY_PANEL_WIDTH,
-  PRIMARY_PANEL_WIDTH,
-  TitledScreen,
-} from './SplitViewContainer';
-
-describe('panel width', () => {
-  it('gives a phone a narrower list than a tablet or a desktop', () => {
-    expect(PHONE_PRIMARY_PANEL_WIDTH).toBe(240);
-    expect(PRIMARY_PANEL_WIDTH).toBe(320);
-  });
-});
+import { TitledScreen } from './TitledScreen';
 
 describe('TitledScreen', () => {
   it('draws its content under the system’s native bar on a touch platform', () => {

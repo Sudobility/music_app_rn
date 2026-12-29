@@ -66,7 +66,7 @@ export type UseImportOptions = {
    * Called once a file has actually landed in the document list — after
    * `importDocument` succeeds, warnings or not, since a warning is not a
    * failure. The desktop Projects window's `ImportPane` is the one caller
-   * that needs this: it is what tells `ProjectsSplitView` a project opened,
+   * that needs this: it is what tells `ProjectsMasterDetail` a project opened,
    * so the window can focus the editor and dismiss itself the same way
    * New and Template do.
    */

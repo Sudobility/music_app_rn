@@ -11,7 +11,7 @@
  * editor window stays interactive while it is open, ordinary-window
  * behaviour, the same as a "Preferences" window.
  *
- * **Dismissed exactly two ways**, per `ProjectsSplitView.tsx`: the reader's
+ * **Dismissed exactly two ways**, per `ProjectsMasterDetail.tsx`: the reader's
  * own click on the *native* close button (nothing this window draws closes
  * it — there is deliberately no in-app Cancel/X), or opening a project —
  * New, Template, Import or picking one from My Projects — which calls both

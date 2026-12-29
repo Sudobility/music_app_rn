@@ -14,13 +14,12 @@
  * same cached project list rather than two independent copies that could
  * disagree.
  *
- * **A single-route navigator, not a stack of screens.** The content is
- * `ProjectsSplitView` — a sidebar and whichever pane it has selected, held
- * as its own local state, not navigation history. The navigator exists only
- * because `ScreenScaffold`'s `ScreenBackBar` (macOS's own) calls
- * `useNavigation()` and throws without one nearby; a single route with
- * `canGoBack()` always false is what makes that call answer "there is
- * nothing to go back to" instead of failing to resolve at all.
+ * **A single-route navigator around the content.** The content is
+ * `ProjectsMasterDetail` — the list and the chosen pane, each a stack of its
+ * own (a desktop window is always wide), so a pane's `useNavigation()`
+ * answers its own stack. The root navigator stays so that what is drawn
+ * beside them (the creation feedback, the error dialog) sits in a navigation
+ * tree too, with `canGoBack()` always false.
  */
 import '../../global.css';
 import '@/config/designTheme';
@@ -43,7 +42,7 @@ import {
   closeProjectsWindow,
   focusMainWindow,
 } from '@/platform/projectsWindow';
-import { ProjectsSplitView } from './projects-window/ProjectsSplitView';
+import { ProjectsMasterDetail } from './projects-window/ProjectsMasterDetail';
 
 type ProjectsRootStackParamList = {
   Root: undefined;
@@ -52,7 +51,7 @@ type ProjectsRootStackParamList = {
 const Stack = createAppStackNavigator<ProjectsRootStackParamList>();
 
 /**
- * The split view, with what this window does once a project is open.
+ * The master/detail, with what this window does once a project is open.
  *
  * **Dismissed by opening a project, never by anything drawn here**: the main
  * window is focused (`focusMainWindow`) and this one dismissed
@@ -61,7 +60,7 @@ const Stack = createAppStackNavigator<ProjectsRootStackParamList>();
  */
 function ProjectsRoot() {
   return (
-    <ProjectsSplitView
+    <ProjectsMasterDetail
       onProjectOpened={() => {
         focusMainWindow();
         closeProjectsWindow();

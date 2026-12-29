@@ -322,7 +322,8 @@ describe('SettingsScreen', () => {
   it('stays on the open section after a rotation collapses the split, once drilled in', () => {
     // Collapsed (a phone in portrait) it is one column at a time; widening to
     // two columns and back is a rotation. Having drilled into a section, the
-    // reader lands back on it, not on the list — `detailFocused` wired through.
+    // reader lands back on it, not on the list — the layout keeps the choice
+    // across the breakpoint.
     mockUser.mockReturnValue(SIGNED_IN);
     const view = setup();
     const md = view.getByTestId('master-detail');

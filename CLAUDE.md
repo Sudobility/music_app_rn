@@ -123,10 +123,29 @@ changing it. This file holds only the cross-cutting, non-obvious facts.
 - `__architecture.test.ts` enforces that non-UI logic lives in libraries (with an
   allow-list of platform-glue exceptions, reasoned per entry).
 
+## Master/detail (Projects, Docs, Settings)
+
+`MasterDetailLayout`'s **navigator form** from components-rn, wrapped once in
+`src/components/layout/MasterDetail.tsx` (`AppMasterDetail`, `masterScreen`,
+`detailScreen`, `usePrimaryPanelWidth`) — shared verbatim with
+music_player_app_rn. Wide (tablet, landscape phone, every desktop window): two
+independent stacks; a list row calls `useMasterDetail().showDetail({ name })`,
+which resets the detail stack. Narrow: one stack nested in the tab, so Back is
+the system's. The choice survives a rotation; `defaultDetail` fills a wide pane
+with nothing chosen but is **not** a choice (a collapse reopens on the list).
+Screen arrays are module constants; a screen reaches its host's callbacks
+through a React context (`ProjectsHostContext`, `SettingsHostContext`,
+`DocsHostContext`) — `useNavigation()` inside answers the pane's own stack.
+Requests from outside (`Dashboard.pane`, `Settings.section` + `at`,
+`docs/:topicId`) are fed in as `detailRoute`; Docs writes the choice back to its
+`topicId` param. Every detail screen must scroll (`split-detail-scrolls.test.ts`
+scans `*_DETAIL_SCREENS`). Community/Resources are not split views:
+`TitledScreen`.
+
 ## Claude (MCP) section
 
 Settings lists **AI assistants** (`screens/settings/ClaudeSection.tsx`) for everyone, signed
-in or not: `McpConnectPage` from `@sudobility/mcp_pages_rn`, which reads
+in or not: `McpConnectPage` from `@sudobility/mcp_pages`, which reads
 `GET <MUSIC_API_URL>/mcp/info` and shares the link to the Claude plugin music_api serves. The
 component owns its scroll view, so the section supplies the theme colours, the pane padding
 and the bottom inset itself. Approving an assistant's connection is the web app's page

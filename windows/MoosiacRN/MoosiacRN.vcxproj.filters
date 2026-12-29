@@ -24,7 +24,7 @@
     <ClCompile Include="AutolinkedNativeModules.g.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="$(BuildingBlocksRNWindowsDir)WebAuthModule.cpp">
+    <ClCompile Include="$(NativeModulesRNWindowsDir)WebAuthModule.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="$(ComponentsRNWindowsDir)MoosiacNativeSlider.cpp">
@@ -65,10 +65,10 @@
     <ClInclude Include="AutolinkedNativeModules.g.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="$(BuildingBlocksRNWindowsDir)WebAuthModule.h">
+    <ClInclude Include="$(NativeModulesRNWindowsDir)WebAuthModule.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="$(BuildingBlocksRNWindowsDir)FileSystemUtils.h">
+    <ClInclude Include="$(NativeModulesRNWindowsDir)FileSystemUtils.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="$(ComponentsRNWindowsDir)MoosiacNativeSlider.h">

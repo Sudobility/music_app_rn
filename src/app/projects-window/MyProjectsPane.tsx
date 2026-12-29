@@ -1,6 +1,6 @@
 /**
  * The desktop Projects window's My Projects pane — what the sidebar's
- * Connect item turns into once signed in (`ProjectsSidebar.tsx`).
+ * Connect item turns into once signed in (`ProjectsMenu.tsx`).
  *
  * A trimmed `DashboardScreen`'s `ProjectList`: the same fetch
  * (`useProjects`) and the same grid of tiles (`ProjectTiles`: name, updated

@@ -2,7 +2,7 @@
  * Using the product from Claude — the web Settings page's "AI assistants"
  * section.
  *
- * The body is `@sudobility/mcp_pages_rn`'s: it reads `GET <API>/mcp/info` and
+ * The body is `@sudobility/mcp_pages`'s: it reads `GET <API>/mcp/info` and
  * offers the link to the Claude plugin music_api serves (its skills plus a
  * connection to the API's own MCP server). A plugin is installed on a
  * computer, so the main action shares the link rather than downloading here.
@@ -10,13 +10,14 @@
  * section is listed signed out too. Approving an assistant's connection is
  * the web app's page (`/oauth/authorize`), not this app's.
  *
- * The component owns its scroll view, so this does `ScreenScaffold`'s job for
- * it: the pane's padding, the side cutouts a full-width pane has to clear, and
+ * The page does not scroll, so this section's ScrollView does
+ * `ScreenScaffold`'s job for it: the pane's padding, the side cutouts a full-width pane has to clear, and
  * the bottom inset — under the tabs that is the tab bar, which the last row
  * would otherwise sit behind. Its colours come from the app theme through
  * NativeWind.
  */
-import { McpConnectPage } from '@sudobility/mcp_pages_rn';
+import { ScrollView } from 'react-native';
+import { McpConnectPage } from '@sudobility/mcp_pages';
 import { CONSTANTS } from '@/config/constants';
 import { useSafeAreaInsets } from '@/platform/SafeArea';
 import { useSafeEdges } from '@/platform/safe-edges';
@@ -47,9 +48,7 @@ export function ClaudeSection() {
   }
 
   return (
-    <McpConnectPage
-      apiUrl={CONSTANTS.API_URL}
-      productName={CONSTANTS.APP_NAME}
+    <ScrollView
       style={{ flex: 1 }}
       contentContainerStyle={{
         paddingTop: padding,
@@ -58,7 +57,12 @@ export function ClaudeSection() {
         paddingRight:
           padding + (!sidesHandled && edges.right ? insets.right : 0),
       }}
-      onAction={action => trackButtonClick(`mcp_${action}`)}
-    />
+    >
+      <McpConnectPage
+        apiUrl={CONSTANTS.API_URL}
+        productName={CONSTANTS.APP_NAME}
+        onAction={action => trackButtonClick(`mcp_${action}`)}
+      />
+    </ScrollView>
   );
 }

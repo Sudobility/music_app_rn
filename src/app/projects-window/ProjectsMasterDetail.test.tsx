@@ -1,12 +1,14 @@
 /**
- * The Projects split view, as master and detail.
+ * Projects, as master and detail (`MasterDetailLayout`'s navigator form).
  *
- * What is pinned here is that the reader stays on the pane they drilled into
- * across a rotation that collapses the split and opens it again — the
- * `detailFocused` wiring. The panes themselves talk to the server and the
- * document store; they are stood in for, so the detail is a plain marker this
- * test can see. The sidebar (the master list) is the real one, since it is
- * what a row press drills in from.
+ * What is pinned here: wide, the home pane fills the detail until something is
+ * chosen, and a choice or a request replaces it; the Connect / My Projects
+ * slot follows the session; and the reader stays on the pane they drilled
+ * into across a rotation that collapses the split and opens it again — but
+ * not on one they never chose. The panes themselves talk to the server and
+ * the document store; they are stood in for, so the detail is a plain marker
+ * this test can see. The list (the master) is the real one, since it is what
+ * a row press chooses from.
  */
 import { jest } from '@jest/globals';
 import i18next from 'i18next';
@@ -59,22 +61,29 @@ jest.mock('@/features/account/SignInPage', () => ({
   SignInPage: mockPane('sign-in page'),
 }));
 
-const { ProjectsSplitView } =
-  require('./ProjectsSplitView') as typeof import('./ProjectsSplitView');
+const { ProjectsMasterDetail } =
+  require('./ProjectsMasterDetail') as typeof import('./ProjectsMasterDetail');
 
 /** The visible string for a key; i18n is started by the first render. */
 const label = (key: string): string => i18next.t(key);
 
-function setup() {
-  return renderWithApp(
+type Requested = { pane: import('./ProjectsMenu').PaneKey; at: number };
+
+function tree(requested?: Requested) {
+  return (
     <DocumentsProvider list={new DocumentList()}>
-      <ProjectsSplitView
+      <ProjectsMasterDetail
         collapsible
+        requested={requested}
         onProjectOpened={() => {}}
         onOpenCredits={() => {}}
       />
-    </DocumentsProvider>,
+    </DocumentsProvider>
   );
+}
+
+function setup(requested?: Requested) {
+  return renderWithApp(tree(requested));
 }
 
 const layoutOf = (view: ReturnType<typeof setup>) => (width: number) =>
@@ -87,7 +96,52 @@ beforeEach(() => {
   mockUser.mockReturnValue(null);
 });
 
-describe('ProjectsSplitView, collapsed', () => {
+describe('ProjectsMasterDetail, wide', () => {
+  it('shows the home pane beside the list until something is chosen', () => {
+    const view = setup();
+    layoutOf(view)(900);
+    // Signed out, the home pane is New.
+    expect(view.getByText('new pane')).toBeTruthy();
+    fireEvent.press(view.getByText(label('dashboard.newFromTemplateAction')));
+    expect(view.getByText('template pane')).toBeTruthy();
+    expect(view.queryByText('new pane')).toBeNull();
+    // Choosing another resets the detail to it.
+    fireEvent.press(view.getByText(label('dashboard.import')));
+    expect(view.getByText('import pane')).toBeTruthy();
+    expect(view.queryByText('template pane')).toBeNull();
+  });
+
+  it('opens My Projects first once signed in, and Connect is the same slot', () => {
+    mockUser.mockReturnValue({ uid: 'u1' });
+    const view = setup();
+    layoutOf(view)(900);
+    expect(view.getByText('my-projects pane')).toBeTruthy();
+    expect(view.queryByText(label('dashboard.connect'))).toBeNull();
+  });
+
+  it('turns Connect into My Projects in place when the reader signs in', () => {
+    const view = setup();
+    layoutOf(view)(900);
+    fireEvent.press(view.getByText(label('dashboard.connect')));
+    expect(view.getByText('sign-in page')).toBeTruthy();
+    mockUser.mockReturnValue({ uid: 'u1' });
+    view.rerender(tree());
+    expect(view.getByText('my-projects pane')).toBeTruthy();
+    expect(view.queryByText('sign-in page')).toBeNull();
+  });
+
+  it('shows a pane asked for from outside, and the same request again after another choice', () => {
+    const view = setup({ pane: 'import', at: 1 });
+    layoutOf(view)(900);
+    expect(view.getByText('import pane')).toBeTruthy();
+    fireEvent.press(view.getByText(label('dashboard.newFromTemplateAction')));
+    expect(view.getByText('template pane')).toBeTruthy();
+    view.rerender(tree({ pane: 'import', at: 2 }));
+    expect(view.getByText('import pane')).toBeTruthy();
+  });
+});
+
+describe('ProjectsMasterDetail, collapsed', () => {
   it('stays on the open pane after a rotation collapses the split, once drilled in', () => {
     const view = setup();
     const layout = layoutOf(view);

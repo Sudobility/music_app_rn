@@ -2,7 +2,7 @@
  * The Projects sidebar, over the editor.
  *
  * An open project has the whole screen: the tab bar is gone and so is the
- * split view's sidebar, which is what a split view does when its detail is
+ * master/detail's list, which is what a split view does when its detail is
  * given the full width — the master stays one press away, drawn over the
  * content from the leading edge, rather than beside it. Choosing an item
  * leaves the editor for the Projects tab with that pane showing; pressing
@@ -18,9 +18,9 @@ import { useTranslation } from 'react-i18next';
 import { MIN_TOUCH_TARGET } from '@sudobility/components-rn';
 import { useAuth } from '@/auth/AuthContext';
 import { useDocuments } from '@/documents/DocumentsContext';
-import { ProjectsSidebar } from '@/app/projects-window/ProjectsSidebar';
-import { usePrimaryPanelWidth } from '@/components/layout/SplitViewContainer';
-import type { PaneKey } from '@/app/projects-window/paneKey';
+import { ProjectsMenu } from '@/app/projects-window/ProjectsMenu';
+import type { PaneKey } from '@/app/projects-window/ProjectsMenu';
+import { usePrimaryPanelWidth } from '@/components/layout/MasterDetail';
 
 export type ProjectsPopupProps = {
   open: boolean;
@@ -30,7 +30,7 @@ export type ProjectsPopupProps = {
 
 export function ProjectsPopup({ open, onClose, onSelect }: ProjectsPopupProps) {
   const { t } = useTranslation();
-  // The split view's own list width, which is what this is a drawing of.
+  // The master/detail's own list width, which is what this is a drawing of.
   const width = usePrimaryPanelWidth();
   const { user } = useAuth();
   const { documents } = useDocuments();
@@ -39,7 +39,7 @@ export function ProjectsPopup({ open, onClose, onSelect }: ProjectsPopupProps) {
   return (
     <View style={StyleSheet.absoluteFill} className="flex-row">
       <View style={[styles.panel, { width }]} className="bg-background">
-        <ProjectsSidebar
+        <ProjectsMenu
           selected={null}
           signedIn={user !== null}
           showOpen={documents.length > 0}

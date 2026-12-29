@@ -1,5 +1,5 @@
 /**
- * The Projects split view's Open pane: the documents already open in the
+ * The Projects master/detail's Open pane: the documents already open in the
  * editor, and the way back to each.
  *
  * Under a tab bar the editor is a screen pushed above the tabs, so leaving it

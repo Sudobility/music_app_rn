@@ -115,4 +115,4 @@ const config = mergeConfig(defaultConfig, {
   watchFolders: [root, ...linkedSpatialPackages],
 });
 
-module.exports = withNativeWind(config, { input: './global.css' });
+module.exports = withNativeWind(config, { inlineRem: 16, input: './global.css' });

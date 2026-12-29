@@ -1,17 +1,17 @@
 /**
- * The Projects tab: the split view, under a tab bar.
+ * The Projects tab: the Projects master/detail, under a tab bar.
  *
  * The same master and detail the desktop Projects window shows
- * (`ProjectsSplitView`), with the one thing that differs supplied here — an
+ * (`ProjectsMasterDetail`), with the one thing that differs supplied here — an
  * opened project pushes the editor above the tabs, which is what takes the
- * tab bar and the sidebar off the screen and gives the score all of it.
+ * tab bar and the list off the screen and gives the score all of it.
  */
 import { useEffect } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { MainTabParamList, RootStackParamList } from '@/app/Navigation';
-import { ProjectsSplitView } from '@/app/projects-window/ProjectsSplitView';
+import { ProjectsMasterDetail } from '@/app/projects-window/ProjectsMasterDetail';
 import { trackScreenView } from '@/analytics';
 
 export function ProjectsScreen() {
@@ -25,7 +25,7 @@ export function ProjectsScreen() {
   const pane = route.params?.pane;
 
   return (
-    <ProjectsSplitView
+    <ProjectsMasterDetail
       single
       collapsible
       requested={pane ? { pane, at: route.params?.at ?? 0 } : undefined}

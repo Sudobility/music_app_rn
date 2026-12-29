@@ -1,8 +1,9 @@
 /**
  * Settings, as master and detail — the account first, then what the account
- * holds, then what belongs to the device. The split view is
- * `sudojo_app_rn`'s (`SplitViewContainer`): a list with its own navigation
- * bar, and the chosen section beside it under a bar of its own.
+ * holds, then what belongs to the device. The app's master/detail
+ * (`components/layout/MasterDetail.tsx`): the list is a stack of its own, and
+ * each section a screen of the detail stack beside it — or, on a phone in
+ * portrait, of the one stack it is pushed onto.
  *
  * **What is listed depends on who is signed in.** Signed out there is the
  * account — which is then the sign-in form — and Appearance. Signed in there
@@ -20,15 +21,18 @@
  * one this screen is still the way to them, so they are listed after the
  * sections and leave the screen rather than fill the pane.
  */
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
+import type { ComponentType } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import {
   AppVersion,
   Select,
-  MasterDetailLayout,
   SplitMenuList,
   Text,
+  useMasterDetail,
+  type MasterDetailRoute,
+  type MasterDetailScreen,
 } from '@sudobility/components-rn';
 import { version as appVersion } from '../../package.json';
 import { CONSTANTS } from '@/config/constants';
@@ -40,12 +44,11 @@ import { SUPPORTED_LANGUAGES, languageFor } from '@/i18n';
 import { hasTabBar } from '@/app/tab-bar';
 import type { MainTabParamList } from '@/app/Navigation';
 import { ScreenBackBar } from '@/components/layout/ScreenBackBar';
-import { useNavigationTheme } from '@/app/useNavigationTheme';
 import {
-  DETAIL_MAX_WIDTH,
-  EmbeddedScreen,
-} from '@/components/layout/EmbeddedScreen';
-import { usePrimaryPanelWidth } from '@/components/layout/SplitViewContainer';
+  AppMasterDetail,
+  detailScreen,
+  masterScreen,
+} from '@/components/layout/MasterDetail';
 import { useAuth } from '@/auth/AuthContext';
 import { useSiteAdmin } from '@/auth/useSiteAdmin';
 import { CreditsScreen } from './CreditsScreen';
@@ -138,44 +141,53 @@ const LINKS = [
 /**
  * What the screen is handed by whichever navigator holds it — a tab under a
  * tab bar, a stack screen without one. Taken as props rather than through
- * `useNavigation()`, because the panels below are navigation trees of their
- * own and that hook would answer theirs.
+ * `useNavigation()`, because the list and the sections are screens of
+ * navigation trees of their own and that hook would answer theirs; the list
+ * reaches it through `SettingsHostContext`.
  */
 export type SettingsScreenProps = {
   navigation: { navigate: (route: 'Docs' | 'Resources' | 'Community') => void };
   route: { params?: MainTabParamList['Settings'] };
 };
 
-export function SettingsScreen({ navigation, route }: SettingsScreenProps) {
-  useEffect(() => {
-    trackScreenView('SettingsScreen');
-  }, []);
+/** Each section's detail screen. */
+const SECTION_SCREEN = Object.fromEntries(
+  SETTINGS_SECTIONS.map(section => [section, `Settings.${section}`]),
+) as Record<SettingsSection, string>;
 
+const sectionRoute = (section: SettingsSection): MasterDetailRoute => ({
+  name: SECTION_SCREEN[section],
+});
+
+const sectionOf = (name: string | undefined): SettingsSection | undefined =>
+  SETTINGS_SECTIONS.find(section => SECTION_SCREEN[section] === name);
+
+/** Wide with nothing chosen: the account, which is always listed first. */
+const ACCOUNT = sectionRoute('account');
+
+/** What the list needs from the screen that holds it. */
+type SettingsHost = {
+  sections: SettingsSection[];
+  navigation: SettingsScreenProps['navigation'];
+};
+
+const SettingsHostContext = createContext<SettingsHost | null>(null);
+
+/** The list: the chosen section marked, or the account where it is shown. */
+function SettingsMenuScreen() {
   const { t } = useTranslation();
-  const navTheme = useNavigationTheme();
-  const masterWidth = usePrimaryPanelWidth();
-  const { user } = useAuth();
-  const siteAdmin = useSiteAdmin();
-  const sections = settingsSectionsFor(user !== null, siteAdmin);
-  const [chosen, setChosen] = useState<SettingsSection>('account');
-  // Whether the reader has drilled into a section, so a collapse after a
-  // rotation reopens on it rather than on the list (owned here, since the split
-  // view's drill-in is rebuilt on every breakpoint crossing).
-  const [detailFocused, setDetailFocused] = useState(false);
+  const host = useContext(SettingsHostContext)!;
+  const { sections, navigation } = host;
+  const { isWide, selected, showDetail, showMaster } = useMasterDetail();
+  const chosen = sectionOf(selected?.name);
   // What is shown is what is listed: signing out while Credits is showing
-  // takes Credits off the list, and the pane goes back to the first entry
-  // rather than showing a section the list no longer names.
-  const section = sections.includes(chosen) ? chosen : sections[0]!;
-
-  // A section asked for from outside the screen.
-  const requested = route.params?.section;
-  const requestedAt = route.params?.at;
+  // takes Credits off the list, and the pane goes back to the account (wide)
+  // or the list (narrow) rather than showing a section the list no longer
+  // names.
+  const gone = chosen !== undefined && !sections.includes(chosen);
   useEffect(() => {
-    if (requested !== undefined) {
-      setChosen(requested);
-      setDetailFocused(true);
-    }
-  }, [requested, requestedAt]);
+    if (gone) showMaster();
+  }, [gone, showMaster]);
 
   const entries = [
     ...sections.map(id => ({ id, label: t(SECTION_LABEL[id]) })),
@@ -184,65 +196,99 @@ export function SettingsScreen({ navigation, route }: SettingsScreenProps) {
       : LINKS.map(link => ({ id: link.route, label: t(link.labelKey) }))),
   ];
 
-  const choose = (id: string) => {
-    const link = LINKS.find(candidate => candidate.route === id);
-    if (link) navigateTo(navigation, link.route);
-    else setChosen(id as SettingsSection);
-  };
+  return (
+    <SplitMenuList
+      label={t('nav.settings')}
+      entries={entries}
+      selected={chosen && !gone ? chosen : isWide ? 'account' : null}
+      onSelect={id => {
+        const link = LINKS.find(candidate => candidate.route === id);
+        if (link) navigateTo(navigation, link.route);
+        else showDetail(sectionRoute(id as SettingsSection));
+      }}
+    />
+  );
+}
+
+const WorkspacesSection = () => <EntitiesPage section="workspaces" />;
+const MembersSection = () => <EntitiesPage section="members" />;
+const InvitationsSection = () => <EntitiesPage section="invitations" />;
+const PrivacySection = () => <LegalSection doc="privacy" />;
+const TermsSection = () => <LegalSection doc="terms" />;
+
+const SECTION_COMPONENT: Record<SettingsSection, ComponentType> = {
+  account: AccountSection,
+  credits: CreditsScreen,
+  history: CreditHistorySection,
+  workspaces: WorkspacesSection,
+  members: MembersSection,
+  invitations: InvitationsSection,
+  apiKeys: EntityApiKeysPage,
+  manageCoupons: ManageCouponsSection,
+  reviewFlags: ReviewFlagsSection,
+  appearance: AppearanceSection,
+  claude: ClaudeSection,
+  privacy: PrivacySection,
+  terms: TermsSection,
+};
+
+export const SETTINGS_MASTER_SCREENS: MasterDetailScreen[] = [
+  masterScreen('SettingsMenu', SettingsMenuScreen, 'nav.settings'),
+];
+
+/** A section is a pane, held to the reading width. */
+export const SETTINGS_DETAIL_SCREENS: MasterDetailScreen[] =
+  SETTINGS_SECTIONS.map(section =>
+    detailScreen(
+      SECTION_SCREEN[section],
+      SECTION_COMPONENT[section],
+      SECTION_LABEL[section],
+      { capped: true },
+    ),
+  );
+
+export function SettingsScreen({ navigation, route }: SettingsScreenProps) {
+  useEffect(() => {
+    trackScreenView('SettingsScreen');
+  }, []);
+
+  const { user } = useAuth();
+  const siteAdmin = useSiteAdmin();
+  const sections = settingsSectionsFor(user !== null, siteAdmin);
+
+  // A section asked for from outside the screen — once it is listed for this
+  // reader (a session restored after mount makes it so).
+  const requested = route.params?.section;
+  const requestedAt = route.params?.at;
+  const offered =
+    requested !== undefined && sections.includes(requested)
+      ? requested
+      : undefined;
+  const [detailRoute, setDetailRoute] = useState<MasterDetailRoute | null>(
+    offered ? sectionRoute(offered) : null,
+  );
+  useEffect(() => {
+    if (offered !== undefined) setDetailRoute(sectionRoute(offered));
+  }, [offered, requestedAt]);
+
+  const host: SettingsHost = { sections, navigation };
 
   return (
-    <View className="bg-background flex-1">
-      {/* The way back; nothing at all where the navigator draws its own. */}
-      <View className="px-4">
-        <ScreenBackBar />
+    <SettingsHostContext.Provider value={host}>
+      <View className="bg-background flex-1">
+        {/* The way back; nothing at all where the navigator draws its own. */}
+        <View className="px-4">
+          <ScreenBackBar />
+        </View>
+        <AppMasterDetail
+          masterScreens={SETTINGS_MASTER_SCREENS}
+          detailScreens={SETTINGS_DETAIL_SCREENS}
+          defaultDetail={ACCOUNT}
+          detailRoute={detailRoute}
+          onDetailRouteChange={setDetailRoute}
+        />
       </View>
-      <MasterDetailLayout
-        collapsible
-        headerShown
-        masterWidth={masterWidth}
-        theme={navTheme}
-        masterTitle={t('nav.settings')}
-        detailTitle={t(SECTION_LABEL[section])}
-        // Split wherever Projects does rather than at the library's wider 400pt
-        // default — a Samsung foldable unfolded (~600–720pt) is wide enough for
-        // the list beside a section, and collapsing it there to a drill-down
-        // wastes the width. Matches `ProjectsSplitView`'s 280.
-        detailMinWidth={280}
-        detailMaxWidth={DETAIL_MAX_WIDTH}
-        detailFocused={detailFocused}
-        onDetailFocusedChange={setDetailFocused}
-        master={
-          <SplitMenuList
-            label={t('nav.settings')}
-            entries={entries}
-            selected={section}
-            onSelect={choose}
-          />
-        }
-        detail={
-          // A pane: the back bar stands down, and the split view clears the
-          // pane's own side safe area (right beside the list, both when drilled
-          // in), so the sections do not clear theirs again.
-          <EmbeddedScreen>
-            {section === 'account' ? <AccountSection /> : null}
-            {section === 'credits' ? <CreditsScreen /> : null}
-            {section === 'history' ? <CreditHistorySection /> : null}
-            {section === 'workspaces' ||
-            section === 'members' ||
-            section === 'invitations' ? (
-              <EntitiesPage section={section} />
-            ) : null}
-            {section === 'apiKeys' ? <EntityApiKeysPage /> : null}
-            {section === 'manageCoupons' ? <ManageCouponsSection /> : null}
-            {section === 'reviewFlags' ? <ReviewFlagsSection /> : null}
-            {section === 'appearance' ? <AppearanceSection /> : null}
-            {section === 'claude' ? <ClaudeSection /> : null}
-            {section === 'privacy' ? <LegalSection doc="privacy" /> : null}
-            {section === 'terms' ? <LegalSection doc="terms" /> : null}
-          </EmbeddedScreen>
-        }
-      />
-    </View>
+    </SettingsHostContext.Provider>
   );
 }
 

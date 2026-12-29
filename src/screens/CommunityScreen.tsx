@@ -27,7 +27,7 @@ import { TILE_GAP, tileGrid } from '@/features/projects/ProjectTiles';
 import { getMusicClient } from '@/config/server';
 import type { CommunityItem } from '@sudobility/music_types';
 import { ScreenScaffold, ServerUnavailable } from './ScreenScaffold';
-import { TitledScreen } from '@/components/layout/SplitViewContainer';
+import { TitledScreen } from '@/components/layout/TitledScreen';
 import { trackScreenView } from '@/analytics';
 
 /** How wide the publisher's picture is drawn, in points. */
