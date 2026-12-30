@@ -72,7 +72,7 @@
     "@sudobility/music_spatial_rn": ">=0.0.42",
     "@sudobility/music_synth_rn": ">=0.0.14",
     "@sudobility/music_types": "^0.13.74",
-    "@sudobility/music_ui_rn": ">=0.0.20",
+    "@sudobility/music_ui_rn": ">=0.0.21",
     "@sudobility/native_modules_rn": ">=0.0.1",
     "@sudobility/navigation": ">=0.0.3",
     "@sudobility/printing_core": "^0.1.1",
