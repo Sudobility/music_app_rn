@@ -67,7 +67,7 @@
     "@sudobility/music_io": "^0.9.93",
     "@sudobility/music_lib": "^1.9.101",
     "@sudobility/music_player": "^0.1.94",
-    "@sudobility/music_sample_engine": ">=0.0.20",
+    "@sudobility/music_sample_engine": ">=0.0.21",
     "@sudobility/music_spatial": "^0.1.1",
     "@sudobility/music_spatial_core": ">=0.0.41",
     "@sudobility/music_synth_rn": ">=0.0.15",
