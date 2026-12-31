@@ -9,13 +9,17 @@
 import { jest } from '@jest/globals';
 import { fireEvent } from '@testing-library/react-native';
 import { renderWithApp } from '@/test/render';
-import { GenerationOverlay } from '@sudobility/music_ui_rn';
+import { GenerationStatusStrip } from '@sudobility/music_ui';
 
-describe('GenerationOverlay', () => {
+describe('GenerationStatusStrip', () => {
   it('draws nothing when nothing is generating', () => {
     // A stray one is a row of nothing between the score and the transport.
     const view = renderWithApp(
-      <GenerationOverlay visible={false} error={null} onCancel={jest.fn()} />,
+      <GenerationStatusStrip
+        visible={false}
+        error={null}
+        onCancel={jest.fn()}
+      />,
     );
     // The `PortalHost` the harness mounts is always in the tree, so "drew
     // nothing" is a statement about what is inside it.
@@ -26,7 +30,7 @@ describe('GenerationOverlay', () => {
 
   it('says what is happening and that editing waits for it', () => {
     const view = renderWithApp(
-      <GenerationOverlay visible error={null} onCancel={jest.fn()} />,
+      <GenerationStatusStrip visible error={null} onCancel={jest.fn()} />,
     );
     expect(view.getByText('Writing your music')).toBeTruthy();
     expect(view.getByText(/resume when it finishes/i)).toBeTruthy();
@@ -36,7 +40,7 @@ describe('GenerationOverlay', () => {
     // "Writing your music" over a recording somebody uploaded describes
     // something that is not happening.
     const view = renderWithApp(
-      <GenerationOverlay
+      <GenerationStatusStrip
         visible
         status="transcribing"
         error={null}
@@ -49,7 +53,7 @@ describe('GenerationOverlay', () => {
 
   it('names the part a transcription is working on, and the separation before any', () => {
     const separating = renderWithApp(
-      <GenerationOverlay
+      <GenerationStatusStrip
         visible
         status="transcribing"
         error={null}
@@ -61,7 +65,7 @@ describe('GenerationOverlay', () => {
     separating.unmount();
 
     const part = renderWithApp(
-      <GenerationOverlay
+      <GenerationStatusStrip
         visible
         status="transcribing"
         error={null}
@@ -74,7 +78,7 @@ describe('GenerationOverlay', () => {
 
   it("reports the stream's progress as a count the reader can follow", () => {
     const view = renderWithApp(
-      <GenerationOverlay
+      <GenerationStatusStrip
         visible
         error={null}
         progress={{ stage: 'part', label: 'Bass', done: 2, total: 4 }}
@@ -86,7 +90,7 @@ describe('GenerationOverlay', () => {
 
   it('mentions a troubled stream and nothing about a healthy one', () => {
     const healthy = renderWithApp(
-      <GenerationOverlay
+      <GenerationStatusStrip
         visible
         error={null}
         live="live"
@@ -95,7 +99,7 @@ describe('GenerationOverlay', () => {
     );
     expect(healthy.queryByText(/Reconnecting/)).toBeNull();
     const troubled = renderWithApp(
-      <GenerationOverlay
+      <GenerationStatusStrip
         visible
         error={null}
         live="reconnecting"
@@ -108,7 +112,7 @@ describe('GenerationOverlay', () => {
   it('offers cancel, because a job can be abandoned', () => {
     const onCancel = jest.fn();
     const view = renderWithApp(
-      <GenerationOverlay visible error={null} onCancel={onCancel} />,
+      <GenerationStatusStrip visible error={null} onCancel={onCancel} />,
     );
     fireEvent.press(view.getByText('Cancel'));
     expect(onCancel).toHaveBeenCalled();
@@ -118,7 +122,7 @@ describe('GenerationOverlay', () => {
     // The overlay is what unmounts on failure elsewhere; while it is up, the
     // reason belongs on it rather than nowhere.
     const view = renderWithApp(
-      <GenerationOverlay
+      <GenerationStatusStrip
         visible
         error="ran out of credits"
         onCancel={jest.fn()}

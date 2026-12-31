@@ -19,9 +19,9 @@ import { renderWithApp } from '@/test/render';
 import { PublishedScore } from './PublishedScreen';
 
 // The page's own behaviour is under test, not the canvas.
-jest.mock('@sudobility/music_ui_rn', () => ({
-  ...(jest.requireActual('@sudobility/music_ui_rn') as Record<string, unknown>),
-  ScrollingScore: () => null,
+jest.mock('@sudobility/music_ui', () => ({
+  ...(jest.requireActual('@sudobility/music_ui') as Record<string, unknown>),
+  ScoreEditorView: () => null,
 }));
 // The stack's bar, which the page fills with the score's name and Share.
 const mockSetOptions = jest.fn();

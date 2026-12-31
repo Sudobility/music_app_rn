@@ -48,49 +48,35 @@ import {
 import type { ParamListBase, Theme } from '@react-navigation/native';
 import {
   MasterDetailLayout,
-  useFormFactor,
   useSurfaceInsets,
   type MasterDetailRoute,
   type MasterDetailScreen,
 } from '@sudobility/components-rn';
 import { createAppStackNavigator } from '@/app/createAppStackNavigator';
 import { useNavigationTheme } from '@/app/useNavigationTheme';
-import { DETAIL_MAX_WIDTH, EmbeddedScreen } from './EmbeddedScreen';
+import {
+  DETAIL_MIN_WIDTH,
+  DetailPane as PaneFrame,
+  PHONE_PRIMARY_PANEL_WIDTH,
+  PRIMARY_PANEL_WIDTH,
+  routeKey,
+  usePrimaryPanelWidth,
+} from '@sudobility/music_ui';
 
 const DESKTOP = Platform.OS === 'macos' || Platform.OS === 'windows';
 
-/** The primary panel's width, in points — `sudojo_app_rn`'s. */
-export const PRIMARY_PANEL_WIDTH = 320;
-
-/**
- * The same, on a phone. A phone in landscape is some 750 points across once
- * its cutout is cleared, and a 320-point list took over two fifths of that
- * to show names a line long; this leaves the detail the rest.
- */
-export const PHONE_PRIMARY_PANEL_WIDTH = 240;
-
-/**
- * The narrowest a detail is drawn beside the list, in points: two columns
- * wherever the list and this fit, one below. Lower than the library's 400 so
- * an iPad, a Samsung foldable unfolded (~600–720pt) and the iPhone Duo split,
- * and only a narrow phone or a folded cover screen drills in.
- */
-export const DETAIL_MIN_WIDTH = 280;
-
-/**
- * How wide the list is here. By the device, not the window: a phone is a
- * phone however it is held, and this app never sizes from the window.
- */
-export function usePrimaryPanelWidth(): number {
-  return useFormFactor() === 'phone'
-    ? PHONE_PRIMARY_PANEL_WIDTH
-    : PRIMARY_PANEL_WIDTH;
-}
-
-/** A route's identity, by name and params. */
-export function routeKey(route: MasterDetailRoute | null | undefined): string {
-  return route ? JSON.stringify([route.name, route.params ?? null]) : '';
-}
+/*
+  The panes' sizes and frame are the library's (`panes` of
+  `@sudobility/music_ui`, shared with music_player_app_rn and the web's
+  numbers); re-exported for what reads them from here.
+*/
+export {
+  DETAIL_MIN_WIDTH,
+  PHONE_PRIMARY_PANEL_WIDTH,
+  PRIMARY_PANEL_WIDTH,
+  routeKey,
+  usePrimaryPanelWidth,
+};
 
 type ScreenTitle = string | ((params: object | undefined) => string);
 
@@ -140,9 +126,10 @@ export function detailScreen(
 }
 
 /**
- * A pane's frame. The layout hands each column the window insets with the
- * edge it shares with the divider zeroed, so padding by them clears the notch
- * on the outer side only — and, drilled in full-width, on both.
+ * A pane's frame: the library's `DetailPane`, fed the insets the layout
+ * hands each column. Those are the window's with the edge the column shares
+ * with the divider zeroed, so clearing them clears the notch on the outer
+ * side only and, drilled in full-width, on both.
  */
 function DetailPane({
   capped,
@@ -153,25 +140,9 @@ function DetailPane({
 }) {
   const insets = useSurfaceInsets();
   return (
-    <View
-      className="bg-background min-h-0 flex-1"
-      style={{ paddingLeft: insets.left, paddingRight: insets.right }}
-    >
-      <EmbeddedScreen>
-        {capped ? (
-          <View className="flex-1 items-center">
-            <View
-              className="w-full flex-1"
-              style={{ maxWidth: DETAIL_MAX_WIDTH }}
-            >
-              {children}
-            </View>
-          </View>
-        ) : (
-          children
-        )}
-      </EmbeddedScreen>
-    </View>
+    <PaneFrame capped={capped} left={insets.left} right={insets.right}>
+      {children}
+    </PaneFrame>
   );
 }
 

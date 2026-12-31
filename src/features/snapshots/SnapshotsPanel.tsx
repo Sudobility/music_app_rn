@@ -25,21 +25,18 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button, Text } from '@sudobility/components-rn';
-import { Spinner } from '@sudobility/music_ui_rn';
+import { Spinner } from '@sudobility/ui/components';
 import type { ProjectSnapshots } from '@sudobility/music_client';
 import { flagReasonLabelKey } from '@sudobility/music_types';
-import {
-  CreateSnapshotDialog,
-  OpenSnapshotDialog,
-} from '@sudobility/music_ui_rn';
+import { CreateSnapshotDialog, OpenSnapshotDialog } from '@sudobility/music_ui';
 import { trackButtonClick } from '@/analytics';
-import { DraftInput } from '@sudobility/music_ui_rn';
+import { DraftInput } from '@sudobility/music_ui';
 import {
   FieldSlot,
   SLOT_BUTTON_CLASS,
   SLOT_FIELD_CLASS,
-} from '@sudobility/music_ui_rn';
-import { usePendingAction } from '@sudobility/music_ui_rn';
+} from '@sudobility/music_ui';
+import { usePendingAction } from '@sudobility/music_ui';
 
 export type SnapshotsPanelProps = {
   /** `useProjectSnapshots` for this project. */
@@ -149,7 +146,7 @@ export function SnapshotsPanel({
                   <DraftInput
                     className={SLOT_FIELD_CLASS}
                     value={snapshot.publicName ?? snapshot.name}
-                    accessibilityLabel={t('snapshot.publicNameFor', {
+                    aria-label={t('snapshot.publicNameFor', {
                       name: snapshot.name,
                     })}
                     onCommit={publicName => {
@@ -212,7 +209,7 @@ export function SnapshotsPanel({
           ? { defaultPublisherName: snapshots.defaultPublisherName }
           : {})}
         onClose={() => setCreateOpen(false)}
-        busy={pending.pendingKey === 'create'}
+        creating={pending.pendingKey === 'create'}
         onCreate={(name, publisherName, publicName) => {
           trackButtonClick('create_snapshot', {
             publish: Boolean(publisherName && publicName),
@@ -241,7 +238,7 @@ export function SnapshotsPanel({
         open={openOpen}
         nodes={snapshots.nodes}
         onClose={() => setOpenOpen(false)}
-        busy={pending.pendingKey === 'open'}
+        opening={pending.pendingKey === 'open'}
         onSnapshotFirst={() => {
           // The non-destructive escape: keep the current work, then come back.
           setOpenOpen(false);

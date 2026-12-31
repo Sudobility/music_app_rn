@@ -19,14 +19,14 @@ import {
 } from '@/config/initialize';
 import { renderWithApp, testDocument } from '@/test/render';
 import type { MusicDocument } from '@/documents/document';
-import { KeyboardPanel } from '@sudobility/music_ui_rn';
-import { PianoKeyboard } from '@sudobility/music_ui_rn';
-import { StyleSheet } from 'react-native';
+import { PianoKeyboardView } from '@sudobility/music_ui';
+import { PianoKeyboard } from '@sudobility/music_ui';
+import { ScrollView, StyleSheet } from 'react-native';
 import { PITCH_LABEL_GUTTER } from '@sudobility/music_drawing';
 
 function setup(collapsed = true) {
   const view = renderWithApp(
-    <KeyboardPanel document={testDocument()} collapsed={collapsed} />,
+    <PianoKeyboardView store={testDocument().store} collapsed={collapsed} />,
   );
   return { view };
 }
@@ -40,9 +40,11 @@ function setup(collapsed = true) {
  */
 function openKeyboard(document: MusicDocument) {
   const view = renderWithApp(
-    <KeyboardPanel document={document} collapsed={false} />,
+    <PianoKeyboardView store={document.store} collapsed={false} />,
   );
-  const measured = view.getByTestId('piano-keyboard-panel').children[0];
+  const measured = view
+    .getByTestId('piano-keyboard-panel')
+    .findByType(ScrollView);
   if (measured === undefined || typeof measured === 'string')
     throw new Error('the panel drew no measurable container');
   act(() => {
@@ -65,7 +67,7 @@ function recordingPlayer() {
   return { noteOn, noteOff };
 }
 
-describe('KeyboardPanel', () => {
+describe('PianoKeyboardView', () => {
   it('draws nothing at all when collapsed', () => {
     /*
       It used to be a bar of its own carrying the show/hide control — a whole
@@ -107,7 +109,7 @@ describe('KeyboardPanel', () => {
       const commits = jest.fn();
       renderWithApp(
         <Profiler id="keyboard" onRender={commits}>
-          <KeyboardPanel document={document} collapsed={false} />
+          <PianoKeyboardView store={document.store} collapsed={false} />
         </Profiler>,
       );
       const mine: SoundingNote = { noteId: 'a', trackId, midi: 60 };
@@ -133,9 +135,15 @@ describe('size', () => {
 
   it('draws 44-wide white keys at the height it is given, in a scroller', () => {
     const view = renderWithApp(
-      <KeyboardPanel document={testDocument()} collapsed={false} height={80} />,
+      <PianoKeyboardView
+        store={testDocument().store}
+        collapsed={false}
+        height={80}
+      />,
     );
-    const scroller = view.getByTestId('piano-keyboard-panel').children[0];
+    const scroller = view
+      .getByTestId('piano-keyboard-panel')
+      .findByType(ScrollView);
     if (scroller === undefined || typeof scroller === 'string')
       throw new Error('no scroller');
     act(() => {
@@ -156,7 +164,9 @@ describe('size', () => {
   it('hides the scrollbar and draws a thin indicator when the keys overflow', () => {
     // The panel is laid out 900 wide; a piano is 2288.
     const view = openKeyboard(testDocument());
-    const scroller = view.getByTestId('piano-keyboard-panel').children[0];
+    const scroller = view
+      .getByTestId('piano-keyboard-panel')
+      .findByType(ScrollView);
     if (scroller === undefined || typeof scroller === 'string')
       throw new Error('no scroller');
     expect(scroller.props.showsHorizontalScrollIndicator).toBe(false);
@@ -169,15 +179,25 @@ describe('size', () => {
     // own dragging is off; the strip (labels plus `KEYBOARD_SCROLL_STRIP`) is
     // what scrolls. The test platform is a touch one.
     const view = openKeyboard(testDocument());
-    const scroller = view.getByTestId('piano-keyboard-panel').children[0];
+    const scroller = view
+      .getByTestId('piano-keyboard-panel')
+      .findByType(ScrollView);
     if (scroller === undefined || typeof scroller === 'string')
       throw new Error('no scroller');
     expect(scroller.props.scrollEnabled).toBe(false);
 
     const strip = view.getByTestId('piano-keyboard-scroll-strip');
-    expect(StyleSheet.flatten(strip.props.style).height).toBe(
-      PITCH_LABEL_GUTTER,
+    // The strip is as tall as the spacer inside it (the shared `DragSurface`
+    // takes classes only, and the strip's height is a measured number).
+    const spacers = strip.findAll(
+      node =>
+        node !== strip &&
+        typeof node.type === 'string' &&
+        StyleSheet.flatten(node.props.style)?.height !== undefined,
     );
+    expect(
+      spacers.map(spacer => StyleSheet.flatten(spacer.props.style).height),
+    ).toEqual([PITCH_LABEL_GUTTER]);
     expect(typeof strip.props.onResponderMove).toBe('function');
   });
 });

@@ -12,7 +12,7 @@ import { Pressable, Text } from 'react-native';
 import { fireEvent } from '@testing-library/react-native';
 import { useMasterDetail } from '@sudobility/components-rn';
 import { renderWithApp } from '@/test/render';
-import { useEmbedded } from './EmbeddedScreen';
+import { useEmbedded } from '@sudobility/music_ui';
 import {
   AppMasterDetail,
   DETAIL_MIN_WIDTH,

@@ -7,6 +7,7 @@
     "jsx": "react-jsx",
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "moduleSuffixes": [".native", ""],
     "target": "ES2022",
     "lib": [
       "ES2022"

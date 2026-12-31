@@ -19,14 +19,14 @@ import { renderWithApp, testDocument } from '@/test/render';
 import type { MusicDocument } from '@/documents/document';
 
 const { TrackTab } =
-  require('@sudobility/music_ui_rn') as typeof import('@sudobility/music_ui_rn');
+  require('@sudobility/music_ui') as typeof import('@sudobility/music_ui');
 
 function setup(tracks = 1) {
   const document = testDocument();
   act(() => {
     for (let i = 1; i < tracks; i += 1) addBlankTrack(document.store);
   });
-  const view = renderWithApp(<TrackTab document={document} />);
+  const view = renderWithApp(<TrackTab store={document.store} />);
   return { view, document };
 }
 

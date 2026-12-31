@@ -15,11 +15,11 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Text } from '@sudobility/components-rn';
-import { FieldRow } from '@sudobility/music_ui_rn';
+import { FieldRow } from '@sudobility/music_ui';
 import { notifyBalanceChange } from '@sudobility/consumables_client';
 import { useAuth } from '@/auth/AuthContext';
 import { useConsumablesClient } from '@/features/account/useAccountClients';
-import { usePendingAction } from '@sudobility/music_ui_rn';
+import { usePendingAction } from '@sudobility/music_ui';
 
 export function RedeemCouponForm({
   onRedeemed,
@@ -63,12 +63,12 @@ export function RedeemCouponForm({
         <FieldRow
           label={t('coupons.code')}
           value={code}
-          onChangeText={setCode}
+          onChange={setCode}
           action={t('coupons.redeem')}
           onAction={redeem}
           actionDisabled={code.trim() === ''}
           actionLoading={redeeming.pending}
-          input={{ autoCapitalize: 'characters', autoCorrect: false }}
+          input={{ autoCapitalize: 'characters', autoCorrect: 'off' }}
         />
       </View>
       {done ? (

@@ -28,13 +28,10 @@ import {
 } from '@sudobility/music_client';
 import type { MusicHookContext } from '@sudobility/music_client';
 import type { ProjectSummary } from '@sudobility/music_types';
-import { ConfirmSheet } from '@sudobility/music_ui_rn';
-import { usePendingAction } from '@sudobility/music_ui_rn';
-import { PressableCard } from '@sudobility/music_ui_rn';
-import {
-  useContentPadding,
-  useSidesHandled,
-} from '@/components/layout/EmbeddedScreen';
+import { ConfirmSheet } from '@sudobility/music_ui';
+import { usePendingAction } from '@sudobility/music_ui';
+import { PressableCard } from '@sudobility/music_ui';
+import { useContentPadding, useSidesHandled } from '@sudobility/music_ui';
 import { useSafeAreaInsets } from '@/platform/SafeArea';
 import { useSafeEdges } from '@/platform/safe-edges';
 import { useDocumentList } from '@/documents/DocumentsContext';
@@ -207,7 +204,7 @@ export function ProjectTiles({
             >
               <PressableCard
                 label={item.name}
-                onPress={() => onOpen(item.id)}
+                onClick={() => onOpen(item.id)}
                 footer={
                   <>
                     <Button

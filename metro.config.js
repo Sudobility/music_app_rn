@@ -7,7 +7,7 @@ const root = __dirname;
 const appNodeModules = path.join(root, 'node_modules');
 const linkedSpatialPackages = [
   '@sudobility/music_spatial_core',
-  '@sudobility/music_spatial_rn',
+  '@sudobility/music_spatial',
 ].flatMap(name => {
   const installed = path.join(appNodeModules, name);
   try {

@@ -26,7 +26,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '@/app/Navigation';
 import { useTranslation } from 'react-i18next';
 import { Button, Text } from '@sudobility/components-rn';
-import { Spinner } from '@sudobility/music_ui_rn';
+import { Spinner } from '@sudobility/ui/components';
 import { ProjectTiles } from '@/features/projects/ProjectTiles';
 import { useProjects } from '@sudobility/music_client';
 import type { NewProjectSubmission } from '@sudobility/music_lib';
@@ -44,7 +44,7 @@ import { SyncToServerButton } from '@/features/documents/SyncToServerButton';
 import { RequireSignIn } from '@sudobility/building_blocks_rn';
 import { ScreenScaffold, ServerUnavailable } from './ScreenScaffold';
 import { SignInRequired } from '@/features/account/SignInRequired';
-import { usePendingAction } from '@sudobility/music_ui_rn';
+import { usePendingAction } from '@sudobility/music_ui';
 
 export type DashboardScreenProps = {
   /**

@@ -17,7 +17,7 @@ import {
   useContentPadding,
   useEmbedded,
   useSidesHandled,
-} from '@/components/layout/EmbeddedScreen';
+} from '@sudobility/music_ui';
 
 /**
  * The scaffold's own padding as a screen, in points — `p-4`, stated so a side

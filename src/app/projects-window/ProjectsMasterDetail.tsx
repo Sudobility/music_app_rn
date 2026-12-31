@@ -74,7 +74,7 @@ import { NewPane } from './NewPane';
 import { TemplatePane } from './TemplatePane';
 import { ImportPane } from './ImportPane';
 import { OpenDocumentsPane } from './OpenDocumentsPane';
-import { usePendingAction } from '@sudobility/music_ui_rn';
+import { usePendingAction } from '@sudobility/music_ui';
 
 export type ProjectsMasterDetailProps = {
   /**

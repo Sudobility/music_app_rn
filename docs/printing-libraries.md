@@ -1,5 +1,12 @@
 # Shared printing libraries: `printing_core`, `printing`, `printing_rn`
 
+> **Update, 2026-12-29:** the three packages this document describes
+> (`printing_core`, `printing`, `printing_rn`) are merged into one,
+> `@sudobility/printing` 0.2.0: the root (same names on web and React
+> Native), `/core` (framework-free, what `printing_core` was) and `/web`
+> (`printDetached`). See `~/projects/printing/README.md`. The names below
+> are the earlier ones.
+
 Design, API spec, and implementation plan for extracting the printing paths of
 Moosiac (music, web + RN) and the Screenwriter app (web) into three shared
 libraries. Written from the three codebases as they stand — `music_ui`'s

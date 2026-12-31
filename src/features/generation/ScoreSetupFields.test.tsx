@@ -28,7 +28,7 @@ import type {
   NewProjectFormDraft,
 } from '@sudobility/music_lib';
 import { renderWithApp } from '@/test/render';
-import { ScoreSetupFields } from '@sudobility/music_ui_rn';
+import { ScoreSetupFields } from '@sudobility/music_ui';
 
 const mockUseScoreStyleSettings = jest.fn<() => { data: unknown }>(() => ({
   data: undefined,

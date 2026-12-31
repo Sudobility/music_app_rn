@@ -10,14 +10,14 @@ import {
 } from '@sudobility/music_editing';
 import { act, fireEvent } from '@testing-library/react-native';
 import { renderWithApp, testDocument } from '@/test/render';
-import { VisibleTracksField } from '@sudobility/music_ui_rn';
+import { VisibleTracksField } from '@sudobility/music_ui';
 
 function setup(extraTracks = 1) {
   const document = testDocument();
   act(() => {
     for (let i = 0; i < extraTracks; i += 1) addBlankTrack(document.store);
   });
-  const view = renderWithApp(<VisibleTracksField document={document} />);
+  const view = renderWithApp(<VisibleTracksField store={document.store} />);
   const ids = document.store.getState().score!.tracks.map(track => track.id);
   const shown = () => selectVisibleTrackIds(document.store.getState());
   return { view, document, ids, shown };

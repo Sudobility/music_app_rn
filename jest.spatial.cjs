@@ -1,7 +1,7 @@
 /**
  * The Spatial view, stubbed.
  *
- * `@sudobility/music_spatial_rn` draws through Skia and projects through
+ * `@sudobility/music_spatial` draws through `@sudobility/ui/threed` and builds with
  * `three`, neither of which jest can run or, in three's case, even parse
  * without more babel than the React Native preset carries. The stage is
  * checked by running the app, like the notation canvas (`jest.skia.cjs`);

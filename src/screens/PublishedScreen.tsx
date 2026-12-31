@@ -2,8 +2,8 @@
  * One published score, read-only.
  *
  * The other screen the web app renders signed out. It draws with the same
- * `ScrollingScore` the editor uses — read-only is the absence of an editing
- * surface, not a second renderer.
+ * `ScoreEditorView` the editor uses, told `readOnly`: read-only is the absence
+ * of an editing surface, not a second renderer.
  */
 import {
   useCallback,
@@ -13,13 +13,13 @@ import {
   useState,
 } from 'react';
 
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { Text } from '@sudobility/components-rn';
-import { Spinner } from '@sudobility/music_ui_rn';
+import { Spinner } from '@sudobility/ui/components';
 import {
   communityItemTitle,
   getMusicPosition,
@@ -28,22 +28,27 @@ import {
 } from '@sudobility/music_types';
 import type { FlagReason, PublishedSnapshot } from '@sudobility/music_types';
 import { getMusicClient } from '@/config/server';
-import { ScrollingScore } from '@sudobility/music_ui_rn';
-import { TransportBar } from '@sudobility/music_ui_rn';
-import { SpatialSection } from '@sudobility/music_ui_rn';
+import {
+  ScoreEditorView,
+  renderThemeFor,
+  useThemeMode,
+} from '@sudobility/music_ui';
+import { MacPlayhead } from '@/features/score/MacPlayhead';
+import { TransportBar } from '@sudobility/music_ui';
+import { SpatialSection } from '@sudobility/music_ui';
 import { SafeAreaView } from '@/platform/SafeArea';
 import { useSafeEdgeList } from '@/platform/safe-edges';
 import type { RootStackParamList } from '@/app/Navigation';
 import { Share } from 'react-native';
 import { ArrowUpOnSquareIcon, FlagIcon } from 'react-native-heroicons/solid';
-import { IconButton } from '@sudobility/music_ui_rn';
-import { useNotationInk } from '@sudobility/music_ui_rn';
+import { IconButton } from '@sudobility/music_ui';
+import { useInk } from '@sudobility/music_ui';
 import { useAuth, readIdToken } from '@/auth/AuthContext';
 import { SignInModal } from '@/features/account/SignInModal';
 import { FlagSnapshotSheet } from '@/features/community/FlagSnapshotSheet';
-import { usePendingAction } from '@sudobility/music_ui_rn';
+import { usePendingAction } from '@sudobility/music_ui';
 import { createDocumentStore } from '@sudobility/music_lib';
-import { usePlayerBinding } from '@sudobility/music_ui_rn';
+import { usePlayerBinding } from '@sudobility/music_ui';
 import { appToasts } from '@/features/toasts/Toasts';
 import { CONSTANTS } from '@/config/constants';
 import { ScreenScaffold, ServerUnavailable } from './ScreenScaffold';
@@ -126,7 +131,7 @@ export function PublishedScreen() {
  */
 export function PublishedScore({ snapshot }: { snapshot: PublishedSnapshot }) {
   const { t, i18n } = useTranslation();
-  const ink = useNotationInk();
+  const ink = useInk();
   const store = useMemo(
     () =>
       createDocumentStore({
@@ -138,6 +143,8 @@ export function PublishedScore({ snapshot }: { snapshot: PublishedSnapshot }) {
   );
   useEffect(() => () => store.getState().dispose(), [store]);
   const transport = usePlayerBinding(store);
+  // The scheme the app resolved, which the notation follows.
+  const theme = renderThemeFor(useThemeMode());
   /*
     The playhead is the app's one position, and the editor underneath this
     screen keeps its caret there. Opening a document store does not move it
@@ -235,10 +242,10 @@ export function PublishedScore({ snapshot }: { snapshot: PublishedSnapshot }) {
       ),
       headerRight: () => (
         <View className="flex-row items-center">
-          <IconButton label={t('published.flag')} onPress={onFlag}>
+          <IconButton label={t('published.flag')} onClick={onFlag}>
             <FlagIcon size={18} color={ink.foreground} />
           </IconButton>
-          <IconButton label={t('published.share')} onPress={share}>
+          <IconButton label={t('published.share')} onClick={share}>
             {/* The platform-standard share glyph — a square with an up arrow
                 — rather than heroicons' three-node `ShareIcon`. */}
             <ArrowUpOnSquareIcon size={18} color={ink.foreground} />
@@ -264,7 +271,18 @@ export function PublishedScore({ snapshot }: { snapshot: PublishedSnapshot }) {
         {spatialActive ? (
           <SpatialSection store={store} />
         ) : (
-          <ScrollingScore score={snapshot.score} trackInfo="icon" />
+          /*
+            This page's own store holds the snapshot's score, so the sheet
+            reads it there. The Mac's caret is the app's native view, as in
+            the editor.
+          */
+          <ScoreEditorView
+            store={store}
+            readOnly
+            trackInfo="icon"
+            theme={theme}
+            {...(Platform.OS === 'macos' ? { caret: MacPlayhead } : {})}
+          />
         )}
       </SafeAreaView>
       {/*

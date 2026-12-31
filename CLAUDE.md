@@ -17,7 +17,7 @@ its state) · `music_lib` (app state, commands, adapters, player binding, docs
 content, device prefs, the document store) · `music_drawing` (layout +
 renderer) · `music_player` (scheduler) with synths `music_synth` (web) /
 `music_synth_rn` (native) / `music_sample_engine` (MP3 fallback) · `music_io`
-(files) · `music_client` (network) · `music_ui_rn` (shared RN functional UI) ·
+(files) · `music_client` (network) · `music_ui` (the editor UI, one source shared with the web app; imported from the package root, host in `src/config/musicUi.tsx`) ·
 `routing` (route registry + Navigator contract).
 
 Per-feature behavior, availability rules and the "why" of each control are
@@ -40,8 +40,10 @@ changing it. This file holds only the cross-cutting, non-obvious facts.
   (`src/documents/document.ts`). `title`/`origin`/`dirty`/`saveState` are store state.
 - **No auth gate** — a local `.moo` needs no account. Server projects are added
   by signing in; anything server-backed reports `serverAvailable` rather than failing.
-- **Drawing is Skia through the same renderer** (`createSkiaContext2D`), recorded
-  into an `SkPicture` so a scroll replays rather than re-running VexFlow.
+- **Drawing is Skia through the same renderer**: music_drawing paints into the
+  layers of `@sudobility/ui/canvas` (a recorded picture per layer, so only the
+  layer that changed is drawn again); the print path still uses
+  `createSkiaContext2D` directly.
 - **The reader sees a _bar_; the code keeps `Measure`** (a pickup has an index,
   no number). Keys use the model's word ("Replace Bars").
 
@@ -61,15 +63,77 @@ changing it. This file holds only the cross-cutting, non-obvious facts.
   import. A `.test.tsx` using `jest.fn()` must `import { jest } from '@jest/globals'`
   or **typecheck** (not the test) fails. RNTL is pinned to **v13** (v14's
   reconciler wants React 19.1.0, this app is 19.3.1).
-- **Sibling UI libs (`music_ui_rn`, `routing`) are dev-linked by overlay, not a
-  bare `file:` symlink.** Published registry dep + an overlay: `rsync -a
-  --exclude node_modules <sibling>/ node_modules/@sudobility/<pkg>/` (both `dist`
-  and `src`). The overlay must have **no nested `node_modules`** or react /
-  react-native / routing resolve to a second copy → duplicate-React &
-  TurboModule crashes under jest. `bun add`/`bun install`/`bun update` recreate
-  nested node_modules and revert overlays — re-overlay after. A `file:` dep must
-  never be committed (CI/Xcode Cloud have no sibling checkout). Depend on the
-  **latest** published version.
+- **Unpublished sibling libs (`ui`, `music_ui`, `music_spatial`, `routing`) are
+  installed with `~/projects/ui/scripts/dev-sync.sh <lib-dir>[,<lib-dir>] .`**
+  (packs each as the registry would; build the lib first). `bun add`/`bun
+  install`/`bun update` undo it: re-sync after. A `file:` dep must never be
+  committed (CI/Xcode Cloud have no sibling checkout). Never copy the script
+  into this repo.
+- **`@sudobility/music_ui`**: `MusicUiHost` (`src/config/musicUi.tsx`) is
+  mounted in `App.tsx` and in `src/test/render.tsx`; it hands the library the
+  i18n bundle as texts (the library imports no i18next) and this app's
+  heroicons as `icons` (`MUSIC_UI_ICONS`, one per `MusicIconName`: add the
+  entry when the library adds a name, or it falls back to a text glyph).
+  **Import everything from the package root** (`@sudobility/music_ui`): the
+  components are the web app's, with web-vocabulary props (`onClick`,
+  `pressed`, `aria-label`, `open`, `store={doc.store}`). There is no
+  `/native` (or `/web`) subpath: `FieldRow` (`onChange`), `PressableCard`
+  (`onClick`, `hint`), `ScoreSetupFields`, the layout and the score sheet
+  are root exports. `ThemeModeProvider` (root) is mounted by
+  `src/config/ThemeContext.tsx`; the library's `useInk` reads dark mode from
+  it. The library has no platform pairs any more, so
+  `"moduleSuffixes": [".native", ""]` in `tsconfig.json` is no longer needed
+  for it (left in place). **`tsc` reads the library's `dist` types;
+  Metro and jest read its `src`**: after a library change, `bun run build`
+  there before dev-syncing, or the typecheck sees the old API. A jest mock of
+  a library piece mocks the root (`jest.mock('@sudobility/music_ui', …)`) or
+  the file under `node_modules/@sudobility/music_ui/src/<area>/`.
+  - **Host services** (`src/config/musicUiServices.ts`, imported for its
+    side effect by `musicUi.tsx`): the library holds no React Native code, so
+    what it needs from the platform is registered there once.
+    `setMusicServices` (theme ink as hex, `Appearance`, `AppState`, the form
+    factor hook, the synth's outputs, the groove audition, "a text field has
+    focus") and the design system's `setFileServices`: `pickFile` is this
+    app's document picker (`createFilePicker` + `createImportSource`),
+    `saveFile` is music_io's `fileExporter` (`getAppServices().io`). On
+    macOS it also registers the design system's `setMenuPresenter` around
+    the native `PopupMenuModule`, which the library's anchored menus
+    (`ToolbarSelect presentation='popup'`: the audio outputs) open through,
+    at the trigger's left edge 30pt below its top (the presenter's `anchor`
+    box: `anchor.x`, `anchor.y + 30`); elsewhere they draw a card against
+    the control. A test
+    of a library piece that asks the platform something (the OS scheme, the
+    focused field) imports `@/config/musicUiServices`.
+  - **The editor layout is the library's `AppLayout`**, one arrangement for
+    the web app and both React Native apps (rows, keyboard height, inspector
+    state and its trade with the track gutter, Spatial stage, safe-area rows
+    as spacers under `app-layout-inset-{top,left,right,bottom}` test ids).
+    `src/components/layout/AppLayout.tsx` is the glue around it: see
+    Structure. The pane rules are the library's too (`EmbeddedScreen`,
+    `useEmbedded`, `useSidesHandled`, `useContentPadding`, `DetailPane`,
+    `useDetailScrollPadding`, the panel widths, `ScreenBackBar`); this app
+    keeps only what reads React Navigation or the safe area
+    (`MasterDetail.tsx`, `detail-safe-area.tsx`, `ScreenBackBar.tsx`,
+    `TitledScreen.tsx`).
+  - **The score sheet is the library's `ScoreEditorView`** on
+    `@sudobility/ui/canvas` (`CanvasScroller` + `LayeredCanvas`: Skia on
+    iOS / Android / macOS, picture views on Windows). The editor mounts it
+    with `chrome={false}` (the editing bar, lyric bar, actions sheet and
+    shortcuts are the layout's rows) and `pointerGestures={false}` (a drag
+    scrolls); the published page with `readOnly`. On macOS both pass
+    `caret={MacPlayhead}` (`src/features/score/MacPlayhead.tsx`, this app's
+    native `@moosiac/playhead` view): a native-driven animation was measured
+    not to reach a view on react-native-macos, and the shared caret layer is
+    native-driven there.
+  - **Desktop keys**: `App.tsx` wraps the navigator in
+    `KeyboardShortcutRoot` (components-rn), which feeds the library's
+    `useKeyboardShortcut` on macOS and Windows (a plain view elsewhere).
+    `subscribeDesktopEditorKeys` (the menu bar's key path) is still passed to
+    `useEditorShortcuts`: a Cmd combo the menu claims never reaches a view. A
+    press reported both ways is handled once.
+  The library's own React Native tests run here under jest:
+  `src/music-ui/` (key texts, a host that carries nothing; helpers in
+  `src/music-ui/test/`).
 - **`@sudobility` packages need a `default` export condition** or jest resolves
   them as missing; auth_lib/routing subpaths are mapped by path in `jest.config.cjs`.
 - **A `className` must appear in source as a complete literal** — Tailwind scans
@@ -115,8 +179,14 @@ changing it. This file holds only the cross-cutting, non-obvious facts.
 - `src/config/` — platform services: `initialize.ts`, `native-player.ts`
   (music_player scheduler + music_synth_rn backend, MP3 fallback), `useDevicePrefs.ts`,
   theme (`designTheme.ts`/`themeVars.ts`; the Swiss theme must match the web app).
-- `src/components/layout/AppLayout.tsx` — the editor composition root (navigation,
-  menu commands, safe-edges, screenshot scene); renders music_ui_rn's pieces.
+- `src/components/layout/AppLayout.tsx` — the editor's glue around
+  `@sudobility/music_ui`'s shared `AppLayout`: the document and its player
+  binding, device prefs, the safe-area reads and `useSafeEdges` (top left to
+  the navigator where it draws a header), the header-overlap measurement, the
+  menu-bar / native-header / tab-bar predicates, Edit-menu commands, desktop
+  keys, the screenshot scene, and the state joining the editing bar, the score,
+  the lyric bar and the actions sheet (the library's slots). If the shared
+  layout lacks something, fix the library, not a private arrangement here.
 - `src/app/` — navigation, `tab-bar.ts`/`native-header.ts` predicates, menu
   commands, the React Navigation `MusicNavigator` adapter (`navigator.ts`).
 - `src/features/*` — app-side glue around the library components.
@@ -127,8 +197,9 @@ changing it. This file holds only the cross-cutting, non-obvious facts.
 
 `MasterDetailLayout`'s **navigator form** from components-rn, wrapped once in
 `src/components/layout/MasterDetail.tsx` (`AppMasterDetail`, `masterScreen`,
-`detailScreen`, `usePrimaryPanelWidth`) — shared verbatim with
-music_player_app_rn. Wide (tablet, landscape phone, every desktop window): two
+`detailScreen`) — shared verbatim with music_player_app_rn. The sizes and the
+pane's frame (`usePrimaryPanelWidth`, `DETAIL_MIN_WIDTH`, `DetailPane`,
+`routeKey`) are music_ui's `panes`, re-exported from that file. Wide (tablet, landscape phone, every desktop window): two
 independent stacks; a list row calls `useMasterDetail().showDetail({ name })`,
 which resets the detail stack. Narrow: one stack nested in the tab, so Back is
 the system's. The choice survives a rotation; `defaultDetail` fills a wide pane

@@ -9,7 +9,7 @@
 import { jest } from '@jest/globals';
 import { fireEvent } from '@testing-library/react-native';
 import { renderWithApp } from '@/test/render';
-import { ChoiceSheet } from '@sudobility/music_ui_rn';
+import { ChoiceSheet } from '@sudobility/music_ui';
 
 const CHOICES = [
   {

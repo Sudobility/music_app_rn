@@ -14,12 +14,12 @@ import { Text } from 'react-native';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderWithApp } from '@/test/render';
-import { IconButton } from '@sudobility/music_ui_rn';
+import { IconButton } from '@sudobility/music_ui';
 
 describe('IconButton', () => {
   it('reports pressed state to a screen reader, not only in colour', () => {
     const view = renderWithApp(
-      <IconButton label="Note input" selected onPress={jest.fn()}>
+      <IconButton label="Note input" pressed onClick={jest.fn()}>
         <Text>x</Text>
       </IconButton>,
     );
@@ -38,7 +38,7 @@ describe('IconButton', () => {
       <IconButton
         label="Copy"
         hint="Duplicate the selection"
-        onPress={jest.fn()}
+        onClick={jest.fn()}
       >
         <Text>x</Text>
       </IconButton>,
@@ -50,7 +50,7 @@ describe('IconButton', () => {
   it('does not fire while disabled', () => {
     const onPress = jest.fn();
     const view = renderWithApp(
-      <IconButton label="Cut" disabled onPress={onPress}>
+      <IconButton label="Cut" disabled onClick={onPress}>
         <Text>x</Text>
       </IconButton>,
     );
@@ -62,13 +62,13 @@ describe('IconButton', () => {
     // Read as source: an interpolated variant is invisible to the extractor,
     // so the utility is never generated and the control silently loses its
     // layout while keeping its colours.
-    const source = readFileSync(
-      join(
-        __dirname,
-        '../../../node_modules/@sudobility/music_ui_rn/src/components/layout/IconButton.tsx',
-      ),
-      'utf8',
-    );
-    expect(source).not.toMatch(/className=\{`[^`]*\$\{/);
+    // The shared control (its press surface is the design system's).
+    const sources = [
+      '../../../node_modules/@sudobility/music_ui/src/controls/ToolButton.tsx',
+    ].map(path => readFileSync(join(__dirname, path), 'utf8'));
+    for (const source of sources) {
+      expect(source).toContain('className');
+      expect(source).not.toMatch(/className=\{`[^`]*\$\{/);
+    }
   });
 });

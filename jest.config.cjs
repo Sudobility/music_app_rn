@@ -37,7 +37,7 @@ module.exports = {
     // score view is checked by the app, not here.
     '^@shopify/react-native-skia$': '<rootDir>/jest.skia.cjs',
     // The Spatial stage: Skia plus `three`, neither of which jest can run.
-    '^@sudobility/music_spatial_rn$': '<rootDir>/jest.spatial.cjs',
+    '^@sudobility/music_spatial$': '<rootDir>/jest.spatial.cjs',
     // Audio recording: ESM the transform lacks babel for, over a native
     // recorder jest has no device for. The voice button mounts; it never
     // records here.

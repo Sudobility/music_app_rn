@@ -9,25 +9,37 @@
  */
 import { jest } from '@jest/globals';
 import { fireEvent } from '@testing-library/react-native';
-import { createEmptyScore } from '@sudobility/music_types';
+import {
+  createEmptyScore,
+  withGenerationVariant,
+} from '@sudobility/music_types';
+import { buildGenerateTrackRequest } from '@sudobility/music_lib';
 import { renderWithApp } from '@/test/render';
-import { GenerateTrackSheet } from '@sudobility/music_ui_rn';
+import { GenerateTrackDialog } from '@sudobility/music_ui';
 
 function setup(measures = 12) {
   const score = createEmptyScore({ title: 'Waltz', measures });
   const onSubmit = jest.fn();
   const view = renderWithApp(
-    <GenerateTrackSheet
+    <GenerateTrackDialog
       open
-      score={score}
+      pending={false}
       onClose={jest.fn()}
-      onSubmit={onSubmit}
+      // The host builds the request from its score, as `EditorScreen` does.
+      onGenerate={(prompt, instrument, variant) =>
+        onSubmit(
+          withGenerationVariant(
+            buildGenerateTrackRequest(score, prompt, instrument),
+            variant,
+          ),
+        )
+      }
     />,
   );
   return { view, onSubmit, score };
 }
 
-describe('GenerateTrackSheet', () => {
+describe('GenerateTrackDialog', () => {
   it('will not submit an empty prompt', () => {
     const { view, onSubmit } = setup();
     fireEvent.press(view.getByRole('button', { name: 'Generate' }));

@@ -10,8 +10,8 @@ import {
 import { getMusicPosition } from '@sudobility/music_types';
 import { AudioManager } from 'react-native-audio-api';
 import { FormModal, Select, Text } from '@sudobility/components-rn';
-import { IconButton } from '@sudobility/music_ui_rn';
-import { useNotationInk } from '@sudobility/music_ui_rn';
+import { IconButton } from '@sudobility/music_ui';
+import { useInk } from '@sudobility/music_ui';
 import { useAuth } from '@/auth/AuthContext';
 import { getMusicClient } from '@/config/server';
 import type { MusicDocument } from '@/documents/document';
@@ -43,7 +43,7 @@ export function VoiceRecordButton({
   ) => void;
 }) {
   const { t } = useTranslation();
-  const ink = useNotationInk();
+  const ink = useInk();
   const { getToken } = useAuth();
   const [on, setOn] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -181,9 +181,9 @@ export function VoiceRecordButton({
       <IconButton
         label={t(on ? 'editor.stopVoiceRecording' : 'editor.recordVoice')}
         hint={t('editor.recordVoiceHint')}
-        onPress={() => (on ? void stop() : setDialogOpen(true))}
+        onClick={() => (on ? void stop() : setDialogOpen(true))}
         disabled={busy}
-        selected={on}
+        pressed={on}
         loading={busy}
       >
         <MicrophoneIcon size={18} color={on ? ink.primary : ink.foreground} />

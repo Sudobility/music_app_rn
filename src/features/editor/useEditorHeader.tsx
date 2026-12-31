@@ -22,11 +22,11 @@ import type { NativeStackNavigationOptions } from '@react-navigation/native-stac
 import { hasNativeHeader } from '@/app/native-header';
 import { useTranslation } from 'react-i18next';
 import { Bars3Icon, ChevronLeftIcon } from 'react-native-heroicons/outline';
-import { useNotationInk } from '@sudobility/music_ui_rn';
-import { IconButton } from '@sudobility/music_ui_rn';
+import { useInk } from '@sudobility/music_ui';
+import { IconButton } from '@sudobility/music_ui';
 import { useFormFactor } from '@sudobility/components-rn';
-import { TitleBarActions, TitleBarTitle } from '@sudobility/music_ui_rn';
-import type { TitleBarProps } from '@sudobility/music_ui_rn';
+import { TitleBarActions, TitleBarTitle } from '@sudobility/music_ui';
+import { type TitleBarProps } from '@sudobility/music_ui';
 
 /** The one thing asked of the navigator, so a test can stand in for it. */
 export type EditorHeaderNavigation = {
@@ -67,7 +67,7 @@ export function useEditorHeader(
   onMaster?: () => void,
 ): void {
   const { t } = useTranslation();
-  const ink = useNotationInk();
+  const ink = useInk();
   const pushed = onMaster !== undefined;
   // A phone groups the secondary title-bar actions behind an overflow "…";
   // a tablet shows them all. See `TitleBarActions`.
@@ -83,7 +83,7 @@ export function useEditorHeader(
         ? {
             headerLeft: () => {
               const menu = (
-                <IconButton label={t('nav.projects')} onPress={onMaster}>
+                <IconButton label={t('nav.projects')} onClick={onMaster}>
                   <Bars3Icon size={ICON_SIZE} color={ink.onPrimary} />
                 </IconButton>
               );
@@ -101,7 +101,7 @@ export function useEditorHeader(
                 <View className="flex-row items-center gap-1 pl-2">
                   <IconButton
                     label={t('nav.back')}
-                    onPress={() => navigation.goBack?.()}
+                    onClick={() => navigation.goBack?.()}
                   >
                     <ChevronLeftIcon size={ICON_SIZE} color={ink.onPrimary} />
                   </IconButton>

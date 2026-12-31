@@ -16,7 +16,7 @@ import { publicServerContext } from '@/config/server';
 import { useTranslation } from 'react-i18next';
 import { FormModal } from '@sudobility/components-rn';
 import type { NewProjectSubmission } from '@sudobility/music_lib';
-import { ScoreSetupFields } from '@sudobility/music_ui_rn';
+import { ScoreSetupFields } from '@sudobility/music_ui';
 import { trackButtonClick } from '@/analytics';
 import { GenerateToggle } from './GenerateToggle';
 import { useNewProjectForm, type NewProjectAccount } from './useNewProjectForm';

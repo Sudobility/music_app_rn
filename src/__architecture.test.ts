@@ -243,6 +243,12 @@ const ALLOWED_NON_UI = new Set([
   'src/platform/safe-edges-rule.ts',
   'src/platform/safe-edges.ts',
   'src/platform/safe-edges.windows.ts',
+  // What `@sudobility/music_ui` asks of the platform, registered once: the
+  // theme's ink as values, `Appearance`, `AppState`, the synth's outputs, the
+  // focused field, the document picker and music_io's file writer. The
+  // library is one source for the web and React Native and may import none
+  // of these; a registration of platform modules, with no rule about music.
+  'src/config/musicUiServices.ts',
 ]);
 
 describe('music_app_rn holds UI only', () => {

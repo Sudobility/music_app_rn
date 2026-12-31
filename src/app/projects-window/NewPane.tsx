@@ -11,7 +11,7 @@ import { ScrollView, View } from 'react-native';
 import { publicServerContext } from '@/config/server';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@sudobility/components-rn';
-import { ScoreSetupFields } from '@sudobility/music_ui_rn';
+import { ScoreSetupFields } from '@sudobility/music_ui';
 import { GenerateToggle } from '@/features/projects/GenerateToggle';
 import {
   useNewProjectForm,

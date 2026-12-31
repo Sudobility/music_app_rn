@@ -20,7 +20,7 @@ import { renderWithApp, testDocument } from '@/test/render';
 import type { MusicDocument } from '@/documents/document';
 
 const { NoteTab } =
-  require('@sudobility/music_ui_rn') as typeof import('@sudobility/music_ui_rn');
+  require('@sudobility/music_ui') as typeof import('@sudobility/music_ui');
 
 function withSelectedNote() {
   const document = testDocument();
@@ -66,7 +66,7 @@ function selectedNote(document: MusicDocument) {
 describe('NoteTab', () => {
   it('says so when nothing is selected, rather than rendering blank', () => {
     // A blank panel is indistinguishable from a broken one.
-    const view = renderWithApp(<NoteTab document={testDocument()} />);
+    const view = renderWithApp(<NoteTab store={testDocument().store} />);
     expect(view.getByText(/select/i)).toBeTruthy();
   });
 
@@ -76,13 +76,13 @@ describe('NoteTab', () => {
       quarter note, and the conversion is music theory — music_lib's, not this
       panel's.
     */
-    const view = renderWithApp(<NoteTab document={withSelectedNote()} />);
+    const view = renderWithApp(<NoteTab store={withSelectedNote().store} />);
     expect(view.queryByText('480')).toBeNull();
   });
 
   it('counts voices from 1, matching the toolbar', () => {
     // The same note used to read "Voice 1" on the bar and `0` in the panel.
-    const view = renderWithApp(<NoteTab document={withSelectedNote()} />);
+    const view = renderWithApp(<NoteTab store={withSelectedNote().store} />);
     expect(view.queryByText(/\bVoice 0\b/)).toBeNull();
   });
 
@@ -112,7 +112,7 @@ describe('NoteTab', () => {
     const second =
       document.store.getState().score!.tracks[0].measures[0].voices[1];
     if (!second) return; // the store declined a second voice; nothing to pin
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     /*
       By the field's value, not by loose text: voice is an input now — the
       panel could only *report* which voice a note was in, and moving a note
@@ -126,7 +126,7 @@ describe('NoteTab', () => {
   it('moves the note to another voice', () => {
     // The web panel has always been able to; this one could not.
     const document = withSelectedNote();
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     const before = document.store.getState().score;
 
     const field = view.getByLabelText('Voice');
@@ -144,13 +144,13 @@ describe('NoteTab', () => {
       it, so an accent inside a quiet passage stays an accent. The field was
       missing here entirely, which made that deviation uneditable on native.
     */
-    const view = renderWithApp(<NoteTab document={withSelectedNote()} />);
+    const view = renderWithApp(<NoteTab store={withSelectedNote().store} />);
     expect(view.getByLabelText(/velocity/i)).toBeTruthy();
   });
 
   it('offers the tie toggles', () => {
     const document = withSelectedNote();
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     fireEvent(view.getByLabelText(/tie start/i), 'valueChange', true);
     expect(selectedNote(document).tieStart).toBe(true);
   });
@@ -158,26 +158,26 @@ describe('NoteTab', () => {
   it('needs two notes for a slide, which is a span', () => {
     // A slide from a note to itself is nothing, so it disables rather than
     // doing nothing — the same rule the toolbar's slur and hairpins follow.
-    const view = renderWithApp(<NoteTab document={withSelectedNote()} />);
+    const view = renderWithApp(<NoteTab store={withSelectedNote().store} />);
     expect(
       view.getByLabelText(/slide/i).props.accessibilityState.disabled,
     ).toBe(true);
   });
 
   it('offers the grace-note conversion', () => {
-    const view = renderWithApp(<NoteTab document={withSelectedNote()} />);
+    const view = renderWithApp(<NoteTab store={withSelectedNote().store} />);
     expect(view.getByLabelText(/grace note/i)).toBeTruthy();
   });
 
   it('offers Replace Notes only where a project can be written back to', () => {
     // A local file has no row for a generation job to write into.
     const withoutProject = renderWithApp(
-      <NoteTab document={withSelectedNote()} />,
+      <NoteTab store={withSelectedNote().store} />,
     );
     expect(withoutProject.queryByLabelText(/replace notes/i)).toBeNull();
 
     const withProject = renderWithApp(
-      <NoteTab document={withSelectedNote()} onReplace={() => {}} />,
+      <NoteTab store={withSelectedNote().store} onOpenReplace={() => {}} />,
     );
     expect(withProject.getByLabelText(/replace notes/i)).toBeTruthy();
   });
@@ -188,7 +188,7 @@ describe('NoteTab', () => {
       the string, so nothing a player writes is refused or silently rewritten.
     */
     const document = withSelectedNote();
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     const field = view.queryByLabelText(/chord/i);
     if (!field) return;
     fireEvent.changeText(field, 'Bb7#11');
@@ -202,7 +202,7 @@ describe('NoteTab', () => {
       then 100 — three undo entries and two velocities nobody asked for.
     */
     const document = withSelectedNote();
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     const field = view.getByLabelText('Velocity');
     fireEvent.changeText(field, '100');
     expect(selectedNote(document).velocity).not.toBe(100);
@@ -226,7 +226,7 @@ describe('NoteTab', () => {
       });
     });
     const before = selectedNote(document).pitch.octave;
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     const field = view.getByLabelText('Octave');
     fireEvent.changeText(field, '1');
     act(() => {
@@ -238,7 +238,7 @@ describe('NoteTab', () => {
 
   it('puts a fingering that changed nothing back to the stored one', () => {
     const document = withSelectedNote();
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     const field = view.getByLabelText('Fingering');
     fireEvent.changeText(field, '   ');
     act(() => {
@@ -255,7 +255,7 @@ describe('NoteTab', () => {
   */
   it('moves the note to a typed beat and bar', () => {
     const document = withSelectedNote();
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     const ppq = document.store.getState().score!.ppq;
 
     const beat = view.getByLabelText('Beat');
@@ -291,7 +291,7 @@ describe('NoteTab', () => {
 
   it('puts a position that names no bar back to the stored one', () => {
     const document = withSelectedNote();
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     const bar = view.getByLabelText('Bar');
     fireEvent.changeText(bar, '999');
     act(() => {
@@ -310,7 +310,7 @@ describe('NoteTab', () => {
   */
   it('says so when the move is refused, rather than snapping back silently', () => {
     const document = withSelectedNote();
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     const pushToast = jest.fn(() => 'toast');
     /*
       The refusal is stubbed rather than provoked, as in TrackTab's: the
@@ -336,7 +336,7 @@ describe('NoteTab', () => {
 
   it('says nothing when there was nothing to commit', () => {
     const document = withSelectedNote();
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     const pushToast = jest.fn(() => 'toast');
     act(() => {
       document.store.setState({ pushToast });
@@ -362,7 +362,7 @@ describe('NoteTab', () => {
   */
   it('does not report a refusal when Return both submits and blurs', () => {
     const document = withSelectedNote();
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     const pushToast = jest.fn(() => 'toast');
     act(() => {
       document.store.setState({ pushToast });
@@ -391,7 +391,7 @@ describe('NoteTab', () => {
       first of two notes would overwrite the second with it on blur.
     */
     const document = withTwoSelectedNotes();
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     expect(view.queryByLabelText('Chord symbol')).toBeNull();
     expect(view.queryByLabelText('Fingering')).toBeNull();
     // A position typed over two notes would stack them on one tick.
@@ -416,7 +416,7 @@ describe('NoteTab', () => {
         .getState()
         .setSelection({ eventIds: ids, measureIds: [], trackIds: [] });
     });
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     expect(view.getAllByText('Mixed').length).toBeGreaterThan(0);
   });
 
@@ -426,7 +426,7 @@ describe('NoteTab', () => {
     act(() => {
       document.store.setState({ state: 'playing' });
     });
-    const view = renderWithApp(<NoteTab document={document} />);
+    const view = renderWithApp(<NoteTab store={document.store} />);
     expect(view.getByLabelText('Velocity').props.editable).toBe(false);
     expect(view.getByLabelText('Bar').props.editable).toBe(false);
     expect(view.getByLabelText('Beat').props.editable).toBe(false);

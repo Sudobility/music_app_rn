@@ -39,7 +39,7 @@ import { SafeAreaView as TabSafeAreaView } from 'react-native-screens/experiment
 import { createNativeBottomTabNavigator } from '@bottom-tabs/react-navigation';
 import type { AppleIcon } from 'react-native-bottom-tabs';
 import { useTranslation } from 'react-i18next';
-import { useNotationInk } from '@sudobility/music_ui_rn';
+import { useInk } from '@sudobility/music_ui';
 import { UnsavedQuitGuard } from '@/features/documents/UnsavedQuitGuard';
 import { ProjectsScreen } from '@/screens/ProjectsScreen';
 import { CommunityScreen } from '@/screens/CommunityScreen';
@@ -142,7 +142,7 @@ const SCREEN_LAYOUT =
 
 export function MainTabs() {
   const { t } = useTranslation();
-  const ink = useNotationInk();
+  const ink = useInk();
   return (
     <>
       <Tab.Navigator

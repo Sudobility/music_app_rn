@@ -16,7 +16,7 @@ import { useEffect, useState } from 'react';
 import { Image, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button, Text } from '@sudobility/components-rn';
-import { FieldRow } from '@sudobility/music_ui_rn';
+import { FieldRow } from '@sudobility/music_ui';
 import { trackButtonClick } from '@/analytics';
 import {
   useDeleteAvatar,
@@ -32,7 +32,7 @@ import { useServerContext } from '@/config/useServerContext';
 import { useAvatarPicker } from '@/features/account/useAvatarPicker';
 import { ScreenScaffold, ServerUnavailable } from '../ScreenScaffold';
 import { SignInPage } from '@/features/account/SignInPage';
-import { usePendingAction } from '@sudobility/music_ui_rn';
+import { usePendingAction } from '@sudobility/music_ui';
 
 /** The picture's drawn size, in points. */
 const PICTURE_SIZE = 72;
@@ -152,14 +152,14 @@ function Profile({ context }: { context: MusicHookContext }) {
         <FieldRow
           label={t('account.nickname')}
           value={nickname}
-          onChangeText={setNickname}
+          onChange={setNickname}
           action={t('common.save')}
           onAction={saveNickname}
           actionDisabled={busy || profile.isLoading || trimmed === saved}
           actionLoading={writing.pendingKey === 'nickname'}
           input={{
             maxLength: NICKNAME_MAX_LENGTH,
-            editable: !profile.isLoading,
+            disabled: profile.isLoading,
           }}
         />
         <Text className="text-muted-foreground text-sm">

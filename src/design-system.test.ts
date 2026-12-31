@@ -153,13 +153,9 @@ describe('controls come from the library', () => {
   */
   const PRESSABLE = /<Pressable\b/g;
   const PRESSABLE_ALLOWED = new Map([
-    // The wrappers that live in the app (the UI-library wrappers — IconButton,
-    // PressableCard, ToolbarSelect, SegmentedTabs — now live in music_ui_rn and
-    // are guarded there).
-    [
-      'src/components/layout/ScreenBackBar.macos.tsx',
-      'The back control the macOS navigator does not draw.',
-    ],
+    // No wrapper lives in the app any more: IconButton, PressableCard,
+    // ToolbarSelect, SegmentedTabs and the back control the macOS navigator
+    // does not draw (`ScreenBackBar`) are music_ui's, and guarded there.
     // Surfaces that are not buttons.
     [
       'src/features/documents/DocumentTabs.tsx',

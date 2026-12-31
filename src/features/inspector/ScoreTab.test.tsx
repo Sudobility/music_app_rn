@@ -12,11 +12,11 @@ import { act, fireEvent } from '@testing-library/react-native';
 import { renderWithApp, testDocument } from '@/test/render';
 
 const { ScoreTab } =
-  require('@sudobility/music_ui_rn') as typeof import('@sudobility/music_ui_rn');
+  require('@sudobility/music_ui') as typeof import('@sudobility/music_ui');
 
 function setup() {
   const document = testDocument({ title: 'String Quartet' });
-  const view = renderWithApp(<ScoreTab document={document} />);
+  const view = renderWithApp(<ScoreTab store={document.store} />);
   return { view, document };
 }
 

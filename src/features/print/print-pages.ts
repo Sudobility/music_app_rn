@@ -8,7 +8,7 @@
  *
  * So this produces one PNG per page with the renderer the editor already draws
  * with. The memory-managed, yield-between-pages render loop is
- * `@sudobility/printing_rn`'s `renderPagesToPng` (shared, domain-free); this
+ * `@sudobility/printing`'s `renderPagesToPng` (shared, domain-free); this
  * file is the music-specific half it cannot own — it wires in the Skia 2D
  * context (`createSkiaContext2D`) and the score renderer, and computes the
  * plan's per-page band.
@@ -29,8 +29,8 @@ import {
 } from '@sudobility/music_drawing';
 import { createSkiaContext2D } from '@sudobility/music_drawing/skia';
 import type { PrintPlan } from '@sudobility/music_drawing';
-import { renderPagesToPng } from '@sudobility/printing_rn';
-import type { PrintablePage } from '@sudobility/printing_rn';
+import { renderPagesToPng } from '@sudobility/printing';
+import type { PrintablePage } from '@sudobility/printing';
 
 /** One rendered page, as base64 PNG — which is what the native side wants. */
 export type RenderedPage = PrintablePage;

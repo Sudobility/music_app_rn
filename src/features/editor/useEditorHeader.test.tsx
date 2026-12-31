@@ -11,7 +11,7 @@ import type { NativeStackNavigationOptions } from '@react-navigation/native-stac
 import * as nativeHeader from '@/app/native-header';
 import { renderWithApp, testDocument } from '@/test/render';
 import { useEditorHeader } from './useEditorHeader';
-import type { TitleBarProps } from '@sudobility/music_ui_rn';
+import { type TitleBarProps } from '@sudobility/music_ui';
 import type { MusicNavigator } from '@sudobility/music_lib';
 
 // A tablet shows every title-bar action inline; a phone groups the secondary

@@ -20,7 +20,7 @@ import type { MusicNavigator, MusicRoutes } from '@sudobility/music_lib';
 // The Navigator CONTEXT is owned by the shared UI library (so its components
 // navigate through the same `useNavigator`); this app only supplies the
 // react-navigation-backed `Navigator` below and mounts the provider.
-import { NavigatorProvider, useNavigator } from '@sudobility/music_ui_rn';
+import { NavigatorProvider, useNavigator } from '@sudobility/music_ui';
 import type { RootStackParamList } from './Navigation';
 import { goToTab } from './tab-bar';
 

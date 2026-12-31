@@ -17,8 +17,8 @@ import {
 } from '@sudobility/music_types';
 import { selectMeasureRange } from '@sudobility/music_editing';
 import { renderWithApp, testDocument } from '@/test/render';
-import { usePlayerBinding } from '@sudobility/music_ui_rn';
-import { TransportBar } from '@sudobility/music_ui_rn';
+import { usePlayerBinding } from '@sudobility/music_ui';
+import { TransportBar } from '@sudobility/music_ui';
 
 /*
   These check control *behaviour* — each reaches the player, not the store —

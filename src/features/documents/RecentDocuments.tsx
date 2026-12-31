@@ -21,7 +21,7 @@ import {
   useDocumentList,
   useDocumentServices,
 } from '@/documents/DocumentsContext';
-import { usePendingAction } from '@sudobility/music_ui_rn';
+import { usePendingAction } from '@sudobility/music_ui';
 
 export function RecentDocuments({ keyValue }: { keyValue: KeyValueStore }) {
   const list = useDocumentList();

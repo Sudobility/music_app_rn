@@ -26,7 +26,7 @@ import type {
   NotationIconShape,
 } from '@sudobility/music_types';
 import { renderWithApp } from '@/test/render';
-import { NotationIcon } from '@sudobility/music_ui_rn';
+import { NotationIcon } from '@sudobility/music_ui';
 
 const ICON_NAMES = Object.keys(NOTATION_ICONS) as NotationIconName[];
 

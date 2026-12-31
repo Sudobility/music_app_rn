@@ -26,22 +26,20 @@ describe('controls in a row share the touch target height', () => {
     ).not.toBeNull();
     const [, android, other] = stated!;
     expect(
-      read(
-        '../../../node_modules/@sudobility/music_ui_rn/src/components/controls/FieldRow.tsx',
-      ),
+      read('../../../node_modules/@sudobility/music_ui/src/dialogs/field.tsx'),
     ).toContain(
-      `Platform.OS === 'android' ? 'min-h-[${android}px]' : 'min-h-[${other}px]'`,
+      `UI_PLATFORM === 'android' ? 'min-h-[${android}px]' : 'min-h-[${other}px]'`,
     );
   });
 
   it.each([
     [
       'the time signature',
-      '../../../node_modules/@sudobility/music_ui_rn/src/features/inspector/MeasureTab.tsx',
+      '../../../node_modules/@sudobility/music_ui/src/inspector/MeasureTab.tsx',
     ],
     [
       'an instrument and its remove button',
-      '../../../node_modules/@sudobility/music_ui_rn/src/features/generation/ScoreSetupFields.tsx',
+      '../../../node_modules/@sudobility/music_ui/src/generation/ScoreSetupFields.tsx',
     ],
   ])('draws %s at one height', (_name, path) => {
     const source = read(path);

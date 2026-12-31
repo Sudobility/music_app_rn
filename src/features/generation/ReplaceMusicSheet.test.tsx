@@ -9,15 +9,15 @@
 import { jest } from '@jest/globals';
 import { fireEvent } from '@testing-library/react-native';
 import { renderWithApp } from '@/test/render';
-import { ReplaceMusicSheet } from '@sudobility/music_ui_rn';
+import { ReplaceMusicDialog } from '@sudobility/music_ui';
 
 function setup(
-  overrides: Partial<Parameters<typeof ReplaceMusicSheet>[0]> = {},
+  overrides: Partial<Parameters<typeof ReplaceMusicDialog>[0]> = {},
 ) {
   const onSubmit = jest.fn();
   const onClose = jest.fn();
   const view = renderWithApp(
-    <ReplaceMusicSheet
+    <ReplaceMusicDialog
       open
       scope="notes"
       canSubmit
@@ -29,7 +29,7 @@ function setup(
   return { view, onSubmit, onClose };
 }
 
-describe('ReplaceMusicSheet', () => {
+describe('ReplaceMusicDialog', () => {
   it('is titled for its scope', () => {
     expect(setup().view.getByText('Replace notes')).toBeTruthy();
     expect(

@@ -13,9 +13,9 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button, Text } from '@sudobility/components-rn';
-import { Spinner } from '@sudobility/music_ui_rn';
-import { FieldRow } from '@sudobility/music_ui_rn';
-import { usePendingAction } from '@sudobility/music_ui_rn';
+import { Spinner } from '@sudobility/ui/components';
+import { FieldRow } from '@sudobility/music_ui';
+import { usePendingAction } from '@sudobility/music_ui';
 import {
   useCreateApiKey,
   useCurrentEntityOptional,
@@ -29,7 +29,7 @@ import type {
 } from '@sudobility/entity_client';
 import { useAuth } from '@/auth/AuthContext';
 import { useEntityClient } from '@/features/account/useAccountClients';
-import { SelectableText } from '@sudobility/music_ui_rn';
+import { SelectableText } from '@sudobility/music_ui';
 import { ScreenScaffold, ServerUnavailable } from '../ScreenScaffold';
 
 export function EntityApiKeysPage() {
@@ -140,7 +140,7 @@ function Keys({
       <FieldRow
         label={t('apiKeys.name')}
         value={name}
-        onChangeText={setName}
+        onChange={setName}
         action={t('apiKeys.create')}
         onAction={submit}
         actionDisabled={name.trim() === ''}

@@ -14,7 +14,7 @@ import { SHORTCUTS, shortcutGroupLabelKey } from '@sudobility/music_editing';
 import { SHORTCUT_GROUPS } from '@sudobility/music_types';
 import i18next from 'i18next';
 import { renderWithApp } from '@/test/render';
-import { ShortcutHelpDialog, shortcutSections } from '@sudobility/music_ui_rn';
+import { ShortcutHelpDialog, shortcutSections } from '@sudobility/music_ui';
 
 describe('shortcutSections', () => {
   it('carries every shortcut in the shared list, exactly once', () => {

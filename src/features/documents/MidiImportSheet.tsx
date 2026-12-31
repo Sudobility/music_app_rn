@@ -1,6 +1,6 @@
 import { defaultMidiImportOptions } from '@sudobility/music_lib';
-import { MidiImportWizard } from '@sudobility/music_ui_rn';
-import type { MidiImportWizardProps } from '@sudobility/music_ui_rn';
+import { MidiImportWizard } from '@sudobility/music_ui';
+import { type MidiImportWizardProps } from '@sudobility/music_ui';
 
 export type MidiImportSheetProps = Omit<
   MidiImportWizardProps,

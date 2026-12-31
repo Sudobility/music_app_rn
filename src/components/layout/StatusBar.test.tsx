@@ -11,7 +11,7 @@ import { act, fireEvent } from '@testing-library/react-native';
 import { renderWithApp, testDocument } from '@/test/render';
 import { libraryCopy } from '@/config/initialize';
 import type { MusicDocument } from '@/documents/document';
-import { StatusBar } from '@sudobility/music_ui_rn';
+import { StatusBar } from '@sudobility/music_ui';
 
 /** Empties a bar's voice so the measure no longer adds up. */
 function breakFirstMeasure(document: MusicDocument) {

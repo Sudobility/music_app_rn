@@ -42,7 +42,7 @@ import {
 import { InstrumentReference } from '@/features/docs/InstrumentReference';
 import { FormatReference } from '@/features/docs/FormatReference';
 import { DocsFigure } from '@/features/docs/DocsFigure';
-import { ShortcutHelpDialog } from '@sudobility/music_ui_rn';
+import { ShortcutHelpDialog } from '@sudobility/music_ui';
 import { hasDesktopEditorShortcuts } from '@/app/menu-commands';
 import { DOCS_GROUPS } from '@sudobility/music_types';
 import type { DocsGroup } from '@sudobility/music_types';

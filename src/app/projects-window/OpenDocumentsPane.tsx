@@ -14,7 +14,7 @@ import { FlatList } from 'react-native';
 import { useStore } from 'zustand';
 import { useTranslation } from 'react-i18next';
 import { Text } from '@sudobility/components-rn';
-import { PressableCard } from '@sudobility/music_ui_rn';
+import { PressableCard } from '@sudobility/music_ui';
 import { useDocuments } from '@/documents/DocumentsContext';
 import type { MusicDocument } from '@/documents/document';
 import { useDetailScroll } from '@/components/layout/detail-safe-area';
@@ -55,7 +55,7 @@ function OpenDocumentRow({
   const title = useStore(document.store, s => s.title);
   const saveState = useStore(document.store, s => s.saveState);
   return (
-    <PressableCard label={title} onPress={onOpen}>
+    <PressableCard label={title} onClick={onOpen}>
       <Text className="text-foreground font-medium">{title}</Text>
       {saveState === 'unsaved' ? (
         <Text className="text-destructive text-sm">{t('editor.unsaved')}</Text>

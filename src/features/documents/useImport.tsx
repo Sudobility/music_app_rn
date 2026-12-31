@@ -38,7 +38,7 @@ import {
   MidiImportWizard,
   MusicXmlImportDialog,
   usePendingAction,
-} from '@sudobility/music_ui_rn';
+} from '@sudobility/music_ui';
 
 /**
  * A failure, in the reader's language where the failure has a reason.

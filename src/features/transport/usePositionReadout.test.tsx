@@ -4,11 +4,8 @@
  */
 import { jest } from '@jest/globals';
 import { act, renderHook } from '@testing-library/react-native';
-import type { PositionSource } from '@sudobility/music_ui_rn';
-import {
-  useOnPositionFrame,
-  usePositionReadout,
-} from '@sudobility/music_ui_rn';
+import { type PositionSource } from '@sudobility/music_ui';
+import { useOnPositionFrame, usePositionReadout } from '@sudobility/music_ui';
 
 function fakeTransport() {
   const listeners = new Set<(tick: number) => void>();

@@ -9,12 +9,12 @@
 import { jest } from '@jest/globals';
 import { fireEvent } from '@testing-library/react-native';
 import { renderWithApp } from '@/test/render';
-import { DraftInput, NumberDraftInput } from '@sudobility/music_ui_rn';
+import { DraftInput, NumberDraftInput } from '@sudobility/music_ui';
 
 function setup(value = 'C7') {
   const onCommit = jest.fn<(text: string) => void>();
   const view = renderWithApp(
-    <DraftInput value={value} onCommit={onCommit} accessibilityLabel="Chord" />,
+    <DraftInput value={value} onCommit={onCommit} aria-label="Chord" />,
   );
   return { view, onCommit };
 }
@@ -51,11 +51,11 @@ describe('DraftInput', () => {
     */
     const onCommit = jest.fn<(text: string) => void>();
     const view = renderWithApp(
-      <DraftInput value="C7" onCommit={onCommit} accessibilityLabel="Chord" />,
+      <DraftInput value="C7" onCommit={onCommit} aria-label="Chord" />,
     );
     fireEvent.changeText(view.getByLabelText('Chord'), 'half-typed');
     view.rerender(
-      <DraftInput value="Fm" onCommit={onCommit} accessibilityLabel="Chord" />,
+      <DraftInput value="Fm" onCommit={onCommit} aria-label="Chord" />,
     );
     expect(view.getByLabelText('Chord').props.value).toBe('Fm');
   });
@@ -67,11 +67,7 @@ describe('DraftInput', () => {
       showing text the note does not carry.
     */
     const view = renderWithApp(
-      <DraftInput
-        value="2"
-        onCommit={() => false}
-        accessibilityLabel="Chord"
-      />,
+      <DraftInput value="2" onCommit={() => false} aria-label="Chord" />,
     );
     const field = view.getByLabelText('Chord');
     fireEvent.changeText(field, '2 ');
@@ -91,7 +87,7 @@ describe('NumberDraftInput', () => {
         integer
         mixedPlaceholder="Mixed"
         onCommit={onCommit}
-        accessibilityLabel="Velocity"
+        aria-label="Velocity"
       />,
     );
     return { view, onCommit, field: view.getByLabelText('Velocity') };
@@ -125,11 +121,7 @@ describe('NumberDraftInput', () => {
     // An octave outside the instrument's compass is refused by the store; the
     // field must not keep showing the octave that was not written.
     const view = renderWithApp(
-      <NumberDraftInput
-        value={4}
-        onCommit={() => false}
-        accessibilityLabel="Octave"
-      />,
+      <NumberDraftInput value={4} onCommit={() => false} aria-label="Octave" />,
     );
     const field = view.getByLabelText('Octave');
     fireEvent.changeText(field, '1');

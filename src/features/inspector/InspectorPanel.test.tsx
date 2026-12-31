@@ -21,7 +21,7 @@ import {
 } from '@sudobility/music_editing';
 import { isNoteEvent } from '@sudobility/music_types';
 import { renderWithApp, testDocument } from '@/test/render';
-import { InspectorPanel } from '@sudobility/music_ui_rn';
+import { InspectorPanel } from '@sudobility/music_ui';
 
 /** Selects a tab the way a tap on that segment does. */
 function selectTab(view: ReturnType<typeof renderWithApp>, index: number) {
@@ -32,7 +32,7 @@ function selectTab(view: ReturnType<typeof renderWithApp>, index: number) {
 
 describe('InspectorPanel', () => {
   it('opens on the track when nothing is selected', () => {
-    const view = renderWithApp(<InspectorPanel document={testDocument()} />);
+    const view = renderWithApp(<InspectorPanel store={testDocument().store} />);
     /*
       The track tab's Name field, which exists for every score — by its
       accessible name, not by the word on the tab, which an empty panel would
@@ -45,7 +45,7 @@ describe('InspectorPanel', () => {
   it("offers the four tabs in the web's order", () => {
     // No Unplugged tab: the stage arrangement is the Spatial view now, a
     // toggle on the transport bar, as on the web.
-    const view = renderWithApp(<InspectorPanel document={testDocument()} />);
+    const view = renderWithApp(<InspectorPanel store={testDocument().store} />);
     expect(view.getByTestId('inspector-tabs').props.values).toEqual([
       'Score',
       'Track',
@@ -56,7 +56,7 @@ describe('InspectorPanel', () => {
 
   it('opens the Note tab when a note is selected', () => {
     const document = testDocument();
-    const view = renderWithApp(<InspectorPanel document={document} />);
+    const view = renderWithApp(<InspectorPanel store={document.store} />);
     act(() => {
       insertNoteAtCaret(document.store, defaultInsertPitch(document.store));
       const note = document.store
@@ -76,7 +76,7 @@ describe('InspectorPanel', () => {
       what to do instead — which is why `EmptyTab` exists rather than a null
       return.
     */
-    const view = renderWithApp(<InspectorPanel document={testDocument()} />);
+    const view = renderWithApp(<InspectorPanel store={testDocument().store} />);
     selectTab(view, 2);
     expect(view.getByText(/select/i)).toBeTruthy();
   });

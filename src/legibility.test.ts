@@ -41,7 +41,7 @@ describe('touch targets meet the platform figure', () => {
     explicitly how it reaches it. What is banned is neither.
   */
   // Piano keys tiled exactly against each other and were the one exemption;
-  // they now live in @sudobility/music_ui_rn and are guarded there.
+  // they now live in @sudobility/music_ui and are guarded there.
   const EXEMPT = new Set<string>([]);
 
   it('every Pressable states a hit region or a minimum size', () => {

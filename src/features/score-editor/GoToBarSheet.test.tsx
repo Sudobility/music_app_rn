@@ -11,7 +11,7 @@
 import { jest } from '@jest/globals';
 import { fireEvent } from '@testing-library/react-native';
 import { renderWithApp } from '@/test/render';
-import { GoToBarSheet } from '@sudobility/music_ui_rn';
+import { GoToBarSheet } from '@sudobility/music_ui';
 
 function setup(onGo: (text: string) => boolean = () => true) {
   const onClose = jest.fn();

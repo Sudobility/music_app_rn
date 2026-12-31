@@ -17,7 +17,7 @@ import { View } from 'react-native';
 import { useStore } from 'zustand';
 import { useTranslation } from 'react-i18next';
 import { Text } from '@sudobility/components-rn';
-import { Spinner } from '@sudobility/music_ui_rn';
+import { Spinner } from '@sudobility/ui/components';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { createKeyValueStore } from '@/documents/rn-key-value';
 import { defaultDocumentUri } from '@/documents/rn-storage';
@@ -35,21 +35,24 @@ import {
 } from '@/app/menu-commands';
 import { useEditorHeader } from './useEditorHeader';
 import { ProjectsPopup } from './ProjectsPopup';
-import { ShortcutHelpDialog } from '@sudobility/music_ui_rn';
+import { ShortcutHelpDialog } from '@sudobility/music_ui';
 import { goToTab, hasTabBar } from '@/app/tab-bar';
 import type { MenuCommand } from '@/app/menu-commands';
 import { canPrint, printScore } from '@/features/print/print-service';
 import { trackButtonClick, trackEvent, trackScreenView } from '@/analytics';
-import { PrintSheet } from '@sudobility/music_ui_rn';
+import { PrintSheet } from '@sudobility/music_ui';
 import { devicePrefs, useDevicePrefs } from '@/config/useDevicePrefs';
-import { defaultPaperSizeFor } from '@sudobility/music_types';
+import {
+  defaultPaperSizeFor,
+  withGenerationVariant,
+} from '@sudobility/music_types';
 import { getDeviceLocaleTags } from '@sudobility/building_blocks_rn';
 import type { PrintPlanOptions } from '@sudobility/music_drawing';
-import { ReplaceMusicDialog } from '@sudobility/music_ui_rn';
-import { GenerateTrackDialog } from '@sudobility/music_ui_rn';
+import { ReplaceMusicDialog } from '@sudobility/music_ui';
+import { GenerateTrackDialog } from '@sudobility/music_ui';
 import { prepareReplacement } from '@sudobility/music_editing';
 import type { ReplaceScope } from '@sudobility/music_types';
-import { GenerationOverlay } from '@sudobility/music_ui_rn';
+import { GenerationStatusStrip } from '@sudobility/music_ui';
 import { SnapshotsSheet } from '@/features/snapshots/SnapshotsSheet';
 import { useScreenshotScene } from '@/features/screenshots/screenshot-scene';
 import { useDocumentGeneration } from '@/features/generation/useDocumentGeneration';
@@ -66,6 +69,8 @@ import { renderScoreAudio } from '@/config/native-player';
 import {
   DOCUMENT_EXTENSION,
   estimateReplacementCredits,
+  buildGenerateTrackRequest,
+  estimateGenerateTrackCredits,
   defaultReplaceSubmission,
   exportFilename as documentFilename,
   isOutOfCredits,
@@ -89,9 +94,9 @@ import {
 import { openProject } from '@/documents/document';
 import type { RootStackParamList } from '@/app/Navigation';
 import type { MusicDocument } from '@/documents/document';
-import type { ScrollOffset } from '@sudobility/music_ui_rn';
+import { type ScrollOffset } from '@sudobility/music_ui';
 import type { ExportScope } from '@sudobility/music_types';
-import { usePendingAction } from '@sudobility/music_ui_rn';
+import { usePendingAction } from '@sudobility/music_ui';
 
 const keyValue = createKeyValueStore();
 
@@ -719,7 +724,7 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
             origin: {
               origin: projectOrigin,
               projectId,
-              context: serverContext,
+              hookContext: serverContext,
             },
           }
         : {})}
@@ -767,7 +772,7 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
       playDisabled={generating}
       overlay={
         generating ? (
-          <GenerationOverlay
+          <GenerationStatusStrip
             visible
             status={generation.status}
             error={generation.error}
@@ -776,7 +781,7 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
             onCancel={() => void generation.cancel()}
           />
         ) : voiceJob ? (
-          <GenerationOverlay
+          <GenerationStatusStrip
             visible
             status="transcribing"
             error={null}
@@ -803,11 +808,15 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
           />
           <GenerateTrackDialog
             open={generateTrackOpen}
-            score={score}
-            devicePrefs={devicePrefs}
+            store={devicePrefs}
+            estimatedCredits={estimateGenerateTrackCredits(score)}
             onClose={() => setGenerateTrackOpen(false)}
-            submitting={starting.pendingKey === 'track'}
-            onSubmit={request => {
+            pending={starting.pendingKey === 'track'}
+            onGenerate={(prompt, instrument, variant) => {
+              const request = withGenerationVariant(
+                buildGenerateTrackRequest(score, prompt, instrument),
+                variant,
+              );
               // The same runner every other generation uses, so adding a track
               // behaves like the rest: the overlay appears, the project locks
               // server-side, and leaving the screen is safe. The sheet stays
@@ -842,7 +851,7 @@ function DocumentEditor({ document }: { document: MusicDocument }) {
             scope={replaceScope ?? 'notes'}
             region={replaceRegion}
             trackLabel={replaceTrackName}
-            devicePrefs={devicePrefs}
+            store={devicePrefs}
             estimatedCredits={replaceCredits}
             onClose={() => setReplaceScope(null)}
             submitting={starting.pendingKey === 'replace'}

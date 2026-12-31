@@ -6,11 +6,11 @@ import { jest } from '@jest/globals';
 import { fireEvent } from '@testing-library/react-native';
 import { Text } from '@sudobility/components-rn';
 import { renderWithApp } from '@/test/render';
-import { PressableCard } from '@sudobility/music_ui_rn';
+import { PressableCard } from '@sudobility/music_ui';
 
 function setup(onPress = jest.fn()) {
   const view = renderWithApp(
-    <PressableCard label="Rock me" onPress={onPress}>
+    <PressableCard label="Rock me" onClick={onPress}>
       <Text>Rock me</Text>
     </PressableCard>,
   );

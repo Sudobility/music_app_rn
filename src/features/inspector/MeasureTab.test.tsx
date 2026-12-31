@@ -10,7 +10,7 @@
 import { act, fireEvent } from '@testing-library/react-native';
 import { addBlankTrack } from '@sudobility/music_editing';
 import { renderWithApp, testDocument } from '@/test/render';
-import { MeasureTab } from '@sudobility/music_ui_rn';
+import { MeasureTab } from '@sudobility/music_ui';
 import type { MusicDocument } from '@/documents/document';
 
 /** Selects a bar by index, which is what the gutter does on a tap. */
@@ -25,7 +25,7 @@ function selectBar(document: MusicDocument, index: number) {
 function setup(barIndex = 1) {
   const document = testDocument();
   selectBar(document, barIndex);
-  const view = renderWithApp(<MeasureTab document={document} />);
+  const view = renderWithApp(<MeasureTab store={document.store} />);
   return { view, document };
 }
 
@@ -120,7 +120,7 @@ describe('MeasureTab', () => {
         .getState()
         .selectMeasures([score.tracks[1].measures[1].id]);
     });
-    const view = renderWithApp(<MeasureTab document={document} />);
+    const view = renderWithApp(<MeasureTab store={document.store} />);
     fireEvent.press(view.getByLabelText('Clef from here'));
     fireEvent.press(view.getByText('Bass'));
     const score = document.store.getState().score!;

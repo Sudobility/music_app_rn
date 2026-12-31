@@ -11,10 +11,7 @@ import { fireEvent } from '@testing-library/react-native';
 import { LIVE_NODE_ID } from '@sudobility/music_types';
 import type { TreeNode } from '@sudobility/music_types';
 import { renderWithApp } from '@/test/render';
-import {
-  CreateSnapshotDialog,
-  OpenSnapshotDialog,
-} from '@sudobility/music_ui_rn';
+import { CreateSnapshotDialog, OpenSnapshotDialog } from '@sudobility/music_ui';
 
 describe('CreateSnapshotDialog', () => {
   function setup(snapshotCount = 2) {

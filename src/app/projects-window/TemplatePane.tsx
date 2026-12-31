@@ -8,7 +8,7 @@
 import { FlatList } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Text } from '@sudobility/components-rn';
-import { PressableCard } from '@sudobility/music_ui_rn';
+import { PressableCard } from '@sudobility/music_ui';
 import { projectTemplates } from '@sudobility/music_lib';
 import type { ProjectTemplate } from '@sudobility/music_lib';
 import { libraryCopy } from '@/config/initialize';
@@ -34,7 +34,7 @@ export function TemplatePane({ onChoose }: TemplatePaneProps) {
       renderItem={({ item }: { item: ProjectTemplate }) => {
         const choose = () => onChoose(item);
         return (
-          <PressableCard label={item.name} onPress={choose}>
+          <PressableCard label={item.name} onClick={choose}>
             <Text className="text-foreground font-medium">{item.name}</Text>
             <Text className="text-muted-foreground text-sm">
               {item.description}

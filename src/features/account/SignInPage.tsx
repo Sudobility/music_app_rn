@@ -21,7 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { SafeAreaEdgesProvider } from '@sudobility/components-rn';
 import { LoginPage } from '@sudobility/building_blocks_rn';
 import { CONSTANTS } from '@/config/constants';
-import { useSidesHandled } from '@/components/layout/EmbeddedScreen';
+import { useSidesHandled } from '@sudobility/music_ui';
 import { useSafeEdgeList } from '@/platform/safe-edges';
 import type { Edge } from '@/platform/safe-edges';
 import { useSignInForm } from './useSignInForm';

@@ -30,7 +30,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button, FormModal, Text } from '@sudobility/components-rn';
 import { isCleanFit, trackerFitLosses } from '@sudobility/music_lib';
-import { TrackerFitDialog } from '@sudobility/music_ui_rn';
+import { TrackerFitDialog } from '@sudobility/music_ui';
 import type { TrackerFitReport } from '@sudobility/music_lib';
 import type { ExportFormat } from '@/documents/export';
 import { prepareTrackerExport } from '@/documents/export';

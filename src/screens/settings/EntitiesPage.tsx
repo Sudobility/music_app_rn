@@ -8,7 +8,8 @@ import {
   InvitationsPage,
   MembersManagementPage,
 } from '@sudobility/entity_pages_rn';
-import { Spinner, usePendingAction } from '@sudobility/music_ui_rn';
+import { usePendingAction } from '@sudobility/music_ui';
+import { Spinner } from '@sudobility/ui/components';
 import { useAuth } from '@/auth/AuthContext';
 import { useEntityClient } from '@/features/account/useAccountClients';
 import { ownsWorkspace, setActiveWorkspace } from '@/config/server';

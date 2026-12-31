@@ -10,7 +10,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { render } from '@testing-library/react-native';
 import { PortalHost } from '@sudobility/components-rn';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { NavigatorProvider } from '@sudobility/music_ui_rn';
+import { NavigatorProvider } from '@sudobility/music_ui';
 import type { MusicNavigator } from '@sudobility/music_lib';
 
 /** A no-op navigator so shared UI's `useNavigator()` resolves under test. */
@@ -25,6 +25,7 @@ import { createDocumentStore } from '@sudobility/music_lib';
 import { asDocument } from '@/documents/document';
 import type { MusicDocument } from '@/documents/document';
 import { initializeI18n } from '@/i18n';
+import { MusicUiHost } from '@/config/musicUi';
 import {
   appServicesInstalled,
   installTestAppServices,
@@ -100,7 +101,9 @@ export function renderWithApp(
   const wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={queryClient}>
       <NavigatorProvider value={navigator}>
-        <PortalHost>{children}</PortalHost>
+        <MusicUiHost>
+          <PortalHost>{children}</PortalHost>
+        </MusicUiHost>
       </NavigatorProvider>
     </QueryClientProvider>
   );

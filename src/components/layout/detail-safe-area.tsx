@@ -1,9 +1,9 @@
 /**
  * The one rule for a detail pane's own safe area, so no pane re-derives an
- * inset. Kept apart from `EmbeddedScreen` — which is a pure context module many
- * screens import — because these read `@/platform/safe-edges`, and that pulls
- * in the notch heuristic (and, through it, navigation) that some narrow test
- * environments do not mock.
+ * inset. The padding rule itself is the library's (`useDetailScrollPadding`
+ * of `@sudobility/music_ui`, shared with the web's numbers); what is here is
+ * what the library cannot reach: this app's safe-area reads, the scroller's
+ * own inset behaviour, and `react-native-screens`' tab-aware safe area.
  */
 import type { ReactNode } from 'react';
 import { Platform } from 'react-native';
@@ -11,10 +11,7 @@ import type { ViewStyle } from 'react-native';
 import { SafeAreaView as TabSafeAreaView } from 'react-native-screens/experimental';
 import { useSafeAreaInsets } from '@/platform/SafeArea';
 import { useSafeEdges } from '@/platform/safe-edges';
-import { useContentPadding, useSidesHandled } from './EmbeddedScreen';
-
-/** A screen's own padding when it is not a pane, in points — `ScreenScaffold`'s. */
-const SCREEN_PADDING = 16;
+import { useDetailScrollPadding } from '@sudobility/music_ui';
 
 /**
  * The rule for a **vertically-scrollable** detail surface — a `ScrollView`, a
@@ -36,20 +33,12 @@ export function useDetailScroll(opts?: { gap?: number; padding?: number }): {
   contentInsetAdjustmentBehavior: 'automatic';
   contentContainerStyle: ViewStyle;
 } {
-  const insets = useSafeAreaInsets();
-  const edges = useSafeEdges();
-  const sidesHandled = useSidesHandled();
-  const pad = useContentPadding(opts?.padding ?? SCREEN_PADDING);
-  return {
-    contentInsetAdjustmentBehavior: 'automatic',
-    contentContainerStyle: {
-      gap: opts?.gap ?? pad,
-      paddingTop: pad,
-      paddingBottom: pad,
-      paddingLeft: pad + (!sidesHandled && edges.left ? insets.left : 0),
-      paddingRight: pad + (!sidesHandled && edges.right ? insets.right : 0),
-    },
-  };
+  const contentContainerStyle = useDetailScrollPadding({
+    insets: useSafeAreaInsets(),
+    edges: useSafeEdges(),
+    ...opts,
+  });
+  return { contentInsetAdjustmentBehavior: 'automatic', contentContainerStyle };
 }
 
 const BOTTOM_EDGE = { bottom: true } as const;

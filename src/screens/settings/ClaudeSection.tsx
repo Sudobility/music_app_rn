@@ -21,10 +21,7 @@ import { McpConnectPage } from '@sudobility/mcp_pages';
 import { CONSTANTS } from '@/config/constants';
 import { useSafeAreaInsets } from '@/platform/SafeArea';
 import { useSafeEdges } from '@/platform/safe-edges';
-import {
-  useContentPadding,
-  useSidesHandled,
-} from '@/components/layout/EmbeddedScreen';
+import { useContentPadding, useSidesHandled } from '@sudobility/music_ui';
 import { trackButtonClick } from '@/analytics';
 import { ServerUnavailable, ScreenScaffold } from '../ScreenScaffold';
 

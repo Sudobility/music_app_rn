@@ -8,6 +8,8 @@
  */
 import { jest } from '@jest/globals';
 import { act, fireEvent } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
+import type { ViewStyle } from 'react-native';
 import { devicePrefs } from '@/config/useDevicePrefs';
 import { renderWithApp, testDocument } from '@/test/render';
 import * as menuCommands from '@/app/menu-commands';
@@ -32,6 +34,17 @@ jest.mock('@/platform/safe-edges', () => {
     useSafeEdgeList: (among: string[]) => rule.edgesAmong(edges, among),
   };
 });
+/*
+  A window with a cutout on every side, so that an edge the layout clears has
+  something to clear: the shared layout draws a spacer of the inset's size for
+  each cleared edge (under a test id that names the edge) and nothing for an
+  inset of zero, which is all the jest safe-area stand-in reports.
+*/
+const mockInsets = { top: 24, right: 44, bottom: 20, left: 44 };
+jest.mock('@/platform/SafeArea', () => ({
+  ...(jest.requireActual('@/platform/SafeArea') as Record<string, unknown>),
+  useSafeAreaInsets: () => mockInsets,
+}));
 jest.mock('@/features/documents/DocumentTabs', () => ({
   DocumentTabs: () => null,
 }));
@@ -47,13 +60,22 @@ const mockScoreProps: {
   onLongPress?: (hit: unknown) => void;
   /** Whether the canvas was asked to draw the track-info gutter. */
   trackInfo?: string;
+  /** The right cutout the score is told to clear itself. */
+  rightInset?: number;
+  /** Whether the sheet is the editor's own while a job holds it. */
+  locked?: boolean;
+  /** Whether the sheet draws editing chrome of its own. */
+  chrome?: boolean;
 } = {};
-jest.mock('@sudobility/music_ui_rn', () => ({
-  ...(jest.requireActual('@sudobility/music_ui_rn') as Record<string, unknown>),
-  ScrollingScore: (props: typeof mockScoreProps) => {
+jest.mock('@sudobility/music_ui', () => ({
+  ...(jest.requireActual('@sudobility/music_ui') as Record<string, unknown>),
+  ScoreEditorView: (props: typeof mockScoreProps) => {
     mockScoreProps.onPress = props.onPress;
     mockScoreProps.onLongPress = props.onLongPress;
     mockScoreProps.trackInfo = props.trackInfo;
+    mockScoreProps.rightInset = props.rightInset;
+    mockScoreProps.locked = props.locked;
+    mockScoreProps.chrome = props.chrome;
     return null;
   },
 }));
@@ -85,7 +107,7 @@ describe('AppLayout desktop menu', () => {
         onExport={jest.fn()}
       />,
     );
-    expect(view.queryByLabelText('Save now')).toBeNull();
+    expect(view.queryByLabelText('Save')).toBeNull();
     expect(view.queryByLabelText('Projects')).toBeNull();
   });
 
@@ -101,7 +123,7 @@ describe('AppLayout desktop menu', () => {
         onExport={jest.fn()}
       />,
     );
-    expect(view.queryByLabelText('Save now')).toBeNull();
+    expect(view.queryByLabelText('Save')).toBeNull();
     expect(view.queryByLabelText('Projects')).toBeNull();
   });
 
@@ -115,7 +137,7 @@ describe('AppLayout desktop menu', () => {
         onExport={jest.fn()}
       />,
     );
-    expect(view.queryByLabelText('Save now')).not.toBeNull();
+    expect(view.queryByLabelText('Save')).not.toBeNull();
     expect(view.queryByLabelText('Projects')).not.toBeNull();
   });
 });
@@ -167,7 +189,15 @@ describe('AppLayout', () => {
     // without opening it first.
     const marks = view
       .UNSAFE_getAllByProps({})
-      .map(node => node.props.accessibilityLabel ?? node.props.testID)
+      // A bar's name is `aria-label` on the shared components (which React
+      // Native maps to the native name on a device and the test renderer
+      // shows as written).
+      .map(
+        node =>
+          node.props.accessibilityLabel ??
+          node.props['aria-label'] ??
+          node.props.testID,
+      )
       .filter(
         (mark): mark is string =>
           mark === 'Playback transport' || mark === 'piano-keyboard-panel',
@@ -198,11 +228,24 @@ describe('AppLayout', () => {
     act(() => devicePrefs.getState().setKeyboardCollapsed(false));
   });
 
-  function edgesOf(view: ReturnType<typeof renderWithApp>) {
-    return view
-      .UNSAFE_getAllByProps({})
-      .map(node => node.props.edges as string[] | undefined)
-      .filter(value => Array.isArray(value));
+  /**
+   * The edges the layout clears: the spacers it draws, by the edge each
+   * names, with the sizes it gave them.
+   */
+  function clearedEdges(view: ReturnType<typeof renderWithApp>) {
+    const sizes = (edge: 'top' | 'left' | 'right' | 'bottom') =>
+      view
+        .queryAllByTestId(`app-layout-inset-${edge}`)
+        .map(node => StyleSheet.flatten(node.props.style) as ViewStyle)
+        .map(style =>
+          edge === 'top' || edge === 'bottom' ? style.height : style.width,
+        );
+    return {
+      top: sizes('top'),
+      left: sizes('left'),
+      right: sizes('right'),
+      bottom: sizes('bottom'),
+    };
   }
 
   function layout() {
@@ -217,13 +260,15 @@ describe('AppLayout', () => {
 
   it('clears the edges the rule names and no other: a tablet, its top and bottom', () => {
     jest.spyOn(nativeHeader, 'hasNativeHeader').mockReturnValue(false);
-    const edges = edgesOf(layout());
-    expect(edges).toContainEqual(['top']);
+    const edges = clearedEdges(layout());
+    // Once, above the first row, by the whole inset.
+    expect(edges.top).toEqual([mockInsets.top]);
     // The sides are asked for by every bar, and the rule says no to each.
-    expect(edges.every(value => !value?.includes('left'))).toBe(true);
+    expect(edges.left).toEqual([]);
+    expect(edges.right).toEqual([]);
     // The bottom is asked for by the last row alone, and the rule says yes:
     // Android draws the app under its own navigation bar.
-    expect(edges.some(value => value?.includes('bottom'))).toBe(true);
+    expect(edges.bottom).toEqual([mockInsets.bottom]);
   });
 
   it('leaves the top to the navigator where it draws the header', () => {
@@ -233,8 +278,10 @@ describe('AppLayout', () => {
       toolbar.
     */
     jest.spyOn(nativeHeader, 'hasNativeHeader').mockReturnValue(true);
-    const edges = edgesOf(layout());
-    expect(edges.some(value => value?.includes('top'))).toBe(false);
+    const edges = clearedEdges(layout());
+    expect(edges.top).toEqual([]);
+    // The rest of the rule is untouched by it.
+    expect(edges.bottom).toEqual([mockInsets.bottom]);
   });
 
   describe('touches on the score', () => {
@@ -275,6 +322,11 @@ describe('AppLayout', () => {
       );
       expect(mockScoreProps.onPress).toBeUndefined();
       expect(mockScoreProps.onLongPress).toBeUndefined();
+      // And the sheet is told it is held, so it takes no press of its own
+      // either; it draws no editing chrome in any case (the bars are this
+      // layout's rows).
+      expect(mockScoreProps.locked).toBe(true);
+      expect(mockScoreProps.chrome).toBe(false);
     });
 
     it('keeps the selection when a long press lands on a bare stave, and opens the menu', () => {
@@ -388,6 +440,16 @@ describe('AppLayout inspector', () => {
     fireEvent.press(view.getByLabelText('Toggle inspector panel'));
     expect(mockScoreProps.trackInfo).toBe('hidden');
     act(() => devicePrefs.getState().setTrackInfo('full'));
+  });
+
+  it('has the score clear the right cutout itself until the inspector stands beside it', () => {
+    // The cutout is cleared by whichever element runs up against it: the
+    // score while it reaches the edge (as padding in page mode, a scroll
+    // inset in continuous mode), the inspector column once it is open.
+    const view = render();
+    expect(mockScoreProps.rightInset).toBe(mockInsets.right);
+    fireEvent.press(view.getByLabelText('Toggle inspector panel'));
+    expect(mockScoreProps.rightInset).toBe(0);
   });
 
   it('trades only where the two cannot share the screen', () => {

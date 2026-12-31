@@ -11,7 +11,7 @@ import { fireEvent } from '@testing-library/react-native';
 import { createEmptyScore } from '@sudobility/music_types';
 import { renderWithApp } from '@/test/render';
 import { devicePrefs } from '@/config/useDevicePrefs';
-import { PrintSheet } from '@sudobility/music_ui_rn';
+import { PrintSheet } from '@sudobility/music_ui';
 
 describe('PrintSheet', () => {
   afterEach(() => devicePrefs.getState().setPaperSize(null));

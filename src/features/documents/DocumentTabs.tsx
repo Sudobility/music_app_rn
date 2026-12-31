@@ -24,9 +24,9 @@ import { useStore } from 'zustand';
 import { useTranslation } from 'react-i18next';
 import { XMarkIcon } from 'react-native-heroicons/outline';
 import { MIN_TOUCH_TARGET, Text } from '@sudobility/components-rn';
-import { IconButton } from '@sudobility/music_ui_rn';
-import { useNotationInk } from '@sudobility/music_ui_rn';
-import { ConfirmSheet } from '@sudobility/music_ui_rn';
+import { IconButton } from '@sudobility/music_ui';
+import { useInk } from '@sudobility/music_ui';
+import { ConfirmSheet } from '@sudobility/music_ui';
 import { useDocumentList, useDocuments } from '@/documents/DocumentsContext';
 import type { MusicDocument } from '@/documents/document';
 import { decideClose } from '@sudobility/music_lib';
@@ -89,7 +89,7 @@ function DocumentTab({
   const { t } = useTranslation();
   const title = useStore(document.store, s => s.title);
   const dirty = useStore(document.store, s => s.dirty);
-  const ink = useNotationInk();
+  const ink = useInk();
   return (
     <Pressable
       accessibilityRole="tab"
@@ -112,7 +112,7 @@ function DocumentTab({
       </Text>
       <IconButton
         label={t('document.closeDocument', { title })}
-        onPress={onClose}
+        onClick={onClose}
       >
         <XMarkIcon size={CLOSE_SIZE} color={ink.muted} />
       </IconButton>

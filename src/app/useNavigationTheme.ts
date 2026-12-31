@@ -20,12 +20,13 @@ import { useMemo } from 'react';
 import { DarkTheme, DefaultTheme } from '@react-navigation/native';
 import type { Theme } from '@react-navigation/native';
 import { swissTheme } from '@sudobility/design/themes';
-import { hslTripleToHex, useNotationInk } from '@sudobility/music_ui_rn';
+import { hslTripleToHex } from '@sudobility/music_ui';
+import { useInk } from '@sudobility/music_ui';
 import { useTheme } from '@/config/ThemeContext';
 
 export function useNavigationTheme(): Theme {
   const { resolved } = useTheme();
-  const ink = useNotationInk();
+  const ink = useInk();
   return useMemo(() => {
     const base = resolved === 'dark' ? DarkTheme : DefaultTheme;
     const tokens = resolved === 'dark' ? swissTheme.dark : swissTheme.light;

@@ -7,7 +7,7 @@ import { renderWithApp } from '@/test/render';
 import {
   GeneratedOriginDetails,
   ProjectOriginPanel,
-} from '@sudobility/music_ui_rn';
+} from '@sudobility/music_ui';
 
 describe('ProjectOriginPanel', () => {
   it('names an import by its format and file', () => {
@@ -15,7 +15,7 @@ describe('ProjectOriginPanel', () => {
       <ProjectOriginPanel
         origin={{ kind: 'imported', format: 'midi', fileName: 'tune.mid' }}
         projectId="p1"
-        context={null}
+        hookContext={null}
       />,
     );
     expect(view.getByText('Imported from a file')).toBeTruthy();
@@ -28,12 +28,12 @@ describe('ProjectOriginPanel', () => {
       <ProjectOriginPanel
         origin={{ kind: 'blank' }}
         projectId="p1"
-        context={null}
+        hookContext={null}
       />,
     );
     expect(view.getByText('Started from a blank score')).toBeTruthy();
     view.rerender(
-      <ProjectOriginPanel origin={null} projectId="p1" context={null} />,
+      <ProjectOriginPanel origin={null} projectId="p1" hookContext={null} />,
     );
     expect(view.getByText('Not recorded')).toBeTruthy();
   });
@@ -43,7 +43,7 @@ describe('ProjectOriginPanel', () => {
       <ProjectOriginPanel
         origin={{ kind: 'transcribed', fileName: 'take 3.wav' }}
         projectId="p1"
-        context={null}
+        hookContext={null}
       />,
     );
     expect(view.getByText('Transcribed from a recording')).toBeTruthy();

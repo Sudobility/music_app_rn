@@ -10,7 +10,7 @@
 import { jest } from '@jest/globals';
 import { act, fireEvent } from '@testing-library/react-native';
 import { renderWithApp, testDocument } from '@/test/render';
-import { TitleBar } from '@sudobility/music_ui_rn';
+import { TitleBar } from '@sudobility/music_ui';
 import type { MusicNavigator } from '@sudobility/music_lib';
 
 function setup(overrides: Partial<Parameters<typeof TitleBar>[0]> = {}) {

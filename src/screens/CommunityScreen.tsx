@@ -16,8 +16,8 @@ import { Image, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button, SearchInput, Text } from '@sudobility/components-rn';
-import { Spinner } from '@sudobility/music_ui_rn';
-import { PressableCard } from '@sudobility/music_ui_rn';
+import { Spinner } from '@sudobility/ui/components';
+import { PressableCard } from '@sudobility/music_ui';
 import {
   communityItemTitle,
   communityListState,
@@ -300,7 +300,7 @@ function CommunityTile({
               })}`
             : title
         }
-        onPress={onOpen}
+        onClick={onOpen}
       >
         <View className="flex-row items-center gap-2 pb-2">
           <PublisherAvatar name={item.publisherName} pictureUrl={avatarUrl} />
