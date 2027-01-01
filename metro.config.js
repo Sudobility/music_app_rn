@@ -5,10 +5,7 @@ const { withNativeWind } = require('nativewind/metro');
 
 const root = __dirname;
 const appNodeModules = path.join(root, 'node_modules');
-const linkedSpatialPackages = [
-  '@sudobility/music_spatial_core',
-  '@sudobility/music_spatial',
-].flatMap(name => {
+const linkedSpatialPackages = ['@sudobility/music_spatial'].flatMap(name => {
   const installed = path.join(appNodeModules, name);
   try {
     return fs.lstatSync(installed).isSymbolicLink()
@@ -75,7 +72,7 @@ const config = mergeConfig(defaultConfig, {
     // Resolve their peer dependencies from this app to keep one React/RN copy.
     resolveRequest: (context, moduleName, platform) => {
       // The WebGPU Spatial canvas pulls three.js through `three/webgpu`, while
-      // music_spatial_core builds geometry from `three`. Both must resolve to
+      // music_spatial's core builds geometry from `three`. Both must resolve to
       // the one WebGPU build so the renderer and the geometries share classes.
       if (moduleName === 'three' || moduleName === 'three/webgpu') {
         return {

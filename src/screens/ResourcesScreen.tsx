@@ -5,7 +5,7 @@
  * It is now served per (app, locale) from the shared Sudobility resources
  * catalog (central `sudobility_api`, reached through music_api's public
  * `/api/v1/resources` forwarder) and rendered by the reusable
- * `@sudobility/resources_pages_rn` tile list — the same component every
+ * `@sudobility/resources_pages` tile list — the same component every
  * Sudobility app uses. Curation moved out of the codebase into the admin MCP.
  *
  * The screen keeps its `TitledScreen`/`ScreenScaffold` shell and intro line;
@@ -17,7 +17,7 @@ import { useEffect, useMemo } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Text } from '@sudobility/components-rn';
-import { ResourcesScreenConnected } from '@sudobility/resources_pages_rn';
+import { ResourcesPageConnected } from '@sudobility/resources_pages';
 import { ScreenScaffold } from './ScreenScaffold';
 import { TitledScreen } from '@/components/layout/TitledScreen';
 import { ensureResourcesInitialized } from '@/config/resources';
@@ -41,7 +41,7 @@ export function ResourcesScreen() {
           <Text className="text-muted-foreground text-base">
             {t('resources.intro')}
           </Text>
-          <ResourcesScreenConnected
+          <ResourcesPageConnected
             locale={i18n.language}
             labels={{
               title: '',

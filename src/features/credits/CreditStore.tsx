@@ -6,7 +6,7 @@ import {
   useConsumableProducts,
   usePurchaseCredits,
 } from '@sudobility/consumables_client';
-import { CreditStorePage } from '@sudobility/consumables_pages_rn';
+import { CreditStorePage } from '@sudobility/consumables_pages';
 import { useAuth } from '@/auth/AuthContext';
 import { useWorkspaceId } from '@/config/server';
 import { CONSTANTS } from '@/config/constants';

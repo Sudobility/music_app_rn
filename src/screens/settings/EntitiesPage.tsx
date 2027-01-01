@@ -7,7 +7,7 @@ import {
   EntityListPage,
   InvitationsPage,
   MembersManagementPage,
-} from '@sudobility/entity_pages_rn';
+} from '@sudobility/entity_pages';
 import { usePendingAction } from '@sudobility/music_ui';
 import { Spinner } from '@sudobility/ui/components';
 import { useAuth } from '@/auth/AuthContext';

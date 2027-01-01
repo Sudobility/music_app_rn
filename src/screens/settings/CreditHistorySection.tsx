@@ -6,9 +6,9 @@
  * purchase adapter initialises, and this app has none. A page at a time, with
  * more asked for rather than fetched up front.
  *
- * The rows are drawn by `@sudobility/consumables_pages_rn`'s presentational
- * `PurchaseHistoryPage` / `UsageHistoryPage` — the RN mirror of the web's
- * history — so the two platforms render the same ledger. Those components take
+ * The rows are drawn by `@sudobility/consumables_pages`'s presentational
+ * `PurchaseHistoryPage` / `UsageHistoryPage` — the components the web's
+ * history uses — so the two platforms render the same ledger. Those components take
  * the rows and the copy; the fetching and pagination stay here, on the API
  * client, which needs no purchase SDK.
  */
@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 import {
   PurchaseHistoryPage,
   UsageHistoryPage,
-} from '@sudobility/consumables_pages_rn';
+} from '@sudobility/consumables_pages';
 import type {
   ConsumablePurchaseRecord,
   ConsumableSource,

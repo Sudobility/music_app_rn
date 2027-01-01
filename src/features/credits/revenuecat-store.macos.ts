@@ -1,5 +1,5 @@
 import { NativeModules } from 'react-native';
-import type { RevenueCatNativeStore } from '@sudobility/consumables_pages_rn';
+import type { RevenueCatNativeStore } from '@sudobility/consumables_pages';
 
 export function getRevenueCatStore(): RevenueCatNativeStore {
   const bridge = NativeModules.MoosiacPurchases as

@@ -5,7 +5,7 @@ import {
   isConsumablesInitialized,
   setConsumablesUserId,
 } from '@sudobility/consumables_client';
-import { createNativeCreditAdapter } from '@sudobility/consumables_pages_rn';
+import { createNativeCreditAdapter } from '@sudobility/consumables_pages';
 import { CONSTANTS } from '@/config/constants';
 import { getNetworkClient, readWorkspaceId } from '@/config/server';
 import { authenticated } from '@/features/account/useAccountClients';

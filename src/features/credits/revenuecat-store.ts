@@ -1,4 +1,4 @@
-import type { RevenueCatNativeStore } from '@sudobility/consumables_pages_rn';
+import type { RevenueCatNativeStore } from '@sudobility/consumables_pages';
 
 export function getRevenueCatStore(): RevenueCatNativeStore {
   const sdk = require('react-native-purchases') as {
