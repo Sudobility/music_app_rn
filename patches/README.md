@@ -168,3 +168,13 @@ patch-package cannot regenerate this file here — it refuses a project with no
 npm or yarn lockfile, and this one has bun's. The hunk was diffed by hand
 against the unmodified file and the whole patch checked with `git apply
 --check` against a pristine `react-native-macos@0.81.9`.
+
+## `react-native-purchases@10.10.0.patch` — macOS
+
+The podspec declares `:ios` and `:tvos` only. The patch adds `:osx => "11.0"`,
+so the Mac app links the same RevenueCat module as iOS and buys credits
+through `@sudobility/payments` like every other platform with a store. The
+same one-line patch as sudojo_app_rn, screenwriter_app_rn and
+characterbuilder_app_rn. It replaced this app's own bridge
+(`native/purchases/MoosiacPurchases`). **Not yet verified: `pod install` for
+macOS with it, the macOS build, or a sandbox purchase.**

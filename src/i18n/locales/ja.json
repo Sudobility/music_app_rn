@@ -125,6 +125,7 @@
     "checkoutAccount": "ブラウザーでも同じ Moosiac アカウントを使用してください。",
     "refreshBalance": "残高を更新",
     "checkoutUnavailable": "クレジットストアを開けませんでした。",
+    "checkoutOpened": "クレジットストアをブラウザで開きました。このアカウントでサインインして購入を完了してください。戻ると残高が更新されます。",
     "storeUnavailable": "このバージョンではクレジットを購入できません。",
     "balance": "残高",
     "outOfCreditsBody": "生成にはクレジットが必要ですが、残高が空です。チャージして続けましょう。作業中のものは何も失われていません。",

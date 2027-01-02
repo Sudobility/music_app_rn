@@ -125,6 +125,7 @@
     "checkoutAccount": "Verwende im Browser dasselbe Moosiac-Konto.",
     "refreshBalance": "Guthaben aktualisieren",
     "checkoutUnavailable": "Der Shop für Guthaben konnte nicht geöffnet werden.",
+    "checkoutOpened": "Der Shop für Guthaben wurde im Browser geöffnet. Melde dich dort mit diesem Konto an, um den Kauf abzuschließen; dein Guthaben wird aktualisiert, wenn du zurückkehrst.",
     "storeUnavailable": "In dieser Version können keine Credits gekauft werden.",
     "balance": "Guthaben",
     "outOfCreditsBody": "Erzeugen braucht Credits, und dein Guthaben ist leer. Lade auf, um weiterzumachen — nichts, woran du gearbeitet hast, ist verloren gegangen.",

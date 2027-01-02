@@ -125,6 +125,7 @@
     "checkoutAccount": "Use a mesma conta Moosiac no navegador.",
     "refreshBalance": "Atualizar saldo",
     "checkoutUnavailable": "Não foi possível abrir a loja de créditos.",
+    "checkoutOpened": "A loja de créditos foi aberta no navegador. Entre lá com esta conta para concluir a compra; seu saldo é atualizado quando você voltar.",
     "storeUnavailable": "Não é possível comprar créditos nesta versão.",
     "balance": "Saldo",
     "outOfCreditsBody": "Gerar música precisa de créditos, e seu saldo está vazio. Recarregue para continuar — nada do que você estava fazendo foi perdido.",

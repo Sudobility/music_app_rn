@@ -36,11 +36,9 @@ const sources = files.filter(
 const ALLOWED_NON_UI = new Set([
   // Microphone capture and avatar preparation use platform adapters.
   'src/features/score-editor/voice-recorder.ts',
-  // Shop initialization and the platform billing bridges adapt shared checkout.
+  // Shop initialization: the keys, the workspace and this app's purchase
+  // rules over the shared payment layer.
   'src/features/credits/credit-store-service.ts',
-  'src/features/credits/revenuecat-store.ts',
-  'src/features/credits/revenuecat-store.macos.ts',
-  'src/features/credits/revenuecat-store.windows.ts',
   'src/features/account/avatar-image.ts',
   'src/features/account/avatar-image.windows.ts',
   // WAV-to-MP3 conversion and temporary file handling at the native boundary.

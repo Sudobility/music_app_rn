@@ -54,9 +54,11 @@ describe('the grid', () => {
   });
 
   it('fits as many tiles as the width holds, all the same width', () => {
-    // A tablet's detail pane beside a 320-point list.
+    // A tablet's detail pane beside a 320-point list: 836 points inside the
+    // padding, which holds four 160-point tiles and their three gaps (684)
+    // and not five (848).
     const { columns, tileWidth } = tileGrid(860);
-    expect(columns).toBe(3);
+    expect(columns).toBe(4);
     expect(tileWidth).toBeGreaterThanOrEqual(TILE_MIN_WIDTH);
     expect(columns * tileWidth + (columns + 1) * TILE_GAP).toBeLessThanOrEqual(
       860,

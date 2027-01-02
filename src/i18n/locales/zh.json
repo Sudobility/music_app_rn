@@ -125,6 +125,7 @@
     "checkoutAccount": "用浏览器登录同一 Moosiac 账号。",
     "refreshBalance": "刷新余额",
     "checkoutUnavailable": "无法打开点数商店。",
+    "checkoutOpened": "点数商店已在浏览器中打开。请在那里用此账号登录以完成购买；返回后余额会更新。",
     "storeUnavailable": "此版本无法购买点数。",
     "balance": "余额",
     "outOfCreditsBody": "生成需要消耗积分，您的余额已用完。充值后即可继续，您的工作不会丢失。",

@@ -125,6 +125,7 @@
     "checkoutAccount": "Usa la misma cuenta de Moosiac en el navegador.",
     "refreshBalance": "Actualizar saldo",
     "checkoutUnavailable": "No se pudo abrir la tienda de créditos.",
+    "checkoutOpened": "La tienda de créditos se abrió en el navegador. Inicia sesión allí con esta cuenta para completar la compra; tu saldo se actualiza cuando vuelvas.",
     "storeUnavailable": "Esta versión no permite comprar créditos.",
     "balance": "Saldo",
     "outOfCreditsBody": "Generar necesita créditos y tu saldo está vacío. Recarga para continuar: no se ha perdido nada de lo que estabas haciendo.",

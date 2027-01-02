@@ -88,7 +88,8 @@ describe('useEditorHeader', () => {
     const header = drawHeader(options, navigator);
     expect(header.getByText('Quartet')).toBeTruthy();
     expect(header.getByText('Saved')).toBeTruthy();
-    fireEvent.press(header.getByLabelText('Save now'));
+    // The shared TitleBar names the button "Save"; "Save now" is its hint.
+    fireEvent.press(header.getByLabelText('Save'));
     fireEvent.press(header.getByLabelText('Export'));
     fireEvent.press(header.getByLabelText(/print/i));
     fireEvent.press(header.getByLabelText('Projects'));

@@ -125,6 +125,7 @@
     "checkoutAccount": "Dùng cùng tài khoản Moosiac trong trình duyệt.",
     "refreshBalance": "Làm mới số dư",
     "checkoutUnavailable": "Không thể mở cửa hàng tín dụng.",
+    "checkoutOpened": "Cửa hàng tín dụng đã mở trong trình duyệt. Hãy đăng nhập ở đó bằng tài khoản này để hoàn tất giao dịch; số dư sẽ cập nhật khi bạn quay lại.",
     "storeUnavailable": "Phiên bản này không hỗ trợ mua tín dụng.",
     "balance": "Số dư",
     "outOfCreditsBody": "Việc tạo nhạc cần tín dụng, và số dư của bạn đã hết. Nạp thêm để tiếp tục — không có gì bạn đang làm bị mất cả.",

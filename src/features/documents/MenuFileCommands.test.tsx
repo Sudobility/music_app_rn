@@ -57,6 +57,8 @@ jest.mock('@/config/server', () => ({
   getMusicClient: () => null,
   getNetworkClient: () => ({}),
   publicServerContext: () => null,
+  scopedNetwork: () => ({}),
+  useWorkspaceId: () => null,
 }));
 jest.mock('@/features/credits/useCreditBalance', () => ({
   useCreditBalance: () => ({

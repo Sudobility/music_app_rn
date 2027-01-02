@@ -15,6 +15,8 @@ export const CONSTANTS = {
   REVENUECAT_API_KEY_IOS: process.env.VITE_REVENUECAT_API_KEY_IOS ?? '',
   REVENUECAT_API_KEY_ANDROID: process.env.VITE_REVENUECAT_API_KEY_ANDROID ?? '',
   REVENUECAT_API_KEY_MACOS: process.env.VITE_REVENUECAT_API_KEY_MACOS ?? '',
+  /** The web app's Web Billing key: Windows reads the catalog with it. */
+  REVENUECAT_API_KEY_WINDOWS: process.env.VITE_REVENUECAT_API_KEY_WINDOWS ?? '',
   SHOW_ENTITIES: process.env.VITE_SHOW_ENTITIES === 'true',
   API_URL: process.env.MUSIC_API_URL ?? 'http://localhost:8032',
   /**

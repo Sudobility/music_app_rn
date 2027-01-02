@@ -86,7 +86,11 @@ function nativeFirebaseOnMobileOnly(packageName) {
 
 const config = {
   dependencies: {
-    'react-native-purchases': { platforms: { macos: null, windows: null } },
+    // The App Store bills on macOS as on iOS, through react-native-purchases
+    // (`@sudobility/payments`); its podspec is patched to add the osx platform
+    // (patches/react-native-purchases@10.10.0.patch). Windows buys through the
+    // web checkout and never loads the module.
+    'react-native-purchases': { platforms: { windows: null } },
     // @sudobility/music_synth_rn (the native FluidSynth module, pod name
     // `MoosiacSynth`) does not autolink on its own and must be pinned here.
     // Two independent reasons, both from it declaring `"type": "module"`:

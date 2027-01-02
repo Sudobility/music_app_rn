@@ -125,6 +125,7 @@
     "checkoutAccount": "Use the same Moosiac account in your browser.",
     "refreshBalance": "Refresh balance",
     "checkoutUnavailable": "Could not open the credit store.",
+    "checkoutOpened": "The credit store opened in your browser. Sign in there with this account to finish the purchase; your balance updates when you return.",
     "storeUnavailable": "Credit purchases are unavailable in this build.",
     "balance": "Balance",
     "outOfCreditsBody": "Generating needs credits, and your balance is empty. Top up to carry on — nothing you were working on has been lost.",

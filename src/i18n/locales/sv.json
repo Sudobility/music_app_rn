@@ -125,6 +125,7 @@
     "checkoutAccount": "Använd samma Moosiac-konto i webbläsaren.",
     "refreshBalance": "Uppdatera saldot",
     "checkoutUnavailable": "Det gick inte att öppna kreditbutiken.",
+    "checkoutOpened": "Kreditbutiken öppnades i webbläsaren. Logga in där med det här kontot för att slutföra köpet; ditt saldo uppdateras när du kommer tillbaka.",
     "storeUnavailable": "Det går inte att köpa krediter i den här versionen.",
     "balance": "Saldo",
     "outOfCreditsBody": "Generering kräver krediter, och ditt saldo är tomt. Fyll på för att fortsätta – inget av det du arbetade med har gått förlorat.",

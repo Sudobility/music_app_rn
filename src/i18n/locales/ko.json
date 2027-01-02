@@ -125,6 +125,7 @@
     "checkoutAccount": "브라우저에서 동일한 Moosiac 계정을 사용하세요.",
     "refreshBalance": "잔액 새로고침",
     "checkoutUnavailable": "크레딧 스토어를 열 수 없습니다.",
+    "checkoutOpened": "브라우저에서 크레딧 스토어가 열렸습니다. 이 계정으로 로그인하여 구매를 완료하세요. 돌아오면 잔액이 업데이트됩니다.",
     "storeUnavailable": "이 버전에서는 크레딧을 구매할 수 없습니다.",
     "balance": "잔액",
     "outOfCreditsBody": "생성에는 크레딧이 필요하지만 잔액이 비어 있습니다. 충전하여 계속하세요 — 작업하던 내용은 하나도 사라지지 않았습니다.",

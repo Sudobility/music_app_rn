@@ -125,6 +125,7 @@
     "checkoutAccount": "請在瀏覽器中登入同一個 Moosiac 帳號。",
     "refreshBalance": "重新整理餘額",
     "checkoutUnavailable": "無法開啟點數商店。",
+    "checkoutOpened": "點數商店已在瀏覽器中開啟。請在那裡用此帳號登入以完成購買；返回後餘額會更新。",
     "storeUnavailable": "此版本無法購買點數。",
     "balance": "餘額",
     "outOfCreditsBody": "生成需要消耗積分，您的餘額已用完。充值後即可繼續，您的工作不會丟失。",

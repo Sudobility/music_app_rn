@@ -125,6 +125,7 @@
     "checkoutAccount": "Usa lo stesso account Moosiac nel browser.",
     "refreshBalance": "Aggiorna saldo",
     "checkoutUnavailable": "Impossibile aprire il negozio dei crediti.",
+    "checkoutOpened": "Il negozio dei crediti si è aperto nel browser. Accedi lì con questo account per completare l’acquisto; il saldo si aggiorna al tuo ritorno.",
     "storeUnavailable": "L’acquisto di crediti non è disponibile in questa versione.",
     "balance": "Saldo",
     "outOfCreditsBody": "La generazione richiede crediti e il tuo saldo è vuoto. Ricaricalo per continuare — non hai perso nulla del tuo lavoro.",

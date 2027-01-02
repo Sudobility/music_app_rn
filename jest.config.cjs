@@ -48,6 +48,12 @@ module.exports = {
       '<rootDir>/node_modules/@sudobility/auth_lib/dist/$1/index.js',
     '^@sudobility/auth_lib/auth-js$':
       '<rootDir>/node_modules/@sudobility/auth_lib/dist/auth/index.js',
+    // consumables_client's `exports` map names only the `import` condition,
+    // which jest's CommonJS resolver never asks for, so the bare name does not
+    // resolve here (Metro asks for `import` and finds it). The same file, by
+    // path.
+    '^@sudobility/consumables_client$':
+      '<rootDir>/node_modules/@sudobility/consumables_client/dist/index.js',
     // `/signin` imports the Firebase JS SDK, whose ESM jest cannot load and
     // which no component test uses (each mocks `@/auth/AuthContext`).
     '^firebase/(app|auth)$': '<rootDir>/jest.firebase.cjs',

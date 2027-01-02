@@ -222,11 +222,29 @@ component owns its scroll view, so the section supplies the theme colours, the p
 and the bottom inset itself. Approving an assistant's connection is the web app's page
 (music_app `/oauth/authorize`), not this app's. The package's own copy is English.
 
+## Credits (payments)
+
+Credits are sold through `@sudobility/consumables_pages` →
+`@sudobility/payments`, wired in `src/features/credits/credit-store-service.ts`
+and nowhere else: `configureCreditPayments({ keys, siteUrl })` with every
+platform's key (`VITE_REVENUECAT_API_KEY_IOS|ANDROID|MACOS|WINDOWS`; `siteUrl`
+is `MUSIC_WEB_URL`). The App Store on iOS and macOS and Google Play on Android
+go through `react-native-purchases`; Windows reads the catalog with the web
+SDK and opens `<web>/<lang>/checkout?kind=credits&workspace=…&package=…` in
+the browser (music_app's `/:lang/checkout`). No file names a store or an SDK.
+`createMusicCreditAdapter` there is `createCreditAdapter({ storePurchase:
+'strict' })`: a store purchase is confirmed by the store's own transaction,
+for the exact offering and the account that asked (the rules live in
+`consumables_pages`; this app imports no `purchase` from the payment layer).
+A platform without a key sells nothing (`hasCreditStore()`). The Windows test
+puts the Windows store in place with `@sudobility/payments/testing`.
+
 ## Patches
 
 Dependency fixes via `patch-package` on postinstall (see `patchedDependencies`
 in `package.json`): `@shopify/react-native-skia`, `react-native-audio-api`,
-`react-native-bottom-tabs`, `react-native-macos`, `react-native-svg`. See
+`react-native-bottom-tabs`, `react-native-macos`, `react-native-purchases`
+(adds macOS to its podspec), `react-native-svg`. See
 `patches/README.md`. A `Podfile.lock` entry proves
 a pod resolved, not that it compiles (Skia needed the same patch sudojo_app_rn uses).
 
